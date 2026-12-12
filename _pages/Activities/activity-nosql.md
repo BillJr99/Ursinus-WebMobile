@@ -10,7 +10,7 @@ info:
     - To utilize MongoDB to store unstructured records directly or via a express web service with mongoose
   models:
     - model: |
-        <img src="https://docs.mongodb.com/manual/_images/crud-annotated-collection.bakedsvg.svg" alt="MongoDB Collections from mongodb.com" />
+        <img src="https://web.archive.org/web/20210303013947/https://docs.mongodb.com/manual/_images/crud-annotated-collection.bakedsvg.svg" alt="MongoDB Collections from mongodb.com" />
       title: Unstructured Data Stores
       embed: |
         <iframe src="https://www.billmongan.com/Ursinus-WebMobile/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-WebMobile%2Fgh-pages%2Ffiles%2Freplit%2FMongoDBExample.zip&title=MongoDBExample"

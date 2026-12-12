@@ -21,7 +21,7 @@ info:
           sandbox="allow-scripts allow-same-origin">
         </iframe>  
       questions:
-        - "Walk through each step of the sample application (from <a href=\"https://repl.it/@rafaelcastrocouto/Web-Game-Tutorial\">here</a>), and summarize each step's behavior in your own words.  Each group will report out on a different step of the process and demonstrate to the class."
+        - "Walk through each step of the sample application (from <a href=\"https://web.archive.org/web/20191206201223/https://repl.it/@rafaelcastrocouto/Web-Game-Tutorial\">here</a>), and summarize each step's behavior in your own words.  Each group will report out on a different step of the process and demonstrate to the class."
         - If a mobile device is used to run this application, the right click does not work to allow movement.  What could we do about this?
         
 tags:

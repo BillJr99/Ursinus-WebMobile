@@ -259,9 +259,9 @@ schedule:
   link: "https://www.billmongan.com/Ursinus-WebMobile-REST"  
   readings:
     - rtitle: "A Service-Based Software Engineering Portal Website"
-      rlink: "https://www.cs.drexel.edu/~spiros/papers/ICPC08.pdf"
+      rlink: "https://web.archive.org/web/20210927023306/https://www.cs.drexel.edu/~spiros/papers/ICPC08.pdf"
     - rtitle: "REportal"
-      rlink: "https://www.cs.drexel.edu/~spiros/teaching/CS675/slides/reportalTechReport.pdf"
+      rlink: "https://web.archive.org/web/20220325231411/https://www.cs.drexel.edu/~spiros/teaching/CS675/slides/reportalTechReport.pdf"
     - rtitle: "A Biomedical Monitoring Web Service for the Internet-of-Things"
       rlink: "https://dl.acm.org/doi/pdf/10.1145/3054977.3055002" 
 - week: "3"
@@ -540,8 +540,7 @@ schedule:
   date: "1"
   title: "Open-Source Software Development" 
   readings:
-    - rtitle: "Open Source Software Development"
-      rlink: "https://cse.buffalo.edu/~kershner/CSE111WebSite/Spring%202009/Lectures/OpenSource.09.ppt"  
+    - rtitle: "Open Source Software Development (link no longer available)"  
     - rtitle: "HFOSS - Humanitarian Free Open Source Software"
       rlink: "http://www.hfoss.org/"
   deliverables:
