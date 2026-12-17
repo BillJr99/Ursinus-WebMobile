@@ -6,6 +6,7 @@ title: "CS471: Web and Mobile Development - Service Clients"
 
 info:
   coursenum: CS471
+  purpose: "To build a Node.js client that combines two separate REST APIs by feeding parsed data from the first service into a request to the second."
   githubclassroom:
     clonelink: https://classroom.github.com/a/Zg7pvINg
   points: 100
@@ -15,179 +16,194 @@ info:
     description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
     rubric:
       - description: "Services chosen and plan"
-        one: "No services chosen and no plan"
-        two: "Services chosen, or a plan, but not how the first result feeds the second"
-        three: "Two services named, with a plan showing which value from the first becomes the input to the second"
+        one: "No services chosen and no plan."
+        two: "Services chosen, or a plan, without showing how the first result feeds the second."
+        three: "Two services named, with a plan showing which value from the first becomes the input to the second."
       - description: "First call working"
-        one: "No call works yet"
-        two: "A request is sent but the response is not parsed"
-        three: "The first service is called and its response is parsed and shown"
+        one: "No call works yet."
+        two: "A request is sent, but the response is not parsed."
+        three: "The first service is called and its response is parsed and displayed."
       - description: "Questions for feedback"
-        one: "No questions or notes"
-        two: "A question or blocker is described, but not what you tried"
-        three: "Specific questions about what is hard, with what you already tried"
-      - description: "Submitted on time"
-        one: "Not submitted by the first-draft due date"
-        two: "Submitted after the due date but before the final due date"
-        three: "Submitted by the first-draft due date"
-      - description: "Documentation"
-        one: "No README and no comments"
-        two: "A short README or some comments, but no notes on how to run it or what is not done yet"
-        three: "A README that says how to run the draft and what is done and not done, with comments at the non-trivial points"
+        one: "No questions or notes."
+        two: "A question or blocker is described, but not what you tried."
+        three: "Specific questions about what is hard, along with what you already tried."
+      - description: "On time"
+        one: "Not submitted by the first-draft due date."
+        two: "Submitted after the first-draft due date but before the final due date."
+        three: "Submitted by the first-draft due date."
+      - description: "Documented"
+        one: "No README and no comments."
+        two: "A short README or some comments, without notes on how to run the draft or what remains."
+        three: "A README explaining how to run the draft and what is done or remaining, with comments at non-trivial points."
       - description: "Files and organization"
-        one: "Files are missing or dumped in one folder, or generated files are committed (for example node_modules)"
-        two: "The needed files are present, but the layout is unclear or one extra item is committed"
-        three: "The source code and a README, in a clear layout, with no dependency folders, build output or secrets"
-      - description: "Naming"
-        one: "Names are unclear, or ignore the names the assignment specifies"
-        two: "Some names are descriptive and consistent; others are not"
-        three: "Uses every name the assignment specifies; everything else follows a consistent convention of your choosing; commit messages say what changed"
+        one: "Files are missing or dumped together, or generated files (such as node_modules) are committed."
+        two: "Required files are present, but the layout is unclear or one extra file is committed."
+        three: "Source code and README in a clear layout, with no dependency folders, build output, or secrets."
+      - description: "Properly named"
+        one: "Names are unclear or ignore names this page specifies."
+        two: "Some names are descriptive and consistent; others are not."
+        three: "Uses every name this page specifies, follows one consistent convention of your choosing elsewhere, and uses clear commit messages."
   rubric:
     - weight: 6
       description: "Two REST endpoints chosen and reported"
-      preemerging: "Fewer than two service endpoints are used"
-      beginning: "Two endpoints are used, but the README does not name them"
-      progressing: "Both endpoints are named in the README, but not why they were chosen or that the instructor was told"
-      proficient: "Both endpoints are named in the README with the reason for choosing them, and the second call depends on the first"
+      preemerging: "Fewer than two service endpoints are used."
+      beginning: "Two endpoints are used, but the README does not name them."
+      progressing: "Both endpoints are named in the README, without explaining why they were chosen or confirming you notified the instructor."
+      proficient: "Both endpoints are named in the README with why you chose them, the instructor was notified beforehand, and the second call depends on the first."
     - weight: 10
       description: "Connect to the first service, download and parse the result"
-      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
-      beginning: "Attempted, but the basic case does not work. What should happen: the program calls the first endpoint, checks the status and parses the response body into data it can use"
-      progressing: "Meets the basic case: the program calls the first endpoint, checks the status and parses the response body into data it can use. An edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Meets the basic case and the edge cases: the program calls the first endpoint, checks the status and parses the response body into data it can use. Bad input, empty results and error responses do not crash it"
+      preemerging: "Missing, or crashes before calling the first service."
+      beginning: "Sends a request, but does not check the status or parse the response."
+      progressing: "Calls the first endpoint, checks status, and parses the body on normal input, but mishandles errors or empty results."
+      proficient: "Calls the first endpoint, checks status, parses the response into usable data, and handles errors or empty results without crashing."
     - weight: 12
-      description: "Use the first result as the input to the second request"
-      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
-      beginning: "Attempted, but the basic case does not work. What should happen: a value taken from the first response is placed in the request to the second endpoint"
-      progressing: "Meets the basic case: a value taken from the first response is placed in the request to the second endpoint. An edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Meets the basic case and the edge cases: a value taken from the first response is placed in the request to the second endpoint. Bad input, empty results and error responses do not crash it"
+      description: "Use the first result as input to the second request"
+      preemerging: "Missing, or the two calls are independent."
+      beginning: "Calls a second endpoint, but uses hardcoded input instead of data from the first response."
+      progressing: "Passes a parsed value from the first response into the second request, but mishandles missing fields or URL encoding."
+      proficient: "Extracts a value from the first response, builds the second request cleanly from it, and handles missing fields or bad values gracefully."
     - weight: 8
       description: "Process the second result and present it"
-      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
-      beginning: "Attempted, but the basic case does not work. What should happen: the program parses the second response and shows a clear, labeled result to the user"
-      progressing: "Meets the basic case: the program parses the second response and shows a clear, labeled result to the user. An edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Meets the basic case and the edge cases: the program parses the second response and shows a clear, labeled result to the user. Bad input, empty results and error responses do not crash it"
+      preemerging: "Missing, or prints nothing."
+      beginning: "Dumps raw JSON or unparsed text with no labels."
+      progressing: "Parses the second response and prints a readable result, but skips edge cases such as empty results."
+      proficient: "Parses the second response, presents a clear, labeled result to the user, and handles empty or error responses cleanly."
     - weight: 4
       description: "Errors and keys handled"
-      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
-      beginning: "Attempted, but the basic case does not work. What should happen: a failed request, an empty result or a missing field produces a clear message, and any API key is read from the environment and not typed into the code"
-      progressing: "Meets the basic case: a failed request, an empty result or a missing field produces a clear message, and any API key is read from the environment and not typed into the code. An edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Meets the basic case and the edge cases: a failed request, an empty result or a missing field produces a clear message, and any API key is read from the environment and not typed into the code. Bad input, empty results and error responses do not crash it"
+      preemerging: "API keys are hardcoded in the repository, or failed requests crash the program."
+      beginning: "Handles one failure case, or leaves a key in a committed file."
+      progressing: "Reads keys from environment variables and catches most errors, with one unhandled failure case."
+      proficient: "Reads any API key from environment variables (never committed) and prints clear messages on failed requests, empty results, or missing fields."
     - weight: 6
       description: "README: intended audience"
-      preemerging: "No audience paragraph"
-      beginning: "An audience is named in a sentence but not how the program helps them"
-      progressing: "A paragraph names who can use the program and one way it helps"
-      proficient: "A paragraph names who can use the program and how it improves their workflow, life or community, with an example"
+      preemerging: "No audience paragraph."
+      beginning: "Names an audience in one line, without saying how the program helps them."
+      progressing: "Explains who can use the program and one way it helps."
+      proficient: "Explains who can use the program and how it improves their workflow, life, or community, with a concrete example."
     - weight: 6
       description: "Screencast: demonstration"
-      preemerging: "No screencast link, or the link does not open"
-      beginning: "A screencast opens, but it shows only part of the program, or it has no narration"
-      progressing: "The screencast shows the program running on realistic input with narration, but skips one feature or does not say how to use it"
-      proficient: "The screencast shows the program running on realistic input, narrates every feature, and explains to a new developer how to use it"
+      preemerging: "No screencast link, or the link does not open."
+      beginning: "Opens, but shows only part of the program or has no narration."
+      progressing: "Shows the program running on realistic input with narration, but skips a feature or omits how to use it."
+      proficient: "Shows the program running on realistic input, narrates every feature, and explains how a new developer can use it."
     - weight: 6
       description: "Screencast: codebase review"
-      preemerging: "The screencast does not look at the code"
-      beginning: "The code appears on screen, but the screencast does not explain it"
-      progressing: "The screencast walks through most files and says what each does, but skips the key design decisions"
-      proficient: "The screencast gives a thorough tour of every file, explains the key design decisions, and is aimed at a new web service developer"
+      preemerging: "Does not walk through the code."
+      beginning: "Shows code on screen without explaining how it works."
+      progressing: "Walks through most files and what they do, but skips key design decisions."
+      proficient: "Gives a clear tour of every file and explains key design decisions for a new web-service developer."
     - weight: 6
-      description: "Code quality: structure and style guide"
-      preemerging: "The code is one tangled block, or it departs sharply from the course style guide throughout"
-      beginning: "The code runs, but long functions, repeated code or unclear structure make it hard to read, and the style guide is missed in several places"
-      progressing: "The code is split into sensible functions or modules and mostly follows the style guide, with a few slips (for example a long function or inconsistent indentation)"
-      proficient: "The code is split into short, single-purpose functions or modules, has no repeated blocks, and follows the style guide throughout"
+      description: "Code quality: structure and style"
+      preemerging: "One tangled block of code that ignores readability and formatting."
+      beginning: "Runs, but long functions, repeated code, or inconsistent formatting make it hard to read."
+      progressing: "Split into sensible functions or modules with mostly consistent formatting and a few minor slips."
+      proficient: "Split into short, single-purpose functions or modules with no duplicated blocks and consistent formatting throughout."
     - weight: 10
-      description: "Use of first-draft feedback"
-      preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
-      beginning: "The feedback is mentioned, but the revision changes little."
-      progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
-      proficient: "The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why."
+      description: "Revision from the first draft"
+      preemerging: "No sign that first-draft feedback was read, and the submission does not mention it."
+      beginning: "Mentions the feedback, but the final code changes little."
+      progressing: "Revises the code based on feedback and includes a short note on what changed."
+      proficient: "Responds to first-draft feedback throughout and includes a short reflection in the README on what changed, what did not, and why."
     - weight: 4
-      description: "Submitted on time"
-      preemerging: "Not submitted, or submitted after the deliverable closed (10 days after the due date, and never during finals week)"
-      beginning: "Submitted 6 to 10 days after the due date, so 60% to 100% of the late penalty applies"
-      progressing: "Submitted 1 to 5 days after the due date, with the 10% per day late penalty applied"
-      proficient: "Submitted by the due date, with the final commit and the submission both timestamped on or before it"
+      description: "On time"
+      preemerging: "Not submitted before the assignment locks (10 days after the due date, or the last day of class)."
+      beginning: "Submitted two or more days late, before the lock."
+      progressing: "Submitted up to one day late."
+      proficient: "Submitted by 11:59 PM Eastern on the due date, with final commit and submission both on time."
     - weight: 4
       description: "Submission logistics"
-      preemerging: "Nothing arrives in the required place, or the repository or link cannot be opened by the grader"
-      beginning: "Submitted, but with a logistics error such as the wrong repository, work left on a side branch, more than one competing submission, or a broken link in the README"
-      progressing: "Submitted correctly in your GitHub Classroom repository for this assignment (the assignment's clone link), with the final work on the main branch, with one small slip (for example one link that needs fixing)"
-      proficient: "Submitted once, correctly, in your GitHub Classroom repository for this assignment (the assignment's clone link), with the final work on the main branch; every required link opens without asking for a login, and nothing is left on a side branch"
+      preemerging: "Nothing arrives in GitHub Classroom, or the grader cannot open the repository."
+      beginning: "Wrong repository, work left on a side branch, or broken links in the README."
+      progressing: "Submitted on main in your GitHub Classroom repository, with one minor link or setup slip."
+      proficient: "Submitted once on main in your GitHub Classroom repository (from the clone link on this page), with all links opening without a login."
     - weight: 5
-      description: "Documentation"
-      preemerging: "No README and no comments"
-      beginning: "A README exists but is a template or a single line, and comments are missing or restate the code line by line"
-      progressing: "The README covers what the program does, which two services it uses, the intended audience and how to set any API key, but leaves out how to install and run it; comments explain most non-trivial code"
-      proficient: "The README covers what the program does, which two services it uses, the intended audience and how to set any API key, and gives the exact commands to install and run; comments and docstrings explain every non-trivial function and decision"
+      description: "Documented"
+      preemerging: "No README and no comments."
+      beginning: "Template or one-line README, with missing or unhelpful comments."
+      progressing: "README names both services, intended audience, and API key setup, but omits exact install and run commands; most non-trivial code is commented."
+      proficient: "README has your name at the top, names both services, explains the audience, documents API key env vars, gives exact install and run commands, and includes your first-draft reflection; comments explain every non-trivial function."
     - weight: 4
       description: "All required files included"
-      preemerging: "Most required files are missing, or the submission does not open"
-      beginning: "Several required files are missing or will not open"
-      progressing: "One required file is missing or will not open"
-      proficient: "Every required file is present and opens: the source code, package.json, the README with the audience paragraph, and the screencast link"
+      preemerging: "Most required files are missing or will not open."
+      beginning: "Several required files are missing."
+      progressing: "One required file is missing."
+      proficient: "Source code, package.json, README.md (with audience paragraph and screencast link) are all present and open cleanly."
     - weight: 3
       description: "Nothing extraneous"
-      preemerging: "The submission is full of generated or private material (dependency folders, build output, IDE or OS files, keys or passwords)"
-      beginning: "Several unneeded items are committed, such as a dependency folder, IDE or OS files, or old copies of the work"
-      progressing: "One unneeded item is committed (for example a stray file or a duplicate copy)"
-      proficient: "Only needed files are committed: no dependency folders (node_modules), no build output, no IDE or OS files, no old or duplicate copies, and no keys, tokens or passwords (including saved API responses or a file holding your API key)"
+      preemerging: "Repository contains node_modules, build output, IDE files, or secrets."
+      beginning: "Several unneeded files are committed (such as node_modules, IDE configs, or saved API responses)."
+      progressing: "One stray or duplicate file is committed."
+      proficient: "Only needed files are committed: no node_modules, build output, IDE or OS files, saved API responses, or keys and tokens."
     - weight: 3
-      description: "Organization"
-      preemerging: "Files are dumped in one folder with no structure, or cannot be told apart"
-      beginning: "Some structure exists, but related files are scattered or formatting varies from file to file"
-      progressing: "A clear folder layout with one or two inconsistencies"
-      proficient: "A clear, logical folder layout, with source, documentation and supporting files in separate, predictable places, and consistent formatting throughout"
+      description: "Well organized"
+      preemerging: "Files are dumped together with no clear structure."
+      beginning: "Some structure exists, but related files are scattered or formatting varies."
+      progressing: "Clear layout with one or two inconsistencies."
+      proficient: "Logical folder layout with source, documentation, and supporting files in predictable places and consistent formatting."
     - weight: 3
-      description: "Naming"
-      preemerging: "Names ignore what the assignment specifies and follow no consistent convention"
-      beginning: "Many files, functions or variables have unclear or inconsistent names (for example x, temp, final2), or names the assignment specifies are not used"
-      progressing: "Uses the names the assignment specifies, and a mostly consistent convention elsewhere; one or two names are unclear or inconsistent"
-      proficient: "Uses every name the assignment specifies; everything else follows a reasonable convention of your choosing, applied consistently, with names that say what each file, function and variable is for. No particular convention is required"
+      description: "Properly named"
+      preemerging: "Names ignore what this page specifies and follow no consistent convention."
+      beginning: "Several files, functions, or variables have unclear or inconsistent names (such as x, temp, final2)."
+      progressing: "Uses every name this page specifies and a mostly consistent convention elsewhere, with one or two unclear names."
+      proficient: "Uses every name this page specifies; everything else follows one consistent, descriptive convention of your choosing."
+
 tags:
   - restclient
-  
+
 ---
 
-In this assignment, you will choose two REST service endpoints and integrate them together.  You may select any two endpoints you want.  
+## What to Do
 
-## Part 1: Service Endpoint Integration
+In this assignment, you choose two REST service endpoints and connect them in Node.js so the output of the first service drives the request to the second.
 
-Here are some examples you can choose from (but you don't have to pick one of these!):
+### Part 1: Choose and Report Two Endpoints
 
-- [Google Calendar](https://developers.google.com/calendar/v3/reference)
-- [Canvas](https://canvas.instructure.com/doc/api/)
-- [Yahoo! Finance](https://rapidapi.com/apidojo/api/yahoo-finance1)
-- [Pokemon](https://web.archive.org/web/20261120102042/https://pokeapi.co/docs/v2)
-- [Nexmo SMS Text Messaging](https://developer.nexmo.com/api/sms)
-- [International Space Station Location](https://wheretheiss.at/w/developer)
-- [Spoonacular Recipes](https://spoonacular.com/food-api/docs)
-- [Open Movie Database](http://www.omdbapi.com/)
-- [Text to Speech](http://www.voicerss.org/api/)
-- [SEPTA](http://www3.septa.org/api/)
+1. Pick any two REST endpoints that make sense together. Here are examples to spark ideas (you do not have to pick from this list):
+   - [Google Calendar](https://developers.google.com/calendar/v3/reference)
+   - [Canvas](https://canvas.instructure.com/doc/api/)
+   - [Yahoo! Finance](https://rapidapi.com/apidojo/api/yahoo-finance1)
+   - [Pokemon](https://web.archive.org/web/20261120102042/https://pokeapi.co/docs/v2)
+   - [Nexmo SMS Text Messaging](https://developer.nexmo.com/api/sms)
+   - [International Space Station Location](https://wheretheiss.at/w/developer)
+   - [Spoonacular Recipes](https://spoonacular.com/food-api/docs)
+   - [Open Movie Database](http://www.omdbapi.com/)
+   - [Text to Speech](http://www.voicerss.org/api/)
+   - [SEPTA](http://www3.septa.org/api/)
+2. Let me know which two endpoints you chose before you start coding. This is not to restrict your idea, only to check whether you need extra resources or keys.
 
-Please advise the instructor of your choices before you begin (this is not intended to restrict you, but just to determine if you need any additional resources to complete the assignment based on the choices you make).  
+### Part 2: Build the Chained Client
 
-Regardless of the services you choose, you should:
+1. Call the first endpoint from Node.js, check the HTTP status, and parse the response body.
+2. Extract a value from that parsed result and use it as input to a request to the second endpoint.
+3. Parse the second response and present a clear, labeled result to the user.
+4. Handle failed requests, empty results, and missing fields without crashing. Read any API keys from environment variables (`process.env`) and never commit them to the repository.
+5. In `README.md`, write a paragraph describing your **intended audience**: who can use your program, and how it improves their workflow, life, or community, with a concrete example.
 
-1. Connect to one service, download and parse the result
-2. Use that result to form the input of a request to a second service endpoint, and then process that result accordingly
+### Part 3: Record Your Screencast
 
-In your README, please include a paragraph description of your intended audience: who can use your program, and how does it improve their workflow, their life, and/or their community?
-
-## Part 2: Presentation
-
-Make a [Screencast](https://screencast-o-matic.com/) in which you demonstrate your program, and also review your codebase.  Imagine you are explaining how to use these API's to a new web service developer.  Give them a thorough tour!  I hope to solicit volunteers to demo their programs to the class!
+Record a [Screencast](https://screencast-o-matic.com/) (or equivalent) that both demonstrates your program running on realistic input and walks through your codebase. Imagine you are explaining these APIs to a new web-service developer and give them a clear tour. Volunteers may also demo their work in class (optional).
 
 ## What to Turn In
 
-Submit your work in your GitHub Classroom repository for this assignment (the clone link is on this page), with the final work on the `main` branch. Put these files in the repository:
+Submit your work on the `main` branch of your GitHub Classroom repository (use the clone link at the top of this page):
 
-1. Your source code.
+1. Your Node.js source code.
 2. `package.json`.
-3. The paragraph about your intended audience, in your `README.md`.
-4. The link to your screencast, in your `README.md`.
-5. A `README.md` that explains how to install and run your work, with your name at the top.
+3. `README.md` with your name at the top, both endpoints and why you chose them, your intended-audience paragraph, API key setup instructions, exact install and run commands, the link to your screencast, and (for the final draft) your first-draft revision note.
 
-Use the file names this page gives; otherwise name files clearly and use the same convention throughout. Do not include `node_modules`, build output, IDE or operating system files (such as `.idea`, `.vscode` or `.DS_Store`), old copies of your work, or any keys, tokens or passwords. Add a `.gitignore` so these stay out of the repository.
+Keep `node_modules`, build output, IDE or OS files (`.idea`, `.vscode`, `.DS_Store`), saved API responses, and API keys out of the repository with a `.gitignore`.
+
+## How It Is Graded
+
+Your first draft is graded on the 1-to-3 first-draft rubric below. Your final submission is graded on the 100-point rubric below, including how you revised your work from first-draft feedback. Matching the Proficient column in every row earns full credit.
+
+## Self-Check
+
+Before you push your final commit, verify:
+
+- [ ] Both endpoints are named in `README.md` and you notified the instructor before starting.
+- [ ] The second request genuinely uses parsed data from the first response.
+- [ ] Failed requests, empty results, and missing fields print clear messages instead of crashing.
+- [ ] No API keys, tokens, or `node_modules` are committed to Git.
+- [ ] Your screencast link opens without a login and covers both a live demo and a code walkthrough.
+- [ ] `README.md` includes your name, exact install/run commands, audience paragraph, and first-draft revision note.
