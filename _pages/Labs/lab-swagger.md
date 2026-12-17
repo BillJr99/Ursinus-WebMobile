@@ -6,6 +6,7 @@ title: "Web and Mobile Development: Swagger"
 
 info:
   coursenum: CS471
+  purpose: "To document one of your earlier Node.js web services with an interactive Swagger UI served at /api/doc so callers can inspect schemas and try endpoints directly."
   githubclassroom:
     clonelink: https://classroom.github.com/a/OgaLKaBL
   points: 100
@@ -14,127 +15,119 @@ info:
   rubric:
     - weight: 12
       description: "Swagger UI served at /api/doc"
-      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
-      beginning: "Attempted, but the basic case does not work. What should happen: the project serves the Swagger UI at /api/doc with swagger-ui-express"
-      progressing: "Meets the basic case: the project serves the Swagger UI at /api/doc with swagger-ui-express. An edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Meets the basic case and the edge cases: the project serves the Swagger UI at /api/doc with swagger-ui-express. Bad input, empty results and error responses do not crash it"
+      preemerging: "Missing, or /api/doc fails to load."
+      beginning: "Installs swagger-ui-express, but does not serve /api/doc cleanly."
+      progressing: "Serves Swagger UI at /api/doc on normal runs, with minor configuration issues."
+      proficient: "Serves the complete Swagger UI cleanly at /api/doc with swagger-ui-express."
     - weight: 16
       description: "Every endpoint is documented"
-      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
-      beginning: "Attempted, but the basic case does not work. What should happen: the swaggerDocument lists every path and verb of the chosen assignment or lab"
-      progressing: "Meets the basic case: the swaggerDocument lists every path and verb of the chosen assignment or lab. An edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Meets the basic case and the edge cases: the swaggerDocument lists every path and verb of the chosen assignment or lab. Bad input, empty results and error responses do not crash it"
+      preemerging: "No endpoints are documented."
+      beginning: "Documents only one or two endpoints."
+      progressing: "Documents most paths and verbs of the chosen project, missing one."
+      proficient: "swaggerDocument lists every path and HTTP verb of the chosen assignment or lab."
     - weight: 12
       description: "Data schemas documented"
-      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
-      beginning: "Attempted, but the basic case does not work. What should happen: the swaggerDocument defines the schema of each request and response body"
-      progressing: "Meets the basic case: the swaggerDocument defines the schema of each request and response body. An edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Meets the basic case and the edge cases: the swaggerDocument defines the schema of each request and response body. Bad input, empty results and error responses do not crash it"
+      preemerging: "No request or response schemas."
+      beginning: "Lists partial or placeholder schemas."
+      progressing: "Defines schemas for most request and response bodies, missing some fields or types."
+      proficient: "Defines accurate schemas (fields and types) for every request and response body."
     - weight: 10
-      description: "Parameters, responses and status codes documented"
-      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
-      beginning: "Attempted, but the basic case does not work. What should happen: each endpoint lists its parameters, its response bodies and the status codes it returns"
-      progressing: "Meets the basic case: each endpoint lists its parameters, its response bodies and the status codes it returns. An edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Meets the basic case and the edge cases: each endpoint lists its parameters, its response bodies and the status codes it returns. Bad input, empty results and error responses do not crash it"
+      description: "Parameters, responses, and status codes documented"
+      preemerging: "Parameters and status codes are missing."
+      beginning: "Documents parameters or status codes for only one endpoint."
+      progressing: "Documents parameters and 200 responses, but omits error status codes."
+      proficient: "Documents parameters, response bodies, and both success and error status codes for every endpoint."
     - weight: 6
       description: "Authentication documented where it exists"
-      preemerging: "The service has authentication, but none is documented"
-      beginning: "Authentication is mentioned in text only"
-      progressing: "The authentication scheme is declared, but not applied to the endpoints that need it"
-      proficient: "The authentication scheme (for example OAuth or a token) is declared and applied to each protected endpoint; if there is no authentication, the README says so"
+      preemerging: "The service has authentication, but none is documented."
+      beginning: "Authentication is mentioned in prose only."
+      progressing: "Authentication scheme is declared, but not applied to protected endpoints."
+      proficient: "Declares and applies the authentication scheme (OAuth, JWT, etc.) on protected endpoints, or notes in the README that the chosen service has no authentication."
     - weight: 8
-      description: "CORS enabled so the endpoints can be tried"
-      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
-      beginning: "Attempted, but the basic case does not work. What should happen: the Try it out button on the Swagger page sends a request to the service and receives a response"
-      progressing: "Meets the basic case: the Try it out button on the Swagger page sends a request to the service and receives a response. An edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Meets the basic case and the edge cases: the Try it out button on the Swagger page sends a request to the service and receives a response. Bad input, empty results and error responses do not crash it"
+      description: "CORS enabled so endpoints can be tried"
+      preemerging: "Try it out fails due to missing CORS."
+      beginning: "CORS headers are partially configured, so Try it out still fails."
+      progressing: "Try it out succeeds for GET, with issues on write verbs."
+      proficient: "CORS is enabled so Swagger's Try it out button calls your service and receives responses cleanly."
     - weight: 6
       description: "Screenshot of /api/doc"
-      preemerging: "No screenshot"
-      beginning: "A screenshot is included, but it is not of /api/doc"
-      progressing: "A screenshot of /api/doc is included, but it shows only part of the page"
-      proficient: "A screenshot shows the whole /api/doc page for the running project"
+      preemerging: "No screenshot."
+      beginning: "Screenshot is included, but does not show /api/doc."
+      progressing: "Screenshot shows only part of /api/doc."
+      proficient: "Screenshot shows the complete /api/doc page for your running project."
     - weight: 4
-      description: "Code quality: structure and style guide"
-      preemerging: "The code is one tangled block, or it departs sharply from the course style guide throughout"
-      beginning: "The code runs, but long functions, repeated code or unclear structure make it hard to read, and the style guide is missed in several places"
-      progressing: "The code is split into sensible functions or modules and mostly follows the style guide, with a few slips (for example a long function or inconsistent indentation)"
-      proficient: "The code is split into short, single-purpose functions or modules, has no repeated blocks, and follows the style guide throughout"
+      description: "Code quality: structure and style"
+      preemerging: "One tangled block of code that ignores readability and formatting."
+      beginning: "Runs, but long functions, repeated code, or inconsistent formatting make it hard to read."
+      progressing: "Split into sensible functions or modules with mostly consistent formatting and a few minor slips."
+      proficient: "Split into short, single-purpose functions or modules with no duplicated blocks and consistent formatting throughout."
     - weight: 4
-      description: "Submitted on time"
-      preemerging: "Not submitted, or submitted after the deliverable closed (10 days after the due date, and never during finals week)"
-      beginning: "Submitted 6 to 10 days after the due date, so 60% to 100% of the late penalty applies"
-      progressing: "Submitted 1 to 5 days after the due date, with the 10% per day late penalty applied"
-      proficient: "Submitted by the due date, with the final commit and the submission both timestamped on or before it"
+      description: "On time"
+      preemerging: "Not submitted before the lab locks (10 days after the due date, or the last day of class)."
+      beginning: "Submitted two or more days late, before the lock."
+      progressing: "Submitted up to one day late."
+      proficient: "Submitted by 11:59 PM Eastern on the due date, with final commit and submission both on time."
     - weight: 4
       description: "Submission logistics"
-      preemerging: "Nothing arrives in the required place, or the repository or link cannot be opened by the grader"
-      beginning: "Submitted, but with a logistics error such as the wrong repository, work left on a side branch, or a broken link in the README"
-      progressing: "Submitted correctly in your GitHub Classroom repository for this lab (the lab's clone link), with the final work on the main branch, with one small slip (for example one link that needs fixing)"
-      proficient: "Submitted once, correctly, in your GitHub Classroom repository for this lab (the lab's clone link), with the final work on the main branch; every required link opens without asking for a login, and nothing is left on a side branch"
+      preemerging: "Nothing arrives in GitHub Classroom, or the grader cannot open the repository."
+      beginning: "Wrong repository, work left on a side branch, or broken links in the README."
+      progressing: "Submitted on main in your GitHub Classroom repository, with one minor link or setup slip."
+      proficient: "Submitted once on main in your GitHub Classroom repository (from the clone link on this page), with all links opening without a login."
     - weight: 5
-      description: "Documentation"
-      preemerging: "No README and no comments"
-      beginning: "A README exists but is a template or a single line, and comments are missing or restate the code line by line"
-      progressing: "The README covers which assignment or lab you documented, how to open /api/doc and how to run the project, but leaves out how to install and run it; comments explain most non-trivial code"
-      proficient: "The README covers which assignment or lab you documented, how to open /api/doc and how to run the project, and gives the exact commands to install and run; comments and docstrings explain every non-trivial function and decision"
+      description: "Documented"
+      preemerging: "No README and no comments."
+      beginning: "Template or one-line README, with missing or unhelpful comments."
+      progressing: "README names the documented project and /api/doc URL, but omits exact install/run commands; most non-trivial code is commented."
+      proficient: "README has your name at the top, names the documented project, explains how to open /api/doc, and gives exact install/run commands; comments explain non-trivial code."
     - weight: 4
       description: "All required files included"
-      preemerging: "Most required files are missing, or the submission does not open"
-      beginning: "Several required files are missing or will not open"
-      progressing: "One required file is missing or will not open"
-      proficient: "Every required file is present and opens: the project with the Swagger document, package.json, the README and the screenshot"
+      preemerging: "Most required files are missing or will not open."
+      beginning: "Several required files are missing."
+      progressing: "One required file is missing."
+      proficient: "Project source, Swagger document (such as swagger.json), package.json, README.md, and /api/doc screenshot are all present and open cleanly."
     - weight: 3
       description: "Nothing extraneous"
-      preemerging: "The submission is full of generated or private material (dependency folders, build output, IDE or OS files, keys or passwords)"
-      beginning: "Several unneeded items are committed, such as a dependency folder, IDE or OS files, or old copies of the work"
-      progressing: "One unneeded item is committed (for example a stray file or a duplicate copy)"
-      proficient: "Only needed files are committed: no dependency folders (node_modules), no build output, no IDE or OS files, no old or duplicate copies, and no keys, tokens or passwords"
+      preemerging: "Repository contains node_modules, build output, IDE files, or secrets."
+      beginning: "Several unneeded files are committed."
+      progressing: "One stray or duplicate file is committed."
+      proficient: "Only needed files are committed: no node_modules, build output, IDE or OS files, duplicate copies, or secrets."
     - weight: 3
-      description: "Organization"
-      preemerging: "Files are dumped in one folder with no structure, or cannot be told apart"
-      beginning: "Some structure exists, but related files are scattered or formatting varies from file to file"
-      progressing: "A clear folder layout with one or two inconsistencies"
-      proficient: "A clear, logical folder layout, with source, documentation and supporting files in separate, predictable places, and consistent formatting throughout"
+      description: "Well organized"
+      preemerging: "Files are dumped together with no clear structure."
+      beginning: "Some structure exists, but related files are scattered or formatting varies."
+      progressing: "Clear layout with one or two inconsistencies."
+      proficient: "Logical folder layout with source, Swagger doc, screenshot, and README in predictable places and consistent formatting."
     - weight: 3
-      description: "Naming"
-      preemerging: "Names ignore what the assignment specifies and follow no consistent convention"
-      beginning: "Many files, functions or variables have unclear or inconsistent names (for example x, temp, final2), or names the assignment specifies are not used"
-      progressing: "Uses the names the assignment specifies, and a mostly consistent convention elsewhere; one or two names are unclear or inconsistent"
-      proficient: "Uses every name the assignment specifies; everything else follows a reasonable convention of your choosing, applied consistently, with names that say what each file, function and variable is for. No particular convention is required"
+      description: "Properly named"
+      preemerging: "Names ignore what this page specifies and follow no consistent convention."
+      beginning: "Several files, functions, or variables have unclear or inconsistent names (such as x, temp, final2)."
+      progressing: "Uses every name this page specifies and a mostly consistent convention elsewhere, with one or two unclear names."
+      proficient: "Uses every name this page specifies; everything else follows one consistent, descriptive convention of your choosing."
 
 tags:
   - documentation
-  
+
 ---
 
-In this lab, you will document a web service using [Swagger](https://swagger.io/docs/specification/2-0/basic-structure/).
+## What to Do
 
-You can add a Swagger renderer to your web service via:
+Pick one of your earlier Node.js web service assignments or labs and add interactive [Swagger](https://swagger.io/docs/specification/2-0/basic-structure/) documentation served at `/api/doc`.
 
-```javascript
-const swaggerUi = require("swagger-ui-express");
-```
+1. Install and import `swagger-ui-express`, load your Swagger JSON document, and mount it at `/api/doc`:
 
-You can then document your data schema using a JSON structure:
+   ```javascript
+   const swaggerUi = require("swagger-ui-express");
+   const swaggerDocument = require("./swagger.json");
 
-```javascript
-const swaggerDocument = <JSON HERE>
-```
+   app.use('/api/doc', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
+   ```
 
-You can get an example JSON structure by going [here](https://editor.swagger.io/), and exporting the structure that you find to a JSON file (under the `File` menu at the website).
+   You can start from an example schema at [editor.swagger.io](https://editor.swagger.io/) (**File -> Convert and save as JSON**), or see [this Node.js Swagger guide](https://levelup.gitconnected.com/the-simplest-way-to-add-swagger-to-a-node-js-project-c2a4aa895a3c) for documenting authentication (such as OAuth).
+2. Document **every endpoint** of your chosen project: paths, HTTP verbs, parameters, request/response schemas, status codes, and authentication (if the service uses any).
+3. Enable CORS on your Express app so Swagger's **Try it out** button can call your endpoints directly.
+4. Start your server, test endpoints via `/api/doc`, and save a full screenshot of `/api/doc`.
 
-You can instantiate a path to your Swagger document as follows, which you can access at your usual URL with `/api/doc` appended to the end (as configured below):
-
-```javascript
-app.use('/api/doc', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
-```
-
-You can even document your authentication paths, such as OAuth!  [See here for additional description of documentation structures supported by Swagger.](https://levelup.gitconnected.com/the-simplest-way-to-add-swagger-to-a-node-js-project-c2a4aa895a3c)
-
-Note that you will need to enable CORS to try out the endpoints!
-
-Here is a minimal working example:
+Here is a minimal working example for reference:
 
 <iframe src="{{ site.baseurl }}/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-WebMobile%2Fgh-pages%2Ffiles%2Freplit%2FSwaggerExample.zip&title=SwaggerExample"
   height="600px"
@@ -143,19 +136,29 @@ Here is a minimal working example:
   frameborder="no"
   allowfullscreen="true"
   sandbox="allow-scripts allow-same-origin">
-</iframe>  
-
-## Part 1: Adding Swagger Documentation
-
-Add Swagger documentation to one of your assignments or labs, and take a screenshot of the `/api/doc` page that is served when you run the project.
+</iframe>
 
 ## What to Turn In
 
-Submit your work in your GitHub Classroom repository for this lab (the clone link is on this page), with the final work on the `main` branch. Put these files in the repository:
+Submit your work on the `main` branch of your GitHub Classroom repository (use the clone link at the top of this page):
 
-1. The project you documented, including its Swagger document (such as `swagger.json`).
+1. Your documented project source code and Swagger file (such as `swagger.json`).
 2. `package.json`.
-3. A screenshot of the `/api/doc` page.
-4. A `README.md` that explains how to install and run your work, with your name at the top.
+3. A screenshot of the running `/api/doc` page.
+4. `README.md` with your name at the top, which earlier project you documented, whether it uses authentication, how to open `/api/doc`, and exact install and run commands.
 
-Use the file names this page gives; otherwise name files clearly and use the same convention throughout. Do not include `node_modules`, build output, IDE or operating system files (such as `.idea`, `.vscode` or `.DS_Store`), old copies of your work, or any keys, tokens or passwords. Add a `.gitignore` so these stay out of the repository.
+Keep `node_modules`, build output, IDE or OS files (`.idea`, `.vscode`, `.DS_Store`), and secrets out of the repository with a `.gitignore`.
+
+## How It Is Graded
+
+The rubric below checks `/api/doc` serving, complete endpoint/schema/parameter/status documentation, authentication documentation where applicable, CORS for Try it out, your screenshot, and clean submission on time. Matching the Proficient column in every row earns full credit.
+
+## Self-Check
+
+Before you push your final commit, verify:
+
+- [ ] `/api/doc` loads Swagger UI and lists every path and verb of your chosen project.
+- [ ] Every endpoint documents parameters, request/response schemas, and success/error status codes.
+- [ ] CORS is enabled and **Try it out** receives a live response from your server.
+- [ ] A full screenshot of `/api/doc` is committed in the repo.
+- [ ] `README.md` has your name, install/run commands, and how to open `/api/doc`.
