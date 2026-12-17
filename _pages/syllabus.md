@@ -205,7 +205,8 @@ schedule:
   deliverables:
   - dtitle: "Programming Assignment: Warmup Handed Out"
     dlink: "Assignments/Warmup"
-    points: 15  
+    points: 15
+    rubricpath: "_pages/Assignments/asmt-warmup.md"
 - week: "0"
   date: "1"
   title: "Anatomy of an HTTP Request with Wireshark"
@@ -216,7 +217,8 @@ schedule:
   deliverables:
   - dtitle: "Programming Assignment: Warmup Due"
     dlink: "Assignments/Warmup"
-    points: 15  
+    points: 15
+    rubricpath: "_pages/Assignments/asmt-warmup.md"
 - week: "1"
   date: "0"
   title: "TCP Socket Programming in Python"  
@@ -377,7 +379,7 @@ schedule:
     - dtitle: "Lab: Food Bank Map Handed Out"
       dlink: "./Labs/FoodBankMap"
       points: 100    
-      rubricpath: "_pages/Labs/lab-foodbankmap.md"
+      rubricpath: "_pages/Labs/labs-foodbankmap.md"
     - dtitle: "Programming Assignment: RESTful Services First Draft Due"
       dlink: "./Assignments/Service"
       points: 9
@@ -407,7 +409,7 @@ schedule:
     - dtitle: "Lab: Food Bank Map Due"
       dlink: "./Labs/FoodBankMap"
       points: 100  
-      rubricpath: "_pages/Labs/lab-foodbankmap.md"
+      rubricpath: "_pages/Labs/labs-foodbankmap.md"
     - dtitle: "Lab: GraphQL Handed Out"
       dlink: "./Labs/GraphQL"
       points: 100         
@@ -432,7 +434,7 @@ schedule:
     - dtitle: "Lab: GraphQL Due"
       dlink: "./Labs/GraphQL"
       points: 100 
-      rubricpath: "_pages/Labs/lab-foodbankmap.md"
+      rubricpath: "_pages/Labs/lab-graphql.md"
     - dtitle: "Lab: Swagger Handed Out"
       dlink: "./Labs/Swagger"
       points: 100  

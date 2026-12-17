@@ -105,3 +105,14 @@ tags:
 In this lab, you will identify one of your webpages from any lab or assignment, and evaluate it using the [WAVE Accessibility Evaluation Tool](https://wave.webaim.org/) or [WAVE plugin extension](https://wave.webaim.org/extension/).
 
 Write up a report of the deficiencies that you identify, and fix them.  Submit your "before" and "after" versions.  In your report, discuss the types of deficiencies that were most commonly identified and how you can avoid these.  In what ways will your content be easier to consume by all audiences thanks to the improvements that you've made?
+
+## What to Turn In
+
+Submit your work in your GitHub Classroom repository for this lab (the clone link is on this page), with the final work on the `main` branch. Put these files in the repository:
+
+1. The "before" version of your page.
+2. The "after" version of your page.
+3. Your report on the deficiencies, the fixes, and the two discussion questions, either in your `README.md` or in a separate report file.
+4. A `README.md` that explains how to install and run your work, with your name at the top.
+
+Name files as the lab asks and as the course style guide describes; where it names none, use short descriptive names such as `<assignment>-<lastname>` for any extra document you add. Do not include `node_modules`, build output, IDE or operating system files (such as `.idea`, `.vscode` or `.DS_Store`), old copies of your work, or any keys, tokens or passwords. Add a `.gitignore` so these stay out of the repository.

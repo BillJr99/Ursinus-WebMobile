@@ -135,3 +135,14 @@ You can pass a user ID back to the user, to which you associate the correspondin
 Perform a GET request to `https://api.github.com/user` with header: `Authorization: token <ACCESS TOKEN>` to test that the OAuth protocol you implemented successfully authenticated the user.  You could use this account information as the basis of your own app authentication, avoiding the need to store a password for the user.
 
 [^1]: [https://www.sohamkamani.com/blog/javascript/2018-06-24-oauth-with-node-js/](https://www.sohamkamani.com/blog/javascript/2018-06-24-oauth-with-node-js/)
+
+## What to Turn In
+
+Submit your work in your GitHub Classroom repository for this lab (the clone link is on this page), with the final work on the `main` branch. Put these files in the repository:
+
+1. Your express code.
+2. `package.json`.
+3. A screenshot or output showing the user information that was returned.
+4. A `README.md` that explains how to install and run your work, with your name at the top.
+
+Name files as the lab asks and as the course style guide describes; where it names none, use short descriptive names such as `<assignment>-<lastname>` for any extra document you add. Do not include `node_modules`, build output, IDE or operating system files (such as `.idea`, `.vscode` or `.DS_Store`), old copies of your work, or any keys, tokens or passwords. Add a `.gitignore` so these stay out of the repository. Never commit your Client ID or Client Secret; describe in the README how to set them.

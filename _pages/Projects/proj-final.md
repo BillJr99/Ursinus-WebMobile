@@ -164,3 +164,16 @@ Some possible projects include:
 
 ## Extra Credit (Up to 30%)
 If you deploy your project publicly and make your repository/repositories publicly open source (please note this in your README), I will award 10% extra credit to your project.  Additionally, if you propose to deploy your project to a stakeholder group, and successfully do so, I will award 20% extra credit to your project!  Please note that you must propose the stakeholder group to the instructor when the interface and/or project proposal are due, and the instructor and stakeholder group must agree up front to participate!
+
+## What to Turn In
+
+Each team submits once, in the team's GitHub Classroom repository for this project (the clone link is on this page), with the final work on the `main` branch. Put these in the repository:
+
+1. Your server and your client.
+2. Your tests.
+3. Your Swagger document.
+4. `package.json`, so the project can be installed with `npm install`.
+5. A `README.md` that lists every team member, gives the project proposal and your interface definition, explains how to install, configure authentication, run the tests and run the project, and says whether the repository is public (for the extra credit).
+6. The link to your team's presentation screencast, in your `README.md`.
+
+Name files as the course style guide describes. Do not include `node_modules`, build output, IDE or operating system files, old copies of your work, or any keys, tokens or passwords, and add a `.gitignore` so these stay out of the repository.

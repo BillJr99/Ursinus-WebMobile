@@ -148,3 +148,14 @@ Here is a minimal working example:
 ## Part 1: Adding Swagger Documentation
 
 Add Swagger documentation to one of your assignments or labs, and take a screenshot of the `/api/doc` page that is served when you run the project.
+
+## What to Turn In
+
+Submit your work in your GitHub Classroom repository for this lab (the clone link is on this page), with the final work on the `main` branch. Put these files in the repository:
+
+1. The project you documented, including its Swagger document (such as `swagger.json`).
+2. `package.json`.
+3. A screenshot of the `/api/doc` page.
+4. A `README.md` that explains how to install and run your work, with your name at the top.
+
+Name files as the lab asks and as the course style guide describes; where it names none, use short descriptive names such as `<assignment>-<lastname>` for any extra document you add. Do not include `node_modules`, build output, IDE or operating system files (such as `.idea`, `.vscode` or `.DS_Store`), old copies of your work, or any keys, tokens or passwords. Add a `.gitignore` so these stay out of the repository.

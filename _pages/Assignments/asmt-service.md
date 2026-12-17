@@ -167,3 +167,15 @@ Develop a service client in node.js or a browser webpage to invoke each operatio
 ## Part 4: Presentation
 
 Make a [Screencast](https://screencast-o-matic.com/) in which you demonstrate your program, and also review your codebase.  Imagine you are explaining how to use these API's to a new web service developer.  Give them a thorough tour!  I hope to solicit volunteers to demo their programs to the class!
+
+## What to Turn In
+
+Submit your work in your GitHub Classroom repository for this assignment (the clone link is on this page), with the final work on the `main` branch. Put these files in the repository:
+
+1. Your service code, including the model, and your client.
+2. `package.json`, so the service can be installed with `npm install`.
+3. The design document, including the discussion with your partner, in your `README.md` (or linked from it).
+4. The link to your screencast, in your `README.md`.
+5. A `README.md` that explains how to install and run your work, with your name at the top.
+
+Name files as the assignment asks and as the course style guide describes; where it names none, use short descriptive names such as `<assignment>-<lastname>` for any extra document you add. Do not include `node_modules`, build output, IDE or operating system files (such as `.idea`, `.vscode` or `.DS_Store`), old copies of your work, or any keys, tokens or passwords. Add a `.gitignore` so these stay out of the repository.

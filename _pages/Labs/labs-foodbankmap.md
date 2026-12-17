@@ -328,3 +328,15 @@ You will want to make your json object that you get from your food bank call a g
  Finally, add a `div` tag to the webpage, and set its `innerHTML` value to the name, address, and computed distance of that food bank, so that they appear on the browser page.
 
 [^1]: The Google Map code example is adapted from [Google Maps Platform Documentation](https://developers.google.com/maps/documentation/javascript/adding-a-google-map), which is licensed under the [Apache 2.0 License](https://www.apache.org/licenses/LICENSE-2.0).  Under the terms of this license, the code example here is also licensed under the [Apache 2.0 License](https://www.apache.org/licenses/LICENSE-2.0), with attribution to the Google Maps Platform and Google.
+
+## What to Turn In
+
+Submit your work in your GitHub Classroom repository for this lab (the clone link is on this page), with the final work on the `main` branch. Put these files in the repository:
+
+1. Your service code and your map page.
+2. `package.json`.
+3. Your test results, in your `README.md`.
+4. A screenshot of your map.
+5. A `README.md` that explains how to install and run your work, with your name at the top.
+
+Name files as the lab asks and as the course style guide describes; where it names none, use short descriptive names such as `<assignment>-<lastname>` for any extra document you add. Do not include `node_modules`, build output, IDE or operating system files (such as `.idea`, `.vscode` or `.DS_Store`), old copies of your work, or any keys, tokens or passwords. Add a `.gitignore` so these stay out of the repository. Do not commit your Google API key; describe in the README how to set it.

@@ -106,3 +106,13 @@ Use the latitude and longitude to query the `stationlist` Feed Type.  Choose the
 
 ## Step 3: Getting the Current Weather Conditions
 Now, use the `obs` Feed Type to obtain the current weather conditions.  You can use the `station_id` that you just obtained as the query parameter here.  Print out at least 4 fields to the console, with appropriate labels so that you can read it.
+
+## What to Turn In
+
+Submit your work in your GitHub Classroom repository for this lab (the clone link is on this page), with the final work on the `main` branch. Put these files in the repository:
+
+1. Your node.js source code.
+2. `package.json`.
+3. A `README.md` that explains how to install and run your work, with your name at the top.
+
+Name files as the lab asks and as the course style guide describes; where it names none, use short descriptive names such as `<assignment>-<lastname>` for any extra document you add. Do not include `node_modules`, build output, IDE or operating system files (such as `.idea`, `.vscode` or `.DS_Store`), old copies of your work, or any keys, tokens or passwords. Add a `.gitignore` so these stay out of the repository.

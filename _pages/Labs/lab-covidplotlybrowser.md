@@ -229,3 +229,14 @@ for(var key in dict) { // you can iterate the dict!
 }
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-WebMobile/viz/#webmobile-lab-covidplotlybrowser-1) <!-- code-viz link -->
+
+## What to Turn In
+
+Submit your work in your GitHub Classroom repository for this lab (the clone link is on this page), with the final work on the `main` branch. Put these files in the repository:
+
+1. Your HTML page and script.
+2. A screenshot of your plot, in your `README.md`.
+3. Your answers to the Step 1 questions, in your `README.md`.
+4. A `README.md` that explains how to install and run your work, with your name at the top.
+
+Name files as the lab asks and as the course style guide describes; where it names none, use short descriptive names such as `<assignment>-<lastname>` for any extra document you add. Do not include `node_modules`, build output, IDE or operating system files (such as `.idea`, `.vscode` or `.DS_Store`), old copies of your work, or any keys, tokens or passwords. Add a `.gitignore` so these stay out of the repository.
