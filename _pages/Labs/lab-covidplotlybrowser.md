@@ -6,6 +6,7 @@ title: "Web and Mobile Development: COVID Plot.ly Browser Client"
 
 info:
   coursenum: CS471
+  purpose: "To call a public JSON REST API directly from the browser, parse and format the data in JavaScript, and render an interactive line chart with Plot.ly."
   githubclassroom:
     clonelink: https://classroom.github.com/a/ZLKU7ftG
   points: 100
@@ -15,184 +16,188 @@ info:
   rubric:
     - weight: 8
       description: "Step 1: tutorial questions answered"
-      preemerging: "No answers"
-      beginning: "One of the two questions (what makes plot.ly draw a bar chart, how the plot knew to render in plotly-div) is answered"
-      progressing: "Both are answered, but one is incomplete or wrong"
-      proficient: "Both are answered correctly in the README, citing the lines of the script"
+      preemerging: "No answers."
+      beginning: "Answers only one of the two questions (what makes Plot.ly draw a bar chart, and how the plot knew to render in plotly-div)."
+      progressing: "Answers both questions, with one incomplete or wrong."
+      proficient: "Answers both questions accurately in the README, citing the relevant lines of the script."
     - weight: 6
-      description: "Step 1: a different animal added to a trace"
-      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
-      beginning: "Attempted, but the basic case does not work. What should happen: the sample plot shows an extra animal with a value you chose"
-      progressing: "Meets the basic case: the sample plot shows an extra animal with a value you chose. An edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Meets the basic case and the edge cases: the sample plot shows an extra animal with a value you chose. Bad input, empty results and error responses do not crash it"
+      description: "Step 1: extra animal added to a trace"
+      preemerging: "Missing, or the page fails to render."
+      beginning: "Edits the script, but no new animal appears on the chart."
+      progressing: "Adds an extra animal to a trace, with a minor label or display slip."
+      proficient: "Adds a different animal with a chosen value to one or both traces and renders cleanly."
     - weight: 12
       description: "Step 2: GET request to the COVID Tracking API"
-      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
-      beginning: "Attempted, but the basic case does not work. What should happen: the page requests the daily states JSON, parses it with JSON.parse and logs it to the browser console"
-      progressing: "Meets the basic case: the page requests the daily states JSON, parses it with JSON.parse and logs it to the browser console. An edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Meets the basic case and the edge cases: the page requests the daily states JSON, parses it with JSON.parse and logs it to the browser console. Bad input, empty results and error responses do not crash it"
+      preemerging: "Missing, or never sends the request."
+      beginning: "Sends a request, but does not parse the JSON or log the result."
+      progressing: "Fetches the daily states JSON, parses it with JSON.parse, and logs it on normal responses, but mishandles errors."
+      proficient: "Fetches the daily states JSON, parses it with JSON.parse, logs it to the console, and handles network or parse errors cleanly."
     - weight: 14
       description: "Step 2: xarr and yarr built for one state"
-      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
-      beginning: "Attempted, but the basic case does not work. What should happen: the arrays xarr (dates) and yarr (positive counts) hold only the records for the state you chose, such as PA"
-      progressing: "Meets the basic case: the arrays xarr (dates) and yarr (positive counts) hold only the records for the state you chose, such as PA. An edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Meets the basic case and the edge cases: the arrays xarr (dates) and yarr (positive counts) hold only the records for the state you chose, such as PA. Bad input, empty results and error responses do not crash it"
+      preemerging: "Missing, or arrays are empty."
+      beginning: "Builds arrays without filtering to one state."
+      progressing: "Filters to one chosen state (such as PA) into xarr (dates) and yarr (positive counts), with minor missing-value issues."
+      proficient: "Builds xarr and yarr cleanly for one chosen state (such as PA), handling missing or null positive counts without crashing."
     - weight: 8
       description: "Step 2: dates converted to yyyy-mm-dd"
-      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
-      beginning: "Attempted, but the basic case does not work. What should happen: each yyyymmdd date is converted with substring to the yyyy-mm-dd form plot.ly expects"
-      progressing: "Meets the basic case: each yyyymmdd date is converted with substring to the yyyy-mm-dd form plot.ly expects. An edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Meets the basic case and the edge cases: each yyyymmdd date is converted with substring to the yyyy-mm-dd form plot.ly expects. Bad input, empty results and error responses do not crash it"
+      preemerging: "Dates are left in yyyymmdd format or missing."
+      beginning: "Attempts date formatting, but produces invalid yyyy-mm-dd strings."
+      progressing: "Converts yyyymmdd dates to yyyy-mm-dd using substring, with minor edge-case slips."
+      proficient: "Converts every yyyymmdd date cleanly to yyyy-mm-dd for Plot.ly."
     - weight: 14
       description: "Step 3: plot rendered in plotly-div"
-      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
-      beginning: "Attempted, but the basic case does not work. What should happen: a line plot with the trace and layout appears in the plotly-div element, with the x axis range running to the current date"
-      progressing: "Meets the basic case: a line plot with the trace and layout appears in the plotly-div element, with the x axis range running to the current date. An edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Meets the basic case and the edge cases: a line plot with the trace and layout appears in the plotly-div element, with the x axis range running to the current date. Bad input, empty results and error responses do not crash it"
+      preemerging: "No plot renders."
+      beginning: "Plot renders, but uses the wrong chart type or missing layout."
+      progressing: "Renders a line plot in plotly-div, but leaves the x-axis range outdated."
+      proficient: "Renders a line plot in plotly-div with trace and layout configured and the x-axis range updated to the desired end date."
     - weight: 6
       description: "Step 3: plot values and labels are correct"
-      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
-      beginning: "Attempted, but the basic case does not work. What should happen: the plotted counts match the API data and the title, axis labels and trace name read correctly"
-      progressing: "Meets the basic case: the plotted counts match the API data and the title, axis labels and trace name read correctly. An edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Meets the basic case and the edge cases: the plotted counts match the API data and the title, axis labels and trace name read correctly. Bad input, empty results and error responses do not crash it"
+      preemerging: "Plotted values do not match the API data."
+      beginning: "Values appear, but title, axis labels, or trace name are missing or wrong."
+      progressing: "Plotted values match the API data with one minor label slip."
+      proficient: "Plotted counts match the API data and the title, axis labels, and trace name are accurate and clear."
     - weight: 6
-      description: "Code quality: structure and style guide"
-      preemerging: "The code is one tangled block, or it departs sharply from the course style guide throughout"
-      beginning: "The code runs, but long functions, repeated code or unclear structure make it hard to read, and the style guide is missed in several places"
-      progressing: "The code is split into sensible functions or modules and mostly follows the style guide, with a few slips (for example a long function or inconsistent indentation)"
-      proficient: "The code is split into short, single-purpose functions or modules, has no repeated blocks, and follows the style guide throughout"
+      description: "Code quality: structure and style"
+      preemerging: "One tangled block of code that ignores readability and formatting."
+      beginning: "Runs, but long functions, repeated code, or inconsistent formatting make it hard to read."
+      progressing: "Split into sensible functions with mostly consistent formatting and a few minor slips."
+      proficient: "Split into short, single-purpose functions with no duplicated blocks and consistent formatting throughout."
     - weight: 4
-      description: "Submitted on time"
-      preemerging: "Not submitted, or submitted after the deliverable closed (10 days after the due date, and never during finals week)"
-      beginning: "Submitted 6 to 10 days after the due date, so 60% to 100% of the late penalty applies"
-      progressing: "Submitted 1 to 5 days after the due date, with the 10% per day late penalty applied"
-      proficient: "Submitted by the due date, with the final commit and the submission both timestamped on or before it"
+      description: "On time"
+      preemerging: "Not submitted before the lab locks (10 days after the due date, or the last day of class)."
+      beginning: "Submitted two or more days late, before the lock."
+      progressing: "Submitted up to one day late."
+      proficient: "Submitted by 11:59 PM Eastern on the due date, with final commit and submission both on time."
     - weight: 4
       description: "Submission logistics"
-      preemerging: "Nothing arrives in the required place, or the repository or link cannot be opened by the grader"
-      beginning: "Submitted, but with a logistics error such as the wrong repository, work left on a side branch, or a broken link in the README"
-      progressing: "Submitted correctly in your GitHub Classroom repository for this lab (the lab's clone link), with the final work on the main branch, with one small slip (for example one link that needs fixing)"
-      proficient: "Submitted once, correctly, in your GitHub Classroom repository for this lab (the lab's clone link), with the final work on the main branch; every required link opens without asking for a login, and nothing is left on a side branch"
+      preemerging: "Nothing arrives in GitHub Classroom, or the grader cannot open the repository."
+      beginning: "Wrong repository, work left on a side branch, or broken links in the README."
+      progressing: "Submitted on main in your GitHub Classroom repository, with one minor link or setup slip."
+      proficient: "Submitted once on main in your GitHub Classroom repository (from the clone link on this page), with all links opening without a login."
     - weight: 5
-      description: "Documentation"
-      preemerging: "No README and no comments"
-      beginning: "A README exists but is a template or a single line, and comments are missing or restate the code line by line"
-      progressing: "The README covers your answers to the Step 1 questions, the state you plotted and how to open the page, but leaves out how to install and run it; comments explain most non-trivial code"
-      proficient: "The README covers your answers to the Step 1 questions, the state you plotted and how to open the page, and gives the exact commands to install and run; comments and docstrings explain every non-trivial function and decision"
+      description: "Documented"
+      preemerging: "No README and no comments."
+      beginning: "Template or one-line README, with missing or unhelpful comments."
+      progressing: "README includes your Step 1 answers and chosen state, but omits how to open/run the page; most non-trivial code is commented."
+      proficient: "README has your name at the top, answers both Step 1 questions, names the state plotted, and explains how to open/run the page; comments explain non-trivial code."
     - weight: 4
       description: "All required files included"
-      preemerging: "Most required files are missing, or the submission does not open"
-      beginning: "Several required files are missing or will not open"
-      progressing: "One required file is missing or will not open"
-      proficient: "Every required file is present and opens: the HTML page and script, the README with the Step 1 answers and a screenshot of your plot"
+      preemerging: "Most required files are missing or will not open."
+      beginning: "Several required files are missing."
+      progressing: "One required file is missing."
+      proficient: "HTML page, script, README.md (with Step 1 answers), and a screenshot of your plot are all present and open cleanly."
     - weight: 3
       description: "Nothing extraneous"
-      preemerging: "The submission is full of generated or private material (dependency folders, build output, IDE or OS files, keys or passwords)"
-      beginning: "Several unneeded items are committed, such as a dependency folder, IDE or OS files, or old copies of the work"
-      progressing: "One unneeded item is committed (for example a stray file or a duplicate copy)"
-      proficient: "Only needed files are committed: no dependency folders (node_modules), no build output, no IDE or OS files, no old or duplicate copies, and no keys, tokens or passwords"
+      preemerging: "Repository contains node_modules, build output, IDE files, or secrets."
+      beginning: "Several unneeded files are committed."
+      progressing: "One stray or duplicate file is committed."
+      proficient: "Only needed files are committed: no node_modules, build output, IDE or OS files, duplicate copies, or secrets."
     - weight: 3
-      description: "Organization"
-      preemerging: "Files are dumped in one folder with no structure, or cannot be told apart"
-      beginning: "Some structure exists, but related files are scattered or formatting varies from file to file"
-      progressing: "A clear folder layout with one or two inconsistencies"
-      proficient: "A clear, logical folder layout, with source, documentation and supporting files in separate, predictable places, and consistent formatting throughout"
+      description: "Well organized"
+      preemerging: "Files are dumped together with no clear structure."
+      beginning: "Some structure exists, but related files are scattered or formatting varies."
+      progressing: "Clear layout with one or two inconsistencies."
+      proficient: "Logical folder layout with HTML, scripts, screenshot, and documentation in predictable places and consistent formatting."
     - weight: 3
-      description: "Naming"
-      preemerging: "Names ignore what the assignment specifies and follow no consistent convention"
-      beginning: "Many files, functions or variables have unclear or inconsistent names (for example x, temp, final2), or names the assignment specifies are not used"
-      progressing: "Uses the names the assignment specifies, and a mostly consistent convention elsewhere; one or two names are unclear or inconsistent"
-      proficient: "Uses every name the assignment specifies; everything else follows a reasonable convention of your choosing, applied consistently, with names that say what each file, function and variable is for. No particular convention is required"
+      description: "Properly named"
+      preemerging: "Names ignore what this page specifies and follow no consistent convention."
+      beginning: "Several files, functions, or variables have unclear or inconsistent names (such as x, temp, final2)."
+      progressing: "Uses every name this page specifies and a mostly consistent convention elsewhere, with one or two unclear names."
+      proficient: "Uses every name this page specifies; everything else follows one consistent, descriptive convention of your choosing."
 
 tags:
   - restclient
-  
+
 ---
 
-In this lab, you will use the [plot.ly](http://plot.ly) service to generate a graphical plot that will be fed back to your browser as an image, as if you had loaded it statically from a web server.  Specifically, we will download current COVID positivity data across the United States to generate the graph.
+## What to Do
 
-## Step 1: A plot.ly Tutorial
-First, deploy [this tutorial](https://chart-studio.plotly.com/~PlotBot/880.js) in [repl.it](http://repl.it) to test out the plot.ly service.  You can save your file as a `html` webpage, uncomment the HTML code, and place the provided JavaScript where specified inside the `<script>` tag.  When you open the webpage, you should see a sample plot with two traces.  Inspect the JavaScript source code, specifically:
+In this lab, you fetch daily COVID positivity data in the browser and plot it with [Plot.ly](http://plot.ly).
 
-- What makes plot.ly generate a bar chart here?
-- How did the plot "know" to render in the `plotly-div` HTML `div` element?
-- Add a different animal to one or both of the traces, with a value of your choice.
+### Step 1: Run the Plot.ly Tutorial
 
-## Step 2: Downloading COVID Data
-In the `<script>` section, [make an HTTP GET request](https://www.w3schools.com/xml/xml_http.asp) to the [COVID Tracking API](https://covidtracking.com/data/api).  For now, you can `console.log()` the text returned, so that it prints to the browser console window.  Specifically, you will use this endpoint: [https://api.covidtracking.com/v1/states/daily.json](https://api.covidtracking.com/v1/states/daily.json).  
+1. Deploy [this Plot.ly tutorial](https://chart-studio.plotly.com/~PlotBot/880.js) in an HTML page (for example on [repl.it](http://repl.it) or locally). Uncomment the HTML markup and place the JavaScript inside the `<script>` tag.
+2. Open the page and verify you see a bar chart with two traces.
+3. Inspect the JavaScript and answer these two questions in your `README.md` (citing the relevant lines):
+   - **What makes Plot.ly generate a bar chart here?**
+   - **How did the plot "know" to render in the `plotly-div` HTML `div` element?**
+4. Add a different animal with a value of your choice to one or both traces, and confirm it renders.
 
-You can try out this API from the console using curl as follows (this example filters out only those objects whose state is PA):
+### Step 2: Fetch and Format COVID Data
 
-`curl --silent 'https://api.covidtracking.com/v1/states/daily.json' | jq '.[] | select(.state == "PA")'`
+1. In your `<script>` section, [make an HTTP GET request](https://www.w3schools.com/xml/xml_http.asp) to the [COVID Tracking API](https://covidtracking.com/data/api) endpoint:
+   `https://api.covidtracking.com/v1/states/daily.json`
+   (You can preview PA records from a terminal with:
+   `curl --silent 'https://api.covidtracking.com/v1/states/daily.json' | jq '.[] | select(.state == "PA")'`)
+2. Parse the response with `var responseObj = JSON.parse(xhttp.responseText);` and log it to the browser console with `console.log()` to inspect its fields.
+3. Filter the records to a single state (such as `PA`) and build two parallel arrays: `xarr` for dates and `yarr` for `positive` counts.
+4. Plot.ly expects dates as `yyyy-mm-dd`, while the API returns `yyyymmdd`. Convert each date with `substring`:
 
-Create two arrays for your plot: the `date` and the `positive` field (for the count of positive cases on that date).  For simplicity, only add those records whose `state` is a particular state, like PA.  You can obtain a JSON object (an array that you can iterate) as follows: `var responseObj = JSON.parse(xhttp.responseText);`.
+   ```javascript
+   var dt = row['date'].toString(10);
+   dt = dt.substring(0, 4) + "-" + dt.substring(4, 6) + "-" + dt.substring(6, 8);
+   ```
 
-Note that plot.ly expects dates to be in the form `yyyy-mm-dd`, while this data reports the date in `yyyymmdd` format.  Using the `str.substring` method, convert your date to the proper format.  You can read the date and convert it to a string like this: 
+### Step 3: Render the Line Plot
 
-```java
-var dt = row['date'].toString(10);
-dt = dt.substring(0, 4) + "-" + dt.substring(4, 6) + "-" + dt.substring(6, 8);
-```
-
-## Step 3: Plotting COVID Data
-Name your two arrays `xarr` and `yarr` for your dates and positive test counts, respectively.  You can use the following layout to plot your values in plot.ly.  Feel free to create your own layout; however, I have provided this one here so that you do not have to manually configure all the settings.  Visit [this page](https://currentmillis.com/) to get the current time in milliseconds since the epoch, which you can use to populate your x-axis `range` variable to plot to the current date.
+Plot `xarr` and `yarr` inside `plotly-div`. You may write your own layout or adapt the starter below (update the second `range` timestamp using [currentmillis.com](https://currentmillis.com/) so the x-axis covers the full date range you want):
 
 ```javascript
 trace = {
     uid: 'abc123',
     line: {
-      color: 'rgb(255, 127, 14)', 
-      shape: 'spline', 
+      color: 'rgb(255, 127, 14)',
+      shape: 'spline',
       width: 3
-    },  
-    mode: 'lines', 
+    },
+    mode: 'lines',
     name: "PA COVID Positives",
-    type: 'scatter', 
+    type: 'scatter',
     x: xarr,
     y: yarr
 };
 
 layout = {
-  title: 'COVID Daily Positives', 
-  width: 1024, 
+  title: 'COVID Daily Positives',
+  width: 1024,
   xaxis: {
-    type: 'date', 
-    title: 'Date', 
-    range: [1583020800000, 1598918400000], // 3/1/2020 to 9/1/2020 in epoch milliseconds (https://www.epochconverter.com/); change these to your desired date - for example, you can change the second parameter to the current time in milliseconds from the epoch by visiting here (https://currentmillis.com/)
-    showgrid: false, 
-    autorange: false, 
+    type: 'date',
+    title: 'Date',
+    range: [1583020800000, 1598918400000], // 3/1/2020 to 9/1/2020 in epoch ms; update end date as needed
+    showgrid: false,
+    autorange: false,
     tickformat: ''
-  }, 
+  },
   yaxis: {
-    type: 'linear', 
-    title: 'Count', 
+    type: 'linear',
+    title: 'Count',
     autorange: false,
     range: [0, 300000],
-    gridcolor: 'rgb(208, 208, 208)', 
+    gridcolor: 'rgb(208, 208, 208)',
     ticksuffix: '  '
-  }, 
-  height: 768, 
+  },
+  height: 768,
   legend: {
-    x: -0.24796901053454015, 
-    y: 0.9713068181818182, 
-    bgcolor: 'rgba(242, 242, 242, 0)', 
+    x: -0.24796901053454015,
+    y: 0.9713068181818182,
+    bgcolor: 'rgba(242, 242, 242, 0)',
     traceorder: 'reversed'
-  }, 
-  autosize: false, 
+  },
+  autosize: false,
   annotations: [
     {
-      ax: -246, 
-      ay: -164, 
+      ax: -246,
+      ay: -164,
       font: {
-        size: 14, 
+        size: 14,
         color: 'rgb(129, 129, 126)'
-      }, 
-      text: 'Count', 
+      },
+      text: 'Count',
       arrowcolor: 'rgba(68, 68, 68, 0)'
     }
-  ], 
-  plot_bgcolor: 'rgb(242, 242, 242)', 
-  paper_bgcolor: 'rgb(242, 242, 242)'            
+  ],
+  plot_bgcolor: 'rgb(242, 242, 242)',
+  paper_bgcolor: 'rgb(242, 242, 242)'
 };
 
 data = [trace];
@@ -200,18 +205,15 @@ data = [trace];
 Plotly.plot('plotly-div', {
   data: data,
   layout: layout
-}); 
+});
 ```
 
-## Extra Credit 1 (10 Points): Choropleth Graph
-Finally, create a [Choropleth Graph](https://plotly.com/javascript/choropleth-maps/#usa-choropleth-map) that shades the states according to their most recent total case counts.  Notice that the example loads a [csv file of data](https://raw.githubusercontent.com/plotly/datasets/master/2011_us_ag_exports.csv); however, you can continue to generate the data arrays as you have done before.  `locations` is an array of two-letter state codes, and `z` is a parallel array of the value you're plotting.  
+### Optional Extra Credit
 
-### Generating a Choropleth Graph using CSV Data
+Neither extra-credit item is required for full credit on the lab.
 
-You may have noticed that the example code can load a CSV file directly.  Modify that initial example to load [this CSV](https://api.covidtracking.com/v1/states/current.csv) to plot total cases by state.
-
-## Extra Credit 2 (10 Points): Modify Step 3 for All States
-Create a dictionary of `xarr` and `yarr` arrays, with the state as the key.  Notice that the `data` variable in Step 3 is actually an array of `trace`s.  Append all count data to that appropriate state key array, and then create an array of `trace` dictionaries, which you will `push` to the `data` array.  You can comment out the `data = [trace];` line in Step 3, since you'll be creating it yourself.  Now, you'll have every state plotted together.  An example is provided below, along with a reference regarding using arrays and dictionary structures in JavaScript.
+1. **Choropleth Map (+10 points):** Build a [Plot.ly USA Choropleth Map](https://plotly.com/javascript/choropleth-maps/#usa-choropleth-map) shading each state by its most recent total case count. You can pass parallel `locations` (two-letter state codes) and `z` (case counts) arrays, or adapt the CSV example to load [this CSV](https://api.covidtracking.com/v1/states/current.csv).
+2. **Plot All States (+10 points):** Store `xarr` and `yarr` per state in a JavaScript dictionary keyed by state code, build one `trace` object per state, and `push` each trace into `data` instead of using `data = [trace];`.
 
 ![Example COVID Plot with plot.ly](../images/lab-covidplotlybrowser/covid-plotly.png)
 
@@ -232,11 +234,24 @@ for(var key in dict) { // you can iterate the dict!
 
 ## What to Turn In
 
-Submit your work in your GitHub Classroom repository for this lab (the clone link is on this page), with the final work on the `main` branch. Put these files in the repository:
+Submit your work on the `main` branch of your GitHub Classroom repository (use the clone link at the top of this page):
 
-1. Your HTML page and script.
-2. A screenshot of your plot, in your `README.md`.
-3. Your answers to the Step 1 questions, in your `README.md`.
-4. A `README.md` that explains how to install and run your work, with your name at the top.
+1. Your HTML page and JavaScript file(s).
+2. A screenshot of your rendered plot, linked or shown in `README.md`.
+3. `README.md` with your name at the top, your answers to the two Step 1 questions, the state you plotted, and how to open and run your page.
 
-Use the file names this page gives; otherwise name files clearly and use the same convention throughout. Do not include `node_modules`, build output, IDE or operating system files (such as `.idea`, `.vscode` or `.DS_Store`), old copies of your work, or any keys, tokens or passwords. Add a `.gitignore` so these stay out of the repository.
+Keep `node_modules`, build output, IDE or OS files (`.idea`, `.vscode`, `.DS_Store`), and secrets out of the repository with a `.gitignore`.
+
+## How It Is Graded
+
+The rubric below checks your Step 1 answers and extra animal, fetching and parsing the COVID JSON, building `xarr` and `yarr` with `yyyy-mm-dd` dates, rendering the plot in `plotly-div` with accurate labels, and clean submission on time. Extra credit items are optional. Matching the Proficient column in every row earns full credit.
+
+## Self-Check
+
+Before you push your final commit, verify:
+
+- [ ] Both Step 1 questions are answered in `README.md` with line citations, and your extra animal renders in the tutorial chart.
+- [ ] Your page fetches `daily.json`, parses it, filters to one state, and converts every date to `yyyy-mm-dd`.
+- [ ] The line chart renders cleanly inside `plotly-div` with accurate title, axis labels, and trace name.
+- [ ] A screenshot of your plot is committed and referenced in `README.md`.
+- [ ] `README.md` has your name and instructions to open the page.
