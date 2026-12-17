@@ -18,8 +18,8 @@ info:
   course_prerequisites: "CS174 Object Oriented Programming"
   course_start_date: "2020/09/07"
   course_end_date: "2020/12/15"
-  course_description: "This course explores web service architectures through the lens of ubiquitous computing sensors and mobile devices.  Authentication models such as SAML and OAUTH will be used to integrate well-known web service interfaces.  Students will be able to expose services as well-defined GraphQL or RESTful service endpoints, and be able to utilize the endpoints of existing services.  Students will collaboratively propose, develop, and present projects with defined broader impacts."
-  welcome_message: "Welcome to CS471!  In this course, we will explore the ubiquitous nature of web services for communications and data exchange, and techniques to harness this ubiquitous data source to improve the world around us."
+  course_description: "This course explores web service architectures through sensors and mobile devices. You will use authentication standards such as SAML and OAuth to connect with existing services, build your own RESTful and GraphQL endpoints, and work with teammates to propose, build, and present a project with real-world impact."
+  welcome_message: "Welcome to CS471! In this course, we will explore how web services share data across devices and how to build software that puts those services to good use."
   banner: |
     <div style="width: 100%; display: table; border-collapse:separate; border-spacing:5px;">
     <div style="width: 100%; display: table-row;">
@@ -149,13 +149,13 @@ textbooks:
   freelyavailable: false
 
 objectives:
-- objective: "Design a web-services architecture that incorporates and generalizes a variety of stakeholder needs, exposed via a well-defined interface of data and functionality."
-- objective: "Implement a robust web-service software system server and client that is tolerant of variations in user input and adherent to defined output standards."
-- objective: "Implement an appropriate authentication model using standards such as SAML and OAuth"
-- objective: "To design and implement a web-based front-end software system that promotes accessibility and usability by a variety of stakeholders."
+- objective: "Design a web-service architecture that meets stakeholder needs through a clear interface for data and behavior."
+- objective: "Build a web-service server and client that handle varied user input safely and follow standard output formats."
+- objective: "Implement authentication using standards such as SAML and OAuth."
+- objective: "Design and build a web front end that is accessible and usable for a wide range of people."
 
 goals:
-- goal: "Develop web-enabled software that integrates a variety of data sources in a way that enables new functionality greater than the sum of its parts."
+- goal: "Build web-enabled software that combines multiple data sources to create functionality greater than any single source alone."
 
 grade_breakdown:
 - category: "Programming Assignments"
@@ -273,7 +273,7 @@ schedule:
       rlink: "https://dl.acm.org/doi/pdf/10.1145/3054977.3055002" 
 - week: "3"
   date: "0"
-  title: "Introduction to node.js and JavaScript: Asynchronous Programming and Promises" 
+  title: "Node.js and JavaScript: Async and Promises" 
   link: "./Activities/NodePromises"
   deliverables:
     - dtitle: "Lab: WeatherUSA Service Client Due"
@@ -281,15 +281,15 @@ schedule:
       points: 100 
       rubricpath: "_pages/Labs/lab-weatherusa.md"      
   readings:
-    - rtitle: "node.js Reference Guide"
+    - rtitle: "GoalKicker, Node.js Notes for Professionals"
       rlink: "https://books.goalkicker.com/NodeJSBook/NodeJSNotesForProfessionals.pdf"
-    - rtitle: "node.js Tutorial"
+    - rtitle: "W3Schools, Node.js Tutorial"
       rlink: "https://www.w3schools.com/nodejs/"
-    - rtitle: "node.js Tutorial YouTube Video"
+    - rtitle: "Node.js Tutorial (video)"
       rlink: "https://www.youtube.com/watch?v=RLtyhwFtXQA"
 - week: "3"
   date: "1"
-  title: "Introduction to node.js and JavaScript: Asynchronous Programming and Promises"
+  title: "Node.js and JavaScript: Async and Promises"
   deliverables:
     - dtitle: "Lab: COVID plot.ly Generator Handed Out"
       dlink: "./Labs/COVIDPlotlyBrowser"
@@ -309,7 +309,7 @@ schedule:
       rubricpath: "_pages/Assignments/asmt-serviceclient.md"
       rubricsection: first_draft
   readings:
-    - rtitle: "Building a RESTful API Using node.js YouTube Video"
+    - rtitle: "Building a RESTful API with Node.js (video)"
       rlink: "https://www.youtube.com/watch?v=vjf774RKrLc"
 - week: "3"
   date: "2"
@@ -327,15 +327,15 @@ schedule:
     rlink: "https://aaronparecki.com/oauth-2-simplified/#roles"         
 - week: "4"
   date: "2"
-  title: "Interacting with Existing Services through Web Service Clients with node.js"
+  title: "Web Service Clients in Node.js"
   link: "./Activities/ServiceClient"
   readings:
-    - rtitle: "RESTful Web Services Chapter 2-4" 
-    - rtitle: "GitHub OAuh Login with Node.js"
+    - rtitle: "Richardson & Ruby, RESTful Web Services, Ch. 2-4" 
+    - rtitle: "GitHub OAuth Login with Node.js"
       rlink: "http://thecodebarbarian.com/github-oauth-login-with-node-js.html" 
 - week: "5"
   date: "0"
-  title: "Progressive Web Apps (PWA) for Cross Platform Development"  
+  title: "Progressive Web Apps (PWA)"  
   link: "./Activities/PWA"    
 - week: "5"
   date: "1"
@@ -465,7 +465,7 @@ schedule:
       rubricsection: first_draft
 - week: "9"
   date: "1"
-  title: "Digital Certificates through Public Key Cryptosystems" 
+  title: "Digital Certificates and Public Key Crypto" 
   link: "./Activities/DigitalSignatures"  
 - week: "9"
   date: "2"
@@ -547,7 +547,7 @@ schedule:
       rubricpath: "_pages/Assignments/asmt-pwa.md"
 - week: "12"
   date: "1"
-  title: "Progressive Web Apps (PWA) for Cross Platform Development"  
+  title: "Progressive Web Apps (PWA)"  
 - week: "12"
   date: "2"
   title: "Caches"
