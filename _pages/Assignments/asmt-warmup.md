@@ -6,168 +6,179 @@ title: "CS471: Web and Mobile Development - Warmup"
 
 info:
   coursenum: CS471
+  purpose: "To get set up for the course: introduce yourself, review the syllabus policies, and confirm you can reach our class notebook and campus network."
   officehourspoll: "https://www.when2meet.com/?9558734-xzh6L"
   class_notebook: "https://ursinuscollege365-my.sharepoint.com/personal/wmongan_ursinus_edu/Documents/Class%20Notebooks/CS471%20Web%20and%20Mobile%20Fall%202020"
   class_notebook_name: "OneNote"
   chatlink: "https://groupme.com/join_group/60668962/X8z3mzM7"
   chatname: "GroupMe"
-  submission: "Submit this assignment in Canvas: your survey answers, your answers to the syllabus questions, and the Syllabus Quiz. There is no need to write up any documentation. You may also message me on GroupMe if you have a question or want to say hello, but that is optional."
+  submission: "Submit your survey answers, headshot, and syllabus answers in Canvas, post in the Introductions forum, and take the Syllabus Quiz in Canvas."
   points: 15
+  goals:
+    - To set up the tools and communication channels we use throughout the term
+    - To confirm how course policies on collaboration, late work, and help hours work
   rubric:
     - weight: 20
       description: "Personal survey questions 1 to 9 answered"
-      preemerging: "No survey answers"
-      beginning: "Several of the questions are skipped, or each is answered in a word"
-      progressing: "Most are answered, but a few are one-word or missing"
-      proficient: "All nine questions are answered with an honest, complete answer or a clear note that you prefer not to say"
+      preemerging: "No survey answers."
+      beginning: "Several questions are skipped, or each is answered in a word."
+      progressing: "Most questions are answered, with a few skipped or answered in one word."
+      proficient: "All nine questions have an honest, complete answer or a clear note that you prefer not to say."
     - weight: 5
       description: "Headshot attached"
-      preemerging: "No picture"
-      beginning: "A picture is attached, but it is not a headshot or cannot be opened"
-      progressing: "A headshot is attached, but it is too small or too dark to recognize"
-      proficient: "A clear headshot is attached to the Canvas submission and opens"
+      preemerging: "No picture."
+      beginning: "A picture is attached, but it is not a headshot or will not open."
+      progressing: "A headshot is attached, but it is too small or too dark to recognize."
+      proficient: "A clear headshot is attached to the Canvas submission and opens."
     - weight: 7
       description: "Introduction posted to the Canvas Introductions forum"
-      preemerging: "No post"
-      beginning: "A post is made but is not an introduction, or is in the wrong forum"
-      progressing: "An introduction is posted in the Introductions forum, but it does not say hello to the class"
-      proficient: "A short introduction with a hello to the class is posted in the Introductions forum"
+      preemerging: "No post."
+      beginning: "A post is made, but it is not an introduction or is in the wrong forum."
+      progressing: "An introduction is posted in the Introductions forum, but it does not say hello to the class."
+      proficient: "A short introduction with a hello to the class is posted in the Introductions forum."
     - weight: 3
       description: "Pseudonym preference stated"
-      preemerging: "The question is not answered"
-      beginning: "The answer is unclear"
-      progressing: "A preference is stated, but not the name"
-      proficient: "You say whether you want a pseudonym and, if so, give the name"
+      preemerging: "The question is not answered."
+      beginning: "The answer is unclear."
+      progressing: "A preference is stated, but no pseudonym is given."
+      proficient: "You state whether you want a pseudonym and, if so, give the name."
     - weight: 15
       description: "Syllabus true/false and help room questions"
-      preemerging: "No answers"
-      beginning: "One or two of the four questions are answered correctly"
-      progressing: "Three of the four are correct"
-      proficient: "All four are answered correctly: buddy rules for labs, buddy rules for assignments, classmate code on regular assignments, and the help room location"
+      preemerging: "No answers."
+      beginning: "One or two of the four questions are answered correctly."
+      progressing: "Three of the four are correct."
+      proficient: "All four are answered correctly: buddy rules for labs, buddy rules for assignments, classmate code on regular assignments, and the help room location."
     - weight: 20
       description: "Syllabus Quiz completed in Canvas"
-      preemerging: "The quiz is not taken"
-      beginning: "The quiz is taken, but fewer than half the questions are correct"
-      progressing: "Three of the four questions are correct"
-      proficient: "The Syllabus Quiz is taken in Canvas with all four questions correct (late penalty, when work closes, On-Time Submissions, finals week)"
+      preemerging: "The quiz is not taken."
+      beginning: "The quiz is taken, with fewer than half the questions correct."
+      progressing: "Three of the four questions are correct."
+      proficient: "The Syllabus Quiz is completed in Canvas with all four questions correct (late penalty, when work closes, On-Time Submissions, and finals week)."
     - weight: 10
-      description: "Submitted on time"
-      preemerging: "Not submitted, or submitted after the deliverable closed (10 days after the due date)"
-      beginning: "Submitted 6 to 10 days late, so 60% to 100% of the late penalty applies"
-      progressing: "Submitted 1 to 5 days late, with the 10% per day penalty applied"
-      proficient: "Submitted by the due date"
+      description: "On time"
+      preemerging: "Not submitted before the assignment locks (10 days after the due date)."
+      beginning: "Submitted two or more days late, before the lock."
+      progressing: "Submitted up to one day late."
+      proficient: "Submitted on Canvas by 11:59 PM Eastern on the due date."
     - weight: 6
       description: "Submission logistics"
-      preemerging: "Nothing is submitted in Canvas"
-      beginning: "Parts are sent somewhere other than Canvas (for example only by message)"
-      progressing: "Everything is in Canvas, but in more than one submission or one part is missing"
-      proficient: "Survey answers, syllabus answers and the headshot are in one Canvas submission, with the Quiz taken in Canvas"
+      preemerging: "Nothing is submitted in Canvas."
+      beginning: "Parts are sent somewhere other than Canvas (for example, only by message)."
+      progressing: "Everything is in Canvas, but split across submissions or missing one part."
+      proficient: "Survey answers, syllabus answers, and the headshot are in one Canvas submission, with the Syllabus Quiz taken in Canvas."
     - weight: 4
       description: "All required files included"
-      preemerging: "The submission is empty"
-      beginning: "Several parts are missing"
-      progressing: "One part is missing"
-      proficient: "The survey answers, the syllabus answers and the headshot are all present and open"
+      preemerging: "The submission is empty."
+      beginning: "Several parts are missing."
+      progressing: "One part is missing."
+      proficient: "Survey answers, syllabus answers, and the headshot are all present and open."
     - weight: 3
       description: "Nothing extraneous"
-      preemerging: "Unrelated or private files are attached"
-      beginning: "Several unrelated files are attached"
-      progressing: "One unrelated file is attached"
-      proficient: "Only the requested answers and the headshot are attached"
+      preemerging: "Unrelated or private files are attached."
+      beginning: "Several unrelated files are attached."
+      progressing: "One unrelated file is attached."
+      proficient: "Only the requested answers and the headshot are attached."
     - weight: 4
-      description: "Organization and readability of answers"
-      preemerging: "Answers are in one block with no numbers"
-      beginning: "Some answers are numbered, but they are out of order or mixed together"
-      progressing: "Answers are numbered to match the questions, with a few that are unclear"
-      proficient: "Answers are numbered to match the questions in order, each in complete, readable sentences"
+      description: "Well organized"
+      preemerging: "Answers are in one block with no numbers."
+      beginning: "Some answers are numbered, but they are out of order or mixed together."
+      progressing: "Answers are numbered to match the questions, with a few unclear entries."
+      proficient: "Answers are numbered to match the questions in order, each in complete, readable sentences."
     - weight: 3
-      description: "Naming"
-      preemerging: "Names ignore what the assignment specifies and follow no consistent convention"
-      beginning: "Many files, functions or variables have unclear or inconsistent names (for example x, temp, final2), or names the assignment specifies are not used"
-      progressing: "Uses the names the assignment specifies, and a mostly consistent convention elsewhere; one or two names are unclear or inconsistent"
-      proficient: "Uses every name the assignment specifies; everything else follows a reasonable convention of your choosing, applied consistently, with names that say what each file, function and variable is for. No particular convention is required"
-  
+      description: "Properly named"
+      preemerging: "File names give no clue what they hold, or ignore names this page specifies."
+      beginning: "File names are unclear or inconsistent (such as IMG_2041.jpg or Document1)."
+      progressing: "Most file names say whose work it is and which part it holds, with one unclear name."
+      proficient: "File names say whose work it is and which part it holds (for example, Lastname-Headshot.jpg), following one consistent convention of your choosing."
+
 tags:
   - introduction
-  
+
 ---
 
-The purpose of this assignment is to get us setup for the course, both by getting to know each other better, and by setting up the software environment.
+## What to Do
 
-## Personal Survey (10 Pts)
+Plan on about 30 minutes. Complete the four parts below in order. There is no coding in this warmup.
 
-I gave a couple of fun facts about myself in the class, but I want to get to know you all better. So please submit answers to the following questions in your Canvas submission for this assignment.  You may also send me a private message on [{{ page.info.chatname }}]({{ page.info.chatlink }}), but that is optional.
+### Part 1: Personal Survey (10 points)
 
-1.  Your Name, Your Nickname (if applicable) / Preferred Pronouns
-2.  What is your reason for taking the course? (Blunt honesty is perfectly fine here, if applicable)
-3.  What are you majoring in / interested in majoring in?
-4.  What do you think you might want to do after Ursinus?
-5.  Have you had any experience with computer science / programming? (It's okay if you haven't!)
-6.  What are you most excited about in this course?
-7.  What are you the most worried about in this course?
-8.  A fun fact about yourself
-9.  Anything else you think I should know?
-10.  Please attach **a headshot** picture to your Canvas submission. I will use this to help get to know your name, but we will also use this in class to arrange groups.
-11. Please post a short introduction and a hello to the class on the Canvas Introductions discussion forum.  There is also a Water Cooler discussion group that you can use for social discussions as well!
-12.  Finally, we will be sharing work with each other through electronic means.  To protect your privacy, you are welcome to use a pseudonym on your work in lieu of your name.  Let me know if you'd like to use a pseudonym on your assignments, and what name you'll use.
+Answer the questions below in your Canvas submission. You are also welcome to message me on [{{ page.info.chatname }}]({{ page.info.chatlink }}) to say hello or ask a question, though that is optional.
 
-## Web Poll for Office Hours
+1. Your name, nickname (if any), and pronouns.
+2. Why are you taking this course? Honest answers are always welcome.
+3. What is your major or intended major?
+4. What do you hope to do after Ursinus?
+5. What experience do you have with computer science or programming? (It is fine if you have none.)
+6. What are you most excited about in this course?
+7. What are you most worried about in this course?
+8. One fun fact about yourself.
+9. Anything else you think I should know?
+10. Attach a **headshot** photo to your Canvas submission. I use it to learn names and to form class groups.
+11. Post a short hello and introduction in the Canvas **Introductions** forum. There is also a **Water Cooler** forum for social chat, which is optional.
+12. We share work electronically in this class. If you want to protect your privacy, you may use a pseudonym on shared work. Tell me whether you want a pseudonym and, if so, what name you will use.
 
-You will not be graded on this, but I want to setup my office hours so that everyone can make at least one of them. Please [click here]({{ page.info.officehourspoll }}) and select every block in which you can attend at least 30 minutes in your schedule. You may use a pseudonym or post anonymously if you wish.
+### Part 2: Course Tools (ungraded, required setup)
 
-### Class Notebook
+1. **Office hours poll:** Open the [When2Meet poll]({{ page.info.officehourspoll }}) and mark every 30-minute block when you could attend office hours. You may use a pseudonym or answer anonymously. This is ungraded.
+2. **Class notebook:** Open our shared [{{ page.info.class_notebook_name }}]({{ page.info.class_notebook }}) notebook and confirm you can view it. We use it for notes, whiteboard captures, and journal prompts.
+3. **Campus VPN:** Make sure you can connect to the Ursinus Virtual Private Network (VPN) with your campus login and password. The VPN lets you reach campus-only resources (including the library and class exercise submission servers) from off campus.
 
-We will use an electronic shared notebook throughout the class.  You'll be able to take notes there, see the whiteboard notes that I create, and respond to some reflective journal prompts throughout the course.  We'll use [{{page.info.class_notebook_name}}]({{ page.info.class_notebook }}), which you can access through this link.
+### Part 3: Syllabus Questions (5 points)
 
-### VPN
+Read [the course syllabus]({{ site.baseurl }}), then include your answers to these four questions in your Canvas submission:
 
-You can access the Ursinus network remotely by using a Virtual Private Network (VPN).  This is a protocol and software package that connect your computer to the Ursinus network using your login and password, allowing you to access computers and resources (like library resources) that would normally require you to be physically located on the campus network.  When submitting class exercises, you will connect to the VPN so that we can authenticate and determine which student is completing which exercise.
+1. True or False: If you work with a buddy on a lab, you may look at your buddy's code and show them yours.
+2. True or False: If you work with a buddy on a regular assignment, you may look at your buddy's code and show them yours.
+3. True or False: You may look at any classmate's code during a regular assignment.
+4. Where is the help room located?
 
-## Syllabus (5pts)
+### Part 4: Syllabus Quiz (in Canvas)
 
-Please take a moment to familiarize yourself with [the course syllabus]({{ site.baseurl }}). Then, **please include your answers to the following questions in your Canvas submission**
+Take the **Syllabus Quiz** in Canvas after reading the syllabus sections on late work, when assignments close, On-Time Submissions, and finals week. It asks these four questions:
 
-1.  True/False: If you choose to work with a buddy, you are allowed to look at your buddy's code and show them your code during labs
-2.  True/False: If you choose to work with a buddy, you are allowed to look at your buddy's code and show them your code for regular assignments.
-3.  True/False: You may look at any classmate's code during a regular assignment.
-<!--4.  What happens if you show up after the lecture has already started?-->
-4.  Where is the help room located?
-<!--5.  Extra credit (+2) Send me a selfie of yourself inside of the help room.-->
-
-### Syllabus Quiz
-
-Take the Syllabus Quiz in Canvas.  It is built from this course's syllabus, so read the parts about late work, when assignments close, the On-Time Submissions category, and final exams week first.  These are the questions it asks about those policies, and you will pick your answers in Canvas:
-
-1.  How much is taken off a late deliverable for each day it is late?
-    - a) 5% per day
-    - b) 15% per day
-    - c) 20% per day
-    - d) 10% per day
-
-2.  When does a deliverable close, so that Canvas no longer accepts it?
-    - a) 10 days after its due date, or the last class day if that comes first
-    - b) The day after it is due
-    - c) It never closes, so I can submit at any time
-    - d) 15 days after its due date
-
-3.  How does the On-Time Submissions category affect my grade?
-    - a) It is worth 20% of the final grade, and it only counts missed deliverables
-    - b) It is worth 10% of the final grade, and each late item takes 1 point off it
-    - c) It is extra credit and cannot lower my grade
-    - d) It is worth 10% of the final grade, and each late item takes 5 points off it
-
-4.  Will work be accepted during final exams week or after the final class meeting?
-    - a) Yes, with the usual late penalty
-    - b) No. Nothing is accepted then, even with a late penalty or an accommodation
-    - c) Yes, if I email the instructor first
-    - d) Only during final exams week, not after it
+1. How much is taken off a late deliverable for each day it is late?
+   - a) 5% per day
+   - b) 15% per day
+   - c) 20% per day
+   - d) 10% per day
+2. When does a deliverable close so that Canvas no longer accepts it?
+   - a) 10 days after its due date, or the last class day if that comes first
+   - b) The day after it is due
+   - c) It never closes, so I can submit at any time
+   - d) 15 days after its due date
+3. How does the On-Time Submissions category affect my grade?
+   - a) It is worth 20% of the final grade, and it only counts missed deliverables
+   - b) It is worth 10% of the final grade, and each late item takes 1 point off it
+   - c) It is extra credit and cannot lower my grade
+   - d) It is worth 10% of the final grade, and each late item takes 5 points off it
+4. Will work be accepted during final exams week or after the final class meeting?
+   - a) Yes, with the usual late penalty
+   - b) No. Nothing is accepted then, even with a late penalty or an accommodation
+   - c) Yes, if I email the instructor first
+   - d) Only during final exams week, not after it
 
 ## What to Turn In
 
-Submit everything in Canvas, in the submission for this assignment:
+Submit everything in Canvas by the due date:
 
-1. Your answers to the personal survey questions, including your headshot picture as an attachment.
-2. Your answers to the syllabus questions.
-3. Your short introduction posted on the Canvas Introductions discussion forum.
+1. Your numbered answers to the personal survey (questions 1 to 9 and your pseudonym preference) and the four syllabus questions, in one submission.
+2. Your headshot photo attached to the same submission, named clearly (for example, `Lastname-Headshot.jpg`).
+3. Your introduction posted in the Canvas **Introductions** forum.
+4. The **Syllabus Quiz** completed in Canvas.
 
-Take the Syllabus Quiz in Canvas as well; it is taken in Canvas, not attached to the submission. There are no code files to submit for this assignment.
+No code files or extra documentation are required.
+
+## How It Is Graded
+
+The rubric below lists every item I check: your survey answers, headshot, forum introduction, pseudonym choice, syllabus questions, Syllabus Quiz, and turning everything in cleanly and on time. Matching the Proficient column in every row earns full credit.
+
+## Self-Check
+
+Before you submit, verify:
+
+- [ ] Questions 1 to 9 and the pseudonym question are all answered and numbered in order.
+- [ ] Your headshot photo is attached, opens cleanly, and has a clear filename.
+- [ ] Your hello is posted in the Canvas **Introductions** forum (not only in your assignment submission).
+- [ ] All four syllabus questions are answered in your submission.
+- [ ] You completed the **Syllabus Quiz** in Canvas.
+- [ ] You filled out the office hours poll and confirmed you can open OneNote.
