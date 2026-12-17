@@ -241,6 +241,11 @@ schedule:
       dlink: "./Labs/WeatherUSA"
       points: 100  
       rubricpath: "_pages/Labs/lab-weatherusa.md"
+    - dtitle: "Programming Assignment: HTTP Client and Server First Draft Due"
+      dlink: "./Assignments/ClientServer"
+      points: 9
+      rubricpath: "_pages/Assignments/asmt-clientserver.md"
+      rubricsection: first_draft
   readings:
     - rtitle: "RESTful Web Services Chapter 1"
     - rtitle: "Setting up MongoDB"
@@ -296,6 +301,11 @@ schedule:
       dlink: "./Assignments/ServiceClient"
       points: 100
       rubricpath: "_pages/Assignments/asmt-serviceclient.md"
+    - dtitle: "Programming Assignment: Service Clients First Draft Due"
+      dlink: "./Assignments/ServiceClient"
+      points: 9
+      rubricpath: "_pages/Assignments/asmt-serviceclient.md"
+      rubricsection: first_draft
   readings:
     - rtitle: "Building a RESTful API Using node.js YouTube Video"
       rlink: "https://www.youtube.com/watch?v=vjf774RKrLc"
@@ -368,6 +378,11 @@ schedule:
       dlink: "./Labs/FoodBankMap"
       points: 100    
       rubricpath: "_pages/Labs/lab-foodbankmap.md"
+    - dtitle: "Programming Assignment: RESTful Services First Draft Due"
+      dlink: "./Assignments/Service"
+      points: 9
+      rubricpath: "_pages/Assignments/asmt-service.md"
+      rubricsection: first_draft
 - week: "6"
   date: "2"
   title: "CORS"  
@@ -441,6 +456,11 @@ schedule:
     - dtitle: "Participation: First Notebook Check"
       points: 10    
       submission_types: "written"
+    - dtitle: "Programming Assignment: Databases First Draft Due"
+      dlink: "./Assignments/Databases"
+      points: 9
+      rubricpath: "_pages/Assignments/asmt-database.md"
+      rubricsection: first_draft
 - week: "9"
   date: "1"
   title: "Digital Certificates through Public Key Cryptosystems" 
@@ -497,6 +517,16 @@ schedule:
       dlink: "./Labs/Accessibility"
       points: 100
       rubricpath: "_pages/Labs/lab-accessibility.md"
+    - dtitle: "Programming Assignment: NoSQL First Draft Due"
+      dlink: "./Assignments/NoSQL"
+      points: 9
+      rubricpath: "_pages/Assignments/asmt-nosql.md"
+      rubricsection: first_draft
+    - dtitle: "Final Project: Interface Design First Draft Due"
+      dlink: "./Projects/Final"
+      points: 9
+      rubricpath: "_pages/Projects/proj-final.md"
+      rubricsection: first_draft
 - week: "11"
   date: "0"
   title: "Final Project Brainstorm"
@@ -533,6 +563,11 @@ schedule:
       dlink: "./Projects/Final"
       points: 75    
       rubricpath: "_pages/Projects/proj-final.md"
+    - dtitle: "Programming Assignment: PWA First Draft Due"
+      dlink: "./Assignments/PWA"
+      points: 9
+      rubricpath: "_pages/Assignments/asmt-pwa.md"
+      rubricsection: first_draft
 - week: "13"
   date: "0"
   title: "Data Services at Scale"  
