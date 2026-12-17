@@ -206,7 +206,6 @@ schedule:
   - dtitle: "Programming Assignment: Warmup Handed Out"
     dlink: "Assignments/Warmup"
     points: 15  
-    submission_types: "noupload"
 - week: "0"
   date: "1"
   title: "Anatomy of an HTTP Request with Wireshark"
@@ -218,7 +217,6 @@ schedule:
   - dtitle: "Programming Assignment: Warmup Due"
     dlink: "Assignments/Warmup"
     points: 15  
-    submission_types: "noupload"
 - week: "1"
   date: "0"
   title: "TCP Socket Programming in Python"  
