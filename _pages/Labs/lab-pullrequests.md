@@ -6,6 +6,7 @@ title: "Web and Mobile Development: Pull Requests"
 
 info:
   coursenum: CS471
+  purpose: "To practice the open-source pull request workflow with a partner by opening, reviewing, and merging code changes in both directions on GitHub."
   githubclassroom:
     clonelink: https://classroom.github.com/a/dQ0D_V7_
   points: 100
@@ -14,101 +15,120 @@ info:
   rubric:
     - weight: 10
       description: "GitHub repository created"
-      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
-      beginning: "Attempted, but the basic case does not work. What should happen: you created a GitHub repository for the lab with code in it"
-      progressing: "Meets the basic case: you created a GitHub repository for the lab with code in it. An edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Meets the basic case and the edge cases: you created a GitHub repository for the lab with code in it. Bad input, empty results and error responses do not crash it"
+      preemerging: "No GitHub repository created."
+      beginning: "Repository exists, but is empty."
+      progressing: "Repository exists with code, with minor setup gaps."
+      proficient: "GitHub repository is created with working starter code ready for a collaborator."
     - weight: 8
       description: "Repository shared with your partner"
-      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
-      beginning: "Attempted, but the basic case does not work. What should happen: your partner is added so they can fork or contribute"
-      progressing: "Meets the basic case: your partner is added so they can fork or contribute. An edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Meets the basic case and the edge cases: your partner is added so they can fork or contribute. Bad input, empty results and error responses do not crash it"
+      preemerging: "Repository is not shared."
+      beginning: "Partner is named, without access or fork instructions."
+      progressing: "Partner has access, with a minor permission or visibility issue."
+      proficient: "Repository is shared with your partner so they can fork or branch and open a pull request."
     - weight: 12
       description: "Code changed in the repository"
-      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
-      beginning: "Attempted, but the basic case does not work. What should happen: a change to the code is made on a branch or fork and committed"
-      progressing: "Meets the basic case: a change to the code is made on a branch or fork and committed. An edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Meets the basic case and the edge cases: a change to the code is made on a branch or fork and committed. Bad input, empty results and error responses do not crash it"
+      preemerging: "No code changes made."
+      beginning: "Changes were pushed directly to main instead of a branch or fork."
+      progressing: "Code change is committed on a branch or fork, with unclear commit messages."
+      proficient: "Meaningful code change is committed cleanly on a branch or fork with clear commit messages."
     - weight: 14
       description: "Pull request opened"
-      preemerging: "No pull request"
-      beginning: "A pull request is open, but it has no title or description"
-      progressing: "A pull request has a title and a description, but it does not say why the change was made"
-      proficient: "A pull request has a clear title and description, says what changed and why, and links to the commits"
+      preemerging: "No pull request."
+      beginning: "Pull request has no title or description."
+      progressing: "Pull request has a title and description, without explaining why the change was made."
+      proficient: "Pull request has a clear title and description explaining what changed and why, linked to the commits."
     - weight: 10
       description: "Owner reviews and merges the pull request"
-      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
-      beginning: "Attempted, but the basic case does not work. What should happen: the repository owner reviews the pull request and merges it so the change is in the main branch"
-      progressing: "Meets the basic case: the repository owner reviews the pull request and merges it so the change is in the main branch. An edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Meets the basic case and the edge cases: the repository owner reviews the pull request and merges it so the change is in the main branch. Bad input, empty results and error responses do not crash it"
+      preemerging: "Pull request is never reviewed or merged."
+      beginning: "Merged without review comments."
+      progressing: "Reviewed and merged, with minimal feedback."
+      proficient: "Repository owner reviews the pull request thoughtfully and merges it cleanly into main."
     - weight: 14
       description: "Roles reversed with your partner"
-      preemerging: "The process is done in one direction only"
-      beginning: "The partner starts a repository, but no pull request follows"
-      progressing: "The second pull request is opened but not merged"
-      proficient: "The second repository is created by your partner, you open a pull request to it, and it is merged"
+      preemerging: "Done in one direction only."
+      beginning: "Partner creates a repository, with no pull request opened."
+      progressing: "Second pull request is opened, but not merged."
+      proficient: "Partner creates a second repository, you open a pull request to it, and it is reviewed and merged."
     - weight: 6
       description: "Links to both pull requests provided"
-      preemerging: "No links"
-      beginning: "One link is provided, or a link does not open"
-      progressing: "Both links are provided, but the README does not say which is which"
-      proficient: "Both pull request links are in the README, labeled as the one you opened and the one you reviewed, and both open"
+      preemerging: "No links in the README."
+      beginning: "Only one link is provided, or a link does not open."
+      progressing: "Both links are provided, without labeling which you opened and which you reviewed."
+      proficient: "Both pull request links appear in README.md, clearly labeled as opened vs. reviewed, and both open."
     - weight: 4
-      description: "Submitted on time"
-      preemerging: "Not submitted, or submitted after the deliverable closed (10 days after the due date, and never during finals week)"
-      beginning: "Submitted 6 to 10 days after the due date, so 60% to 100% of the late penalty applies"
-      progressing: "Submitted 1 to 5 days after the due date, with the 10% per day late penalty applied"
-      proficient: "Submitted by the due date, with the final commit and the submission both timestamped on or before it"
+      description: "On time"
+      preemerging: "Not submitted before the lab locks (10 days after the due date, or the last day of class)."
+      beginning: "Submitted two or more days late, before the lock."
+      progressing: "Submitted up to one day late."
+      proficient: "Submitted by 11:59 PM Eastern on the due date, with final commit and submission both on time."
     - weight: 4
       description: "Submission logistics"
-      preemerging: "Nothing arrives in the required place, or the repository or link cannot be opened by the grader"
-      beginning: "Submitted, but with a logistics error such as the wrong repository, work left on a side branch, or a broken link in the README"
-      progressing: "Submitted correctly in your GitHub Classroom repository for this lab (the lab's clone link), with the final work on the main branch, with one small slip (for example one link that needs fixing)"
-      proficient: "Submitted once, correctly, in your GitHub Classroom repository for this lab (the lab's clone link), with the final work on the main branch; every required link opens without asking for a login, and nothing is left on a side branch"
+      preemerging: "Nothing arrives in GitHub Classroom, or the grader cannot open the repository."
+      beginning: "Wrong repository, work left on a side branch, or broken links in the README."
+      progressing: "Submitted on main in your GitHub Classroom repository, with one minor link or setup slip."
+      proficient: "Submitted once on main in your GitHub Classroom repository (from the clone link on this page), with all links opening without a login."
     - weight: 5
-      description: "Documentation"
-      preemerging: "No README and no comments"
-      beginning: "A README exists but is a template or a single line, and comments are missing or restate the code line by line"
-      progressing: "The README covers both repositories, the pull request links, your partner's name and what each change did, but leaves out how to install and run it; comments explain most non-trivial code"
-      proficient: "The README covers both repositories, the pull request links, your partner's name and what each change did, and gives the exact commands to install and run; comments and docstrings explain every non-trivial function and decision"
+      description: "Documented"
+      preemerging: "No README."
+      beginning: "Template or one-line README."
+      progressing: "README names your partner and links both repos and PRs, without explaining what each change did."
+      proficient: "README has your name at the top, names your partner, links both repos and both PRs, and summarizes what each change did."
     - weight: 4
       description: "All required files included"
-      preemerging: "Most required files are missing, or the submission does not open"
-      beginning: "Several required files are missing or will not open"
-      progressing: "One required file is missing or will not open"
-      proficient: "Every required file is present and opens: the README with links to both repositories and both pull requests"
+      preemerging: "Most required items are missing."
+      beginning: "Missing links to one repo or PR."
+      progressing: "Missing a summary of one change."
+      proficient: "README.md with links to both repositories and both pull requests is present and opens cleanly."
     - weight: 3
       description: "Nothing extraneous"
-      preemerging: "The submission is full of generated or private material (dependency folders, build output, IDE or OS files, keys or passwords)"
-      beginning: "Several unneeded items are committed, such as a dependency folder, IDE or OS files, or old copies of the work"
-      progressing: "One unneeded item is committed (for example a stray file or a duplicate copy)"
-      proficient: "Only needed files are committed: no dependency folders (node_modules), no build output, no IDE or OS files, no old or duplicate copies, and no keys, tokens or passwords"
+      preemerging: "Repository contains node_modules, build output, IDE files, or secrets."
+      beginning: "Several unneeded files are committed."
+      progressing: "One stray or duplicate file is committed."
+      proficient: "Only needed files are committed: no node_modules, build output, IDE or OS files, duplicate copies, or secrets."
     - weight: 3
-      description: "Organization"
-      preemerging: "Files are dumped in one folder with no structure, or cannot be told apart"
-      beginning: "Some structure exists, but related files are scattered or formatting varies from file to file"
-      progressing: "A clear folder layout with one or two inconsistencies"
-      proficient: "A clear, logical folder layout, with source, documentation and supporting files in separate, predictable places, and consistent formatting throughout"
+      description: "Well organized"
+      preemerging: "Files are dumped together with no clear structure."
+      beginning: "Some structure exists, but formatting varies."
+      progressing: "Clear layout with one or two inconsistencies."
+      proficient: "Logical layout with clean formatting throughout."
     - weight: 3
-      description: "Naming"
-      preemerging: "Names ignore what the assignment specifies and follow no consistent convention"
-      beginning: "Many files, functions or variables have unclear or inconsistent names (for example x, temp, final2), or names the assignment specifies are not used"
-      progressing: "Uses the names the assignment specifies, and a mostly consistent convention elsewhere; one or two names are unclear or inconsistent"
-      proficient: "Uses every name the assignment specifies; everything else follows a reasonable convention of your choosing, applied consistently, with names that say what each file, function and variable is for. No particular convention is required"
+      description: "Properly named"
+      preemerging: "Names ignore what this page specifies and follow no consistent convention."
+      beginning: "Several files or branches have unclear or inconsistent names."
+      progressing: "Uses every name this page specifies and a mostly consistent convention elsewhere."
+      proficient: "Uses every name this page specifies; everything else follows one consistent, descriptive convention of your choosing."
 
 tags:
   - foss
-  
+
 ---
 
-In this lab, you will create a GitHub repository, share it with a partner, and modify the code found within that repository.  Create a [pull request](https://yangsu.github.io/pull-request-tutorial/) to request that the repository owner evaluate those changes and merge them.  Repeat the process with your partner serving as the owner.
+## What to Do
+
+Work with a partner to practice contributing through GitHub [pull requests](https://yangsu.github.io/pull-request-tutorial/) in both directions.
+
+1. **Create and share a repository:** Create a GitHub repository with starter code and share it with your partner so they can fork or branch it.
+2. **Modify and open a pull request:** On a branch or fork of your partner's repository, make a meaningful code change, commit it with a clear message, and open a pull request explaining what changed and why.
+3. **Review and merge:** As repository owner, review your partner's pull request on your repository and merge it into `main`.
+4. **Reverse roles:** Confirm both directions are complete - you opened and had one pull request merged into your partner's repo, and you reviewed and merged your partner's pull request into yours.
 
 ## What to Turn In
 
-Submit your work in your GitHub Classroom repository for this lab (the clone link is on this page), with the final work on the `main` branch. Put these files in the repository:
+Submit your work on the `main` branch of your GitHub Classroom repository (use the clone link at the top of this page):
 
-1. Links to both repositories and both pull requests, in your `README.md`, along with your partner's name and a note on what each change did.
-2. A `README.md` that explains how to install and run your work, with your name at the top.
+1. `README.md` with your name at the top, your partner's name, clearly labeled links to **both repositories** and **both pull requests** (the one you opened and the one you reviewed), and a short note on what each change did.
 
-Use the file names this page gives; otherwise name files clearly and use the same convention throughout. Do not include `node_modules`, build output, IDE or operating system files (such as `.idea`, `.vscode` or `.DS_Store`), old copies of your work, or any keys, tokens or passwords. Add a `.gitignore` so these stay out of the repository.
+Keep `node_modules`, build output, IDE or OS files (`.idea`, `.vscode`, `.DS_Store`), and secrets out of the repository with a `.gitignore`.
+
+## How It Is Graded
+
+The rubric below checks creating and sharing the repository, branching and committing changes, opening a well-described pull request, reviewing and merging, reversing roles with your partner, and documenting both links on time. Matching the Proficient column in every row earns full credit.
+
+## Self-Check
+
+Before you push your final commit, verify:
+
+- [ ] Both pull requests are merged into `main` (one you opened, one you reviewed and merged).
+- [ ] Both pull requests have clear titles and descriptions explaining what changed and why.
+- [ ] `README.md` has your name, your partner's name, labeled links to both repos and both PRs, and a summary of each change.
+- [ ] Both links open cleanly without requiring extra permissions.
