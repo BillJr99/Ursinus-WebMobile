@@ -14,28 +14,28 @@ info:
   rubric:
     - weight: 12
       description: "Swagger UI served at /api/doc"
-      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
-      beginning: "Attempted, but the requirement is not met on the basic case: the project serves the Swagger UI at /api/doc with swagger-ui-express does not happen, or happens incorrectly"
-      progressing: "Met on the basic case: the project serves the Swagger UI at /api/doc with swagger-ui-express; an edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Met on the basic case and the edge cases: the project serves the Swagger UI at /api/doc with swagger-ui-express; bad input, empty results and error responses are handled without crashing"
+      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
+      beginning: "Attempted, but the basic case does not work. What should happen: the project serves the Swagger UI at /api/doc with swagger-ui-express"
+      progressing: "Meets the basic case: the project serves the Swagger UI at /api/doc with swagger-ui-express. An edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Meets the basic case and the edge cases: the project serves the Swagger UI at /api/doc with swagger-ui-express. Bad input, empty results and error responses do not crash it"
     - weight: 16
       description: "Every endpoint is documented"
-      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
-      beginning: "Attempted, but the requirement is not met on the basic case: the swaggerDocument lists every path and verb of the chosen assignment or lab does not happen, or happens incorrectly"
-      progressing: "Met on the basic case: the swaggerDocument lists every path and verb of the chosen assignment or lab; an edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Met on the basic case and the edge cases: the swaggerDocument lists every path and verb of the chosen assignment or lab; bad input, empty results and error responses are handled without crashing"
+      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
+      beginning: "Attempted, but the basic case does not work. What should happen: the swaggerDocument lists every path and verb of the chosen assignment or lab"
+      progressing: "Meets the basic case: the swaggerDocument lists every path and verb of the chosen assignment or lab. An edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Meets the basic case and the edge cases: the swaggerDocument lists every path and verb of the chosen assignment or lab. Bad input, empty results and error responses do not crash it"
     - weight: 12
       description: "Data schemas documented"
-      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
-      beginning: "Attempted, but the requirement is not met on the basic case: the swaggerDocument defines the schema of each request and response body does not happen, or happens incorrectly"
-      progressing: "Met on the basic case: the swaggerDocument defines the schema of each request and response body; an edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Met on the basic case and the edge cases: the swaggerDocument defines the schema of each request and response body; bad input, empty results and error responses are handled without crashing"
+      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
+      beginning: "Attempted, but the basic case does not work. What should happen: the swaggerDocument defines the schema of each request and response body"
+      progressing: "Meets the basic case: the swaggerDocument defines the schema of each request and response body. An edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Meets the basic case and the edge cases: the swaggerDocument defines the schema of each request and response body. Bad input, empty results and error responses do not crash it"
     - weight: 10
       description: "Parameters, responses and status codes documented"
-      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
-      beginning: "Attempted, but the requirement is not met on the basic case: each endpoint lists its parameters, its response bodies and the status codes it returns does not happen, or happens incorrectly"
-      progressing: "Met on the basic case: each endpoint lists its parameters, its response bodies and the status codes it returns; an edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Met on the basic case and the edge cases: each endpoint lists its parameters, its response bodies and the status codes it returns; bad input, empty results and error responses are handled without crashing"
+      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
+      beginning: "Attempted, but the basic case does not work. What should happen: each endpoint lists its parameters, its response bodies and the status codes it returns"
+      progressing: "Meets the basic case: each endpoint lists its parameters, its response bodies and the status codes it returns. An edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Meets the basic case and the edge cases: each endpoint lists its parameters, its response bodies and the status codes it returns. Bad input, empty results and error responses do not crash it"
     - weight: 6
       description: "Authentication documented where it exists"
       preemerging: "The service has authentication, but none is documented"
@@ -44,10 +44,10 @@ info:
       proficient: "The authentication scheme (for example OAuth or a token) is declared and applied to each protected endpoint; if there is no authentication, the README says so"
     - weight: 8
       description: "CORS enabled so the endpoints can be tried"
-      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
-      beginning: "Attempted, but the requirement is not met on the basic case: the Try it out button on the Swagger page sends a request to the service and receives a response does not happen, or happens incorrectly"
-      progressing: "Met on the basic case: the Try it out button on the Swagger page sends a request to the service and receives a response; an edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Met on the basic case and the edge cases: the Try it out button on the Swagger page sends a request to the service and receives a response; bad input, empty results and error responses are handled without crashing"
+      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
+      beginning: "Attempted, but the basic case does not work. What should happen: the Try it out button on the Swagger page sends a request to the service and receives a response"
+      progressing: "Meets the basic case: the Try it out button on the Swagger page sends a request to the service and receives a response. An edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Meets the basic case and the edge cases: the Try it out button on the Swagger page sends a request to the service and receives a response. Bad input, empty results and error responses do not crash it"
     - weight: 6
       description: "Screenshot of /api/doc"
       preemerging: "No screenshot"
@@ -101,7 +101,7 @@ info:
       preemerging: "Names ignore what the assignment specifies and follow no consistent convention"
       beginning: "Many files, functions or variables have unclear or inconsistent names (for example x, temp, final2), or names the assignment specifies are not used"
       progressing: "Uses the names the assignment specifies, and a mostly consistent convention elsewhere; one or two names are unclear or inconsistent"
-      proficient: "Uses every name the assignment specifies; everything else follows a reasonable convention of your choosing, applied consistently, with names that say what each file, function and variable is for; no particular convention is required"
+      proficient: "Uses every name the assignment specifies; everything else follows a reasonable convention of your choosing, applied consistently, with names that say what each file, function and variable is for. No particular convention is required"
 
 tags:
   - documentation

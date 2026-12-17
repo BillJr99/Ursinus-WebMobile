@@ -14,22 +14,22 @@ info:
   rubric:
     - weight: 10
       description: "GitHub repository created"
-      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
-      beginning: "Attempted, but the requirement is not met on the basic case: you created a GitHub repository for the lab with code in it does not happen, or happens incorrectly"
-      progressing: "Met on the basic case: you created a GitHub repository for the lab with code in it; an edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Met on the basic case and the edge cases: you created a GitHub repository for the lab with code in it; bad input, empty results and error responses are handled without crashing"
+      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
+      beginning: "Attempted, but the basic case does not work. What should happen: you created a GitHub repository for the lab with code in it"
+      progressing: "Meets the basic case: you created a GitHub repository for the lab with code in it. An edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Meets the basic case and the edge cases: you created a GitHub repository for the lab with code in it. Bad input, empty results and error responses do not crash it"
     - weight: 8
       description: "Repository shared with your partner"
-      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
-      beginning: "Attempted, but the requirement is not met on the basic case: your partner is added so they can fork or contribute does not happen, or happens incorrectly"
-      progressing: "Met on the basic case: your partner is added so they can fork or contribute; an edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Met on the basic case and the edge cases: your partner is added so they can fork or contribute; bad input, empty results and error responses are handled without crashing"
+      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
+      beginning: "Attempted, but the basic case does not work. What should happen: your partner is added so they can fork or contribute"
+      progressing: "Meets the basic case: your partner is added so they can fork or contribute. An edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Meets the basic case and the edge cases: your partner is added so they can fork or contribute. Bad input, empty results and error responses do not crash it"
     - weight: 12
       description: "Code changed in the repository"
-      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
-      beginning: "Attempted, but the requirement is not met on the basic case: a change to the code is made on a branch or fork and committed does not happen, or happens incorrectly"
-      progressing: "Met on the basic case: a change to the code is made on a branch or fork and committed; an edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Met on the basic case and the edge cases: a change to the code is made on a branch or fork and committed; bad input, empty results and error responses are handled without crashing"
+      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
+      beginning: "Attempted, but the basic case does not work. What should happen: a change to the code is made on a branch or fork and committed"
+      progressing: "Meets the basic case: a change to the code is made on a branch or fork and committed. An edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Meets the basic case and the edge cases: a change to the code is made on a branch or fork and committed. Bad input, empty results and error responses do not crash it"
     - weight: 14
       description: "Pull request opened"
       preemerging: "No pull request"
@@ -38,10 +38,10 @@ info:
       proficient: "A pull request has a clear title and description, says what changed and why, and links to the commits"
     - weight: 10
       description: "Owner reviews and merges the pull request"
-      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
-      beginning: "Attempted, but the requirement is not met on the basic case: the repository owner reviews the pull request and merges it so the change is in the main branch does not happen, or happens incorrectly"
-      progressing: "Met on the basic case: the repository owner reviews the pull request and merges it so the change is in the main branch; an edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Met on the basic case and the edge cases: the repository owner reviews the pull request and merges it so the change is in the main branch; bad input, empty results and error responses are handled without crashing"
+      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
+      beginning: "Attempted, but the basic case does not work. What should happen: the repository owner reviews the pull request and merges it so the change is in the main branch"
+      progressing: "Meets the basic case: the repository owner reviews the pull request and merges it so the change is in the main branch. An edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Meets the basic case and the edge cases: the repository owner reviews the pull request and merges it so the change is in the main branch. Bad input, empty results and error responses do not crash it"
     - weight: 14
       description: "Roles reversed with your partner"
       preemerging: "The process is done in one direction only"
@@ -95,7 +95,7 @@ info:
       preemerging: "Names ignore what the assignment specifies and follow no consistent convention"
       beginning: "Many files, functions or variables have unclear or inconsistent names (for example x, temp, final2), or names the assignment specifies are not used"
       progressing: "Uses the names the assignment specifies, and a mostly consistent convention elsewhere; one or two names are unclear or inconsistent"
-      proficient: "Uses every name the assignment specifies; everything else follows a reasonable convention of your choosing, applied consistently, with names that say what each file, function and variable is for; no particular convention is required"
+      proficient: "Uses every name the assignment specifies; everything else follows a reasonable convention of your choosing, applied consistently, with names that say what each file, function and variable is for. No particular convention is required"
 
 tags:
   - foss

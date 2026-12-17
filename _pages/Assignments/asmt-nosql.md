@@ -39,16 +39,16 @@ info:
         two: "The needed files are present, but the layout is unclear or one extra item is committed"
         three: "The service code and a README, in a clear layout, with no dependency folders, build output or secrets"
       - description: "Naming"
-        one: "Names are unclear or ignore the assignment"
-        two: "Some names are descriptive; others are not"
-        three: "Files, functions and variables use the assignment's names and the style guide; commit messages say what changed"
+        one: "Names are unclear, or ignore the names the assignment specifies"
+        two: "Some names are descriptive and consistent; others are not"
+        three: "Uses every name the assignment specifies; everything else follows a consistent convention of your choosing; commit messages say what changed"
   rubric:
     - weight: 12
       description: "Backend uses a MongoDB collection"
-      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
-      beginning: "Attempted, but the requirement is not met on the basic case: the service stores and reads its data in a MongoDB collection and no relational database is used does not happen, or happens incorrectly"
-      progressing: "Met on the basic case: the service stores and reads its data in a MongoDB collection and no relational database is used; an edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Met on the basic case and the edge cases: the service stores and reads its data in a MongoDB collection and no relational database is used; bad input, empty results and error responses are handled without crashing"
+      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
+      beginning: "Attempted, but the basic case does not work. What should happen: the service stores and reads its data in a MongoDB collection and no relational database is used"
+      progressing: "Meets the basic case: the service stores and reads its data in a MongoDB collection and no relational database is used. An edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Meets the basic case and the edge cases: the service stores and reads its data in a MongoDB collection and no relational database is used. Bad input, empty results and error responses do not crash it"
     - weight: 6
       description: "MongoDB connection is configurable"
       preemerging: "The connection is typed into the code, or the service cannot reach a MongoDB"
@@ -63,22 +63,22 @@ info:
       proficient: "The same data and relationships are carried over, and the README says how each table became a collection or field"
     - weight: 12
       description: "The former JOIN is reimplemented"
-      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
-      beginning: "Attempted, but the requirement is not met on the basic case: the endpoint that was a SQL JOIN now returns the same combined result using a $lookup or several queries with iteration does not happen, or happens incorrectly"
-      progressing: "Met on the basic case: the endpoint that was a SQL JOIN now returns the same combined result using a $lookup or several queries with iteration; an edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Met on the basic case and the edge cases: the endpoint that was a SQL JOIN now returns the same combined result using a $lookup or several queries with iteration; bad input, empty results and error responses are handled without crashing"
+      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
+      beginning: "Attempted, but the basic case does not work. What should happen: the endpoint that was a SQL JOIN now returns the same combined result using a $lookup or several queries with iteration"
+      progressing: "Meets the basic case: the endpoint that was a SQL JOIN now returns the same combined result using a $lookup or several queries with iteration. An edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Meets the basic case and the edge cases: the endpoint that was a SQL JOIN now returns the same combined result using a $lookup or several queries with iteration. Bad input, empty results and error responses do not crash it"
     - weight: 8
       description: "All earlier endpoints still work"
-      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
-      beginning: "Attempted, but the requirement is not met on the basic case: every earlier insert, query and list endpoint still returns the same results does not happen, or happens incorrectly"
-      progressing: "Met on the basic case: every earlier insert, query and list endpoint still returns the same results; an edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Met on the basic case and the edge cases: every earlier insert, query and list endpoint still returns the same results; bad input, empty results and error responses are handled without crashing"
+      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
+      beginning: "Attempted, but the basic case does not work. What should happen: every earlier insert, query and list endpoint still returns the same results"
+      progressing: "Meets the basic case: every earlier insert, query and list endpoint still returns the same results. An edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Meets the basic case and the edge cases: every earlier insert, query and list endpoint still returns the same results. Bad input, empty results and error responses do not crash it"
     - weight: 6
       description: "Web client verified without changes"
-      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
-      beginning: "Attempted, but the requirement is not met on the basic case: the unchanged client inserts, queries and lists data through the MongoDB-backed service does not happen, or happens incorrectly"
-      progressing: "Met on the basic case: the unchanged client inserts, queries and lists data through the MongoDB-backed service; an edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Met on the basic case and the edge cases: the unchanged client inserts, queries and lists data through the MongoDB-backed service; bad input, empty results and error responses are handled without crashing"
+      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
+      beginning: "Attempted, but the basic case does not work. What should happen: the unchanged client inserts, queries and lists data through the MongoDB-backed service"
+      progressing: "Meets the basic case: the unchanged client inserts, queries and lists data through the MongoDB-backed service. An edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Meets the basic case and the edge cases: the unchanged client inserts, queries and lists data through the MongoDB-backed service. Bad input, empty results and error responses do not crash it"
     - weight: 8
       description: "Screencast: demonstration"
       preemerging: "No screencast link, or the link does not open"
@@ -138,7 +138,7 @@ info:
       preemerging: "Names ignore what the assignment specifies and follow no consistent convention"
       beginning: "Many files, functions or variables have unclear or inconsistent names (for example x, temp, final2), or names the assignment specifies are not used"
       progressing: "Uses the names the assignment specifies, and a mostly consistent convention elsewhere; one or two names are unclear or inconsistent"
-      proficient: "Uses every name the assignment specifies; everything else follows a reasonable convention of your choosing, applied consistently, with names that say what each file, function and variable is for; no particular convention is required"
+      proficient: "Uses every name the assignment specifies; everything else follows a reasonable convention of your choosing, applied consistently, with names that say what each file, function and variable is for. No particular convention is required"
 tags:
   - database
   - nosql

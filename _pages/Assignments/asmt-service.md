@@ -39,9 +39,9 @@ info:
         two: "The needed files are present, but the layout is unclear or one extra item is committed"
         three: "The service code, the model and a README with the design, in a clear layout, with no dependency folders, build output or secrets"
       - description: "Naming"
-        one: "Names are unclear or ignore the assignment"
-        two: "Some names are descriptive; others are not"
-        three: "Files, functions and variables use the assignment's names and the style guide; commit messages say what changed"
+        one: "Names are unclear, or ignore the names the assignment specifies"
+        two: "Some names are descriptive and consistent; others are not"
+        three: "Uses every name the assignment specifies; everything else follows a consistent convention of your choosing; commit messages say what changed"
   rubric:
     - weight: 6
       description: "Stakeholder-based design discussion"
@@ -57,16 +57,16 @@ info:
       proficient: "A reader can deploy and use your service by reading the README alone: endpoints, verbs, data types, and example requests"
     - weight: 8
       description: "Data model with mongoose"
-      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
-      beginning: "Attempted, but the requirement is not met on the basic case: the model defines every field of the design with types, and saves to and reads from the database does not happen, or happens incorrectly"
-      progressing: "Met on the basic case: the model defines every field of the design with types, and saves to and reads from the database; an edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Met on the basic case and the edge cases: the model defines every field of the design with types, and saves to and reads from the database; bad input, empty results and error responses are handled without crashing"
+      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
+      beginning: "Attempted, but the basic case does not work. What should happen: the model defines every field of the design with types, and saves to and reads from the database"
+      progressing: "Meets the basic case: the model defines every field of the design with types, and saves to and reads from the database. An edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Meets the basic case and the edge cases: the model defines every field of the design with types, and saves to and reads from the database. Bad input, empty results and error responses do not crash it"
     - weight: 10
       description: "Express routes and service"
-      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
-      beginning: "Attempted, but the requirement is not met on the basic case: the express service starts and each route in the design responds with the right status and body does not happen, or happens incorrectly"
-      progressing: "Met on the basic case: the express service starts and each route in the design responds with the right status and body; an edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Met on the basic case and the edge cases: the express service starts and each route in the design responds with the right status and body; bad input, empty results and error responses are handled without crashing"
+      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
+      beginning: "Attempted, but the basic case does not work. What should happen: the express service starts and each route in the design responds with the right status and body"
+      progressing: "Meets the basic case: the express service starts and each route in the design responds with the right status and body. An edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Meets the basic case and the edge cases: the express service starts and each route in the design responds with the right status and body. Bad input, empty results and error responses do not crash it"
     - weight: 10
       description: "Service endpoint interface design"
       preemerging: "Endpoints are improper or use verbs instead of a CRUD model"
@@ -75,10 +75,10 @@ info:
       proficient: "Endpoints are thoroughly defined for the application, as nouns with create, read, update and delete mapped to the appropriate HTTP verbs"
     - weight: 8
       description: "Service client invokes each operation"
-      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
-      beginning: "Attempted, but the requirement is not met on the basic case: the node.js or browser client calls every operation of the service and shows the result does not happen, or happens incorrectly"
-      progressing: "Met on the basic case: the node.js or browser client calls every operation of the service and shows the result; an edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Met on the basic case and the edge cases: the node.js or browser client calls every operation of the service and shows the result; bad input, empty results and error responses are handled without crashing"
+      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
+      beginning: "Attempted, but the basic case does not work. What should happen: the node.js or browser client calls every operation of the service and shows the result"
+      progressing: "Meets the basic case: the node.js or browser client calls every operation of the service and shows the result. An edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Meets the basic case and the edge cases: the node.js or browser client calls every operation of the service and shows the result. Bad input, empty results and error responses do not crash it"
     - weight: 4
       description: "Screencast: demonstration"
       preemerging: "No screencast link, or the link does not open"
@@ -144,7 +144,7 @@ info:
       preemerging: "Names ignore what the assignment specifies and follow no consistent convention"
       beginning: "Many files, functions or variables have unclear or inconsistent names (for example x, temp, final2), or names the assignment specifies are not used"
       progressing: "Uses the names the assignment specifies, and a mostly consistent convention elsewhere; one or two names are unclear or inconsistent"
-      proficient: "Uses every name the assignment specifies; everything else follows a reasonable convention of your choosing, applied consistently, with names that say what each file, function and variable is for; no particular convention is required"
+      proficient: "Uses every name the assignment specifies; everything else follows a reasonable convention of your choosing, applied consistently, with names that say what each file, function and variable is for. No particular convention is required"
 tags:
   - restservice
   

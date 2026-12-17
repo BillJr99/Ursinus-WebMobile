@@ -14,28 +14,28 @@ info:
   rubric:
     - weight: 14
       description: "Step 1: place query returns coordinates"
-      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
-      beginning: "Attempted, but the requirement is not met on the basic case: the program queries the place feed type with a town, zip code or airport code and extracts lat and long from the result (the first element if an array) does not happen, or happens incorrectly"
-      progressing: "Met on the basic case: the program queries the place feed type with a town, zip code or airport code and extracts lat and long from the result (the first element if an array); an edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Met on the basic case and the edge cases: the program queries the place feed type with a town, zip code or airport code and extracts lat and long from the result (the first element if an array); bad input, empty results and error responses are handled without crashing"
+      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
+      beginning: "Attempted, but the basic case does not work. What should happen: the program queries the place feed type with a town, zip code or airport code and extracts lat and long from the result (the first element if an array)"
+      progressing: "Meets the basic case: the program queries the place feed type with a town, zip code or airport code and extracts lat and long from the result (the first element if an array). An edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Meets the basic case and the edge cases: the program queries the place feed type with a town, zip code or airport code and extracts lat and long from the result (the first element if an array). Bad input, empty results and error responses do not crash it"
     - weight: 14
       description: "Step 2: station list query"
-      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
-      beginning: "Attempted, but the requirement is not met on the basic case: the program queries the stationlist feed type with that latitude and longitude does not happen, or happens incorrectly"
-      progressing: "Met on the basic case: the program queries the stationlist feed type with that latitude and longitude; an edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Met on the basic case and the edge cases: the program queries the stationlist feed type with that latitude and longitude; bad input, empty results and error responses are handled without crashing"
+      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
+      beginning: "Attempted, but the basic case does not work. What should happen: the program queries the stationlist feed type with that latitude and longitude"
+      progressing: "Meets the basic case: the program queries the stationlist feed type with that latitude and longitude. An edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Meets the basic case and the edge cases: the program queries the stationlist feed type with that latitude and longitude. Bad input, empty results and error responses do not crash it"
     - weight: 14
       description: "Step 2: nearest station chosen"
-      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
-      beginning: "Attempted, but the requirement is not met on the basic case: the program picks the station with the minimum distance value and reads its station_id does not happen, or happens incorrectly"
-      progressing: "Met on the basic case: the program picks the station with the minimum distance value and reads its station_id; an edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Met on the basic case and the edge cases: the program picks the station with the minimum distance value and reads its station_id; bad input, empty results and error responses are handled without crashing"
+      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
+      beginning: "Attempted, but the basic case does not work. What should happen: the program picks the station with the minimum distance value and reads its station_id"
+      progressing: "Meets the basic case: the program picks the station with the minimum distance value and reads its station_id. An edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Meets the basic case and the edge cases: the program picks the station with the minimum distance value and reads its station_id. Bad input, empty results and error responses do not crash it"
     - weight: 12
       description: "Step 3: current observations"
-      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
-      beginning: "Attempted, but the requirement is not met on the basic case: the program queries the obs feed type using the station_id does not happen, or happens incorrectly"
-      progressing: "Met on the basic case: the program queries the obs feed type using the station_id; an edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Met on the basic case and the edge cases: the program queries the obs feed type using the station_id; bad input, empty results and error responses are handled without crashing"
+      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
+      beginning: "Attempted, but the basic case does not work. What should happen: the program queries the obs feed type using the station_id"
+      progressing: "Meets the basic case: the program queries the obs feed type using the station_id. An edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Meets the basic case and the edge cases: the program queries the obs feed type using the station_id. Bad input, empty results and error responses do not crash it"
     - weight: 12
       description: "Output of at least 4 labeled fields"
       preemerging: "Nothing is printed"
@@ -89,7 +89,7 @@ info:
       preemerging: "Names ignore what the assignment specifies and follow no consistent convention"
       beginning: "Many files, functions or variables have unclear or inconsistent names (for example x, temp, final2), or names the assignment specifies are not used"
       progressing: "Uses the names the assignment specifies, and a mostly consistent convention elsewhere; one or two names are unclear or inconsistent"
-      proficient: "Uses every name the assignment specifies; everything else follows a reasonable convention of your choosing, applied consistently, with names that say what each file, function and variable is for; no particular convention is required"
+      proficient: "Uses every name the assignment specifies; everything else follows a reasonable convention of your choosing, applied consistently, with names that say what each file, function and variable is for. No particular convention is required"
 
 tags:
   - restclient

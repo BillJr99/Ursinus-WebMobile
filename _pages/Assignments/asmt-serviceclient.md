@@ -39,9 +39,9 @@ info:
         two: "The needed files are present, but the layout is unclear or one extra item is committed"
         three: "The source code and a README, in a clear layout, with no dependency folders, build output or secrets"
       - description: "Naming"
-        one: "Names are unclear or ignore the assignment"
-        two: "Some names are descriptive; others are not"
-        three: "Files, functions and variables use the assignment's names and the style guide; commit messages say what changed"
+        one: "Names are unclear, or ignore the names the assignment specifies"
+        two: "Some names are descriptive and consistent; others are not"
+        three: "Uses every name the assignment specifies; everything else follows a consistent convention of your choosing; commit messages say what changed"
   rubric:
     - weight: 6
       description: "Two REST endpoints chosen and reported"
@@ -51,28 +51,28 @@ info:
       proficient: "Both endpoints are named in the README with the reason for choosing them, and the second call depends on the first"
     - weight: 10
       description: "Connect to the first service, download and parse the result"
-      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
-      beginning: "Attempted, but the requirement is not met on the basic case: the program calls the first endpoint, checks the status and parses the response body into data it can use does not happen, or happens incorrectly"
-      progressing: "Met on the basic case: the program calls the first endpoint, checks the status and parses the response body into data it can use; an edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Met on the basic case and the edge cases: the program calls the first endpoint, checks the status and parses the response body into data it can use; bad input, empty results and error responses are handled without crashing"
+      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
+      beginning: "Attempted, but the basic case does not work. What should happen: the program calls the first endpoint, checks the status and parses the response body into data it can use"
+      progressing: "Meets the basic case: the program calls the first endpoint, checks the status and parses the response body into data it can use. An edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Meets the basic case and the edge cases: the program calls the first endpoint, checks the status and parses the response body into data it can use. Bad input, empty results and error responses do not crash it"
     - weight: 12
       description: "Use the first result as the input to the second request"
-      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
-      beginning: "Attempted, but the requirement is not met on the basic case: a value taken from the first response is placed in the request to the second endpoint does not happen, or happens incorrectly"
-      progressing: "Met on the basic case: a value taken from the first response is placed in the request to the second endpoint; an edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Met on the basic case and the edge cases: a value taken from the first response is placed in the request to the second endpoint; bad input, empty results and error responses are handled without crashing"
+      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
+      beginning: "Attempted, but the basic case does not work. What should happen: a value taken from the first response is placed in the request to the second endpoint"
+      progressing: "Meets the basic case: a value taken from the first response is placed in the request to the second endpoint. An edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Meets the basic case and the edge cases: a value taken from the first response is placed in the request to the second endpoint. Bad input, empty results and error responses do not crash it"
     - weight: 8
       description: "Process the second result and present it"
-      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
-      beginning: "Attempted, but the requirement is not met on the basic case: the program parses the second response and shows a clear, labeled result to the user does not happen, or happens incorrectly"
-      progressing: "Met on the basic case: the program parses the second response and shows a clear, labeled result to the user; an edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Met on the basic case and the edge cases: the program parses the second response and shows a clear, labeled result to the user; bad input, empty results and error responses are handled without crashing"
+      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
+      beginning: "Attempted, but the basic case does not work. What should happen: the program parses the second response and shows a clear, labeled result to the user"
+      progressing: "Meets the basic case: the program parses the second response and shows a clear, labeled result to the user. An edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Meets the basic case and the edge cases: the program parses the second response and shows a clear, labeled result to the user. Bad input, empty results and error responses do not crash it"
     - weight: 4
       description: "Errors and keys handled"
-      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
-      beginning: "Attempted, but the requirement is not met on the basic case: a failed request, an empty result or a missing field produces a clear message, and any API key is read from the environment and not typed into the code does not happen, or happens incorrectly"
-      progressing: "Met on the basic case: a failed request, an empty result or a missing field produces a clear message, and any API key is read from the environment and not typed into the code; an edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Met on the basic case and the edge cases: a failed request, an empty result or a missing field produces a clear message, and any API key is read from the environment and not typed into the code; bad input, empty results and error responses are handled without crashing"
+      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
+      beginning: "Attempted, but the basic case does not work. What should happen: a failed request, an empty result or a missing field produces a clear message, and any API key is read from the environment and not typed into the code"
+      progressing: "Meets the basic case: a failed request, an empty result or a missing field produces a clear message, and any API key is read from the environment and not typed into the code. An edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Meets the basic case and the edge cases: a failed request, an empty result or a missing field produces a clear message, and any API key is read from the environment and not typed into the code. Bad input, empty results and error responses do not crash it"
     - weight: 6
       description: "README: intended audience"
       preemerging: "No audience paragraph"
@@ -144,7 +144,7 @@ info:
       preemerging: "Names ignore what the assignment specifies and follow no consistent convention"
       beginning: "Many files, functions or variables have unclear or inconsistent names (for example x, temp, final2), or names the assignment specifies are not used"
       progressing: "Uses the names the assignment specifies, and a mostly consistent convention elsewhere; one or two names are unclear or inconsistent"
-      proficient: "Uses every name the assignment specifies; everything else follows a reasonable convention of your choosing, applied consistently, with names that say what each file, function and variable is for; no particular convention is required"
+      proficient: "Uses every name the assignment specifies; everything else follows a reasonable convention of your choosing, applied consistently, with names that say what each file, function and variable is for. No particular convention is required"
 tags:
   - restclient
   

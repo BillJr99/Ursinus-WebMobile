@@ -20,10 +20,10 @@ info:
       proficient: "The page and the earlier lab or assignment it came from are named in the report"
     - weight: 10
       description: "The page is evaluated with WAVE"
-      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
-      beginning: "Attempted, but the requirement is not met on the basic case: the WAVE tool or extension is run on the page and its results are recorded in the report does not happen, or happens incorrectly"
-      progressing: "Met on the basic case: the WAVE tool or extension is run on the page and its results are recorded in the report; an edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Met on the basic case and the edge cases: the WAVE tool or extension is run on the page and its results are recorded in the report; bad input, empty results and error responses are handled without crashing"
+      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
+      beginning: "Attempted, but the basic case does not work. What should happen: the WAVE tool or extension is run on the page and its results are recorded in the report"
+      progressing: "Meets the basic case: the WAVE tool or extension is run on the page and its results are recorded in the report. An edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Meets the basic case and the edge cases: the WAVE tool or extension is run on the page and its results are recorded in the report. Bad input, empty results and error responses do not crash it"
     - weight: 14
       description: "Report lists the deficiencies found"
       preemerging: "No report"
@@ -95,7 +95,7 @@ info:
       preemerging: "Names ignore what the assignment specifies and follow no consistent convention"
       beginning: "Many files, functions or variables have unclear or inconsistent names (for example x, temp, final2), or names the assignment specifies are not used"
       progressing: "Uses the names the assignment specifies, and a mostly consistent convention elsewhere; one or two names are unclear or inconsistent"
-      proficient: "Uses every name the assignment specifies; everything else follows a reasonable convention of your choosing, applied consistently, with names that say what each file, function and variable is for; no particular convention is required"
+      proficient: "Uses every name the assignment specifies; everything else follows a reasonable convention of your choosing, applied consistently, with names that say what each file, function and variable is for. No particular convention is required"
 
 tags:
   - accessibility

@@ -58,22 +58,22 @@ info:
       proficient: "Endpoints are thoroughly defined for the application, as nouns mapped to the appropriate HTTP verbs"
     - weight: 10
       description: "Server implementation"
-      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
-      beginning: "Attempted, but the requirement is not met on the basic case: the server starts and implements each call in the interface definition with the right status and body does not happen, or happens incorrectly"
-      progressing: "Met on the basic case: the server starts and implements each call in the interface definition with the right status and body; an edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Met on the basic case and the edge cases: the server starts and implements each call in the interface definition with the right status and body; bad input, empty results and error responses are handled without crashing"
+      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
+      beginning: "Attempted, but the basic case does not work. What should happen: the server starts and implements each call in the interface definition with the right status and body"
+      progressing: "Meets the basic case: the server starts and implements each call in the interface definition with the right status and body. An edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Meets the basic case and the edge cases: the server starts and implements each call in the interface definition with the right status and body. Bad input, empty results and error responses do not crash it"
     - weight: 10
       description: "Authenticated user database or NoSQL lookup"
-      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
-      beginning: "Attempted, but the requirement is not met on the basic case: a user logs in with OAuth or a JWT token, and the service uses that identity to read from a user database or a NoSQL collection, rejecting requests with no or a bad token does not happen, or happens incorrectly"
-      progressing: "Met on the basic case: a user logs in with OAuth or a JWT token, and the service uses that identity to read from a user database or a NoSQL collection, rejecting requests with no or a bad token; an edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Met on the basic case and the edge cases: a user logs in with OAuth or a JWT token, and the service uses that identity to read from a user database or a NoSQL collection, rejecting requests with no or a bad token; bad input, empty results and error responses are handled without crashing"
+      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
+      beginning: "Attempted, but the basic case does not work. What should happen: a user logs in with OAuth or a JWT token, and the service uses that identity to read from a user database or a NoSQL collection, rejecting requests with no or a bad token"
+      progressing: "Meets the basic case: a user logs in with OAuth or a JWT token, and the service uses that identity to read from a user database or a NoSQL collection, rejecting requests with no or a bad token. An edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Meets the basic case and the edge cases: a user logs in with OAuth or a JWT token, and the service uses that identity to read from a user database or a NoSQL collection, rejecting requests with no or a bad token. Bad input, empty results and error responses do not crash it"
     - weight: 4
       description: "Client implementation"
-      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
-      beginning: "Attempted, but the requirement is not met on the basic case: the client calls the service and shows the results to the user does not happen, or happens incorrectly"
-      progressing: "Met on the basic case: the client calls the service and shows the results to the user; an edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Met on the basic case and the edge cases: the client calls the service and shows the results to the user; bad input, empty results and error responses are handled without crashing"
+      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
+      beginning: "Attempted, but the basic case does not work. What should happen: the client calls the service and shows the results to the user"
+      progressing: "Meets the basic case: the client calls the service and shows the results to the user. An edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Meets the basic case and the edge cases: the client calls the service and shows the results to the user. Bad input, empty results and error responses do not crash it"
     - weight: 8
       description: "Test cases"
       preemerging: "Testing is performed outside the unit test framework, or not at all"
@@ -145,7 +145,7 @@ info:
       preemerging: "Names ignore what the assignment specifies and follow no consistent convention"
       beginning: "Many files, functions or variables have unclear or inconsistent names (for example x, temp, final2), or names the assignment specifies are not used"
       progressing: "Uses the names the assignment specifies, and a mostly consistent convention elsewhere; one or two names are unclear or inconsistent"
-      proficient: "Uses every name the assignment specifies; everything else follows a reasonable convention of your choosing, applied consistently, with names that say what each file, function and variable is for; no particular convention is required"
+      proficient: "Uses every name the assignment specifies; everything else follows a reasonable convention of your choosing, applied consistently, with names that say what each file, function and variable is for. No particular convention is required"
 tags:
   - project
   

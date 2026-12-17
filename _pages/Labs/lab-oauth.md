@@ -14,28 +14,28 @@ info:
   rubric:
     - weight: 12
       description: "Part 1: user is sent to the GitHub authorize URL"
-      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
-      beginning: "Attempted, but the requirement is not met on the basic case: the user is redirected to the provider's authorize page with client_id, redirect_uri and a random state value does not happen, or happens incorrectly"
-      progressing: "Met on the basic case: the user is redirected to the provider's authorize page with client_id, redirect_uri and a random state value; an edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Met on the basic case and the edge cases: the user is redirected to the provider's authorize page with client_id, redirect_uri and a random state value; bad input, empty results and error responses are handled without crashing"
+      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
+      beginning: "Attempted, but the basic case does not work. What should happen: the user is redirected to the provider's authorize page with client_id, redirect_uri and a random state value"
+      progressing: "Meets the basic case: the user is redirected to the provider's authorize page with client_id, redirect_uri and a random state value. An edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Meets the basic case and the edge cases: the user is redirected to the provider's authorize page with client_id, redirect_uri and a random state value. Bad input, empty results and error responses do not crash it"
     - weight: 10
       description: "Part 2: /oauth/redirect captures the code"
-      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
-      beginning: "Attempted, but the requirement is not met on the basic case: an express handler at /oauth/redirect reads the code query parameter does not happen, or happens incorrectly"
-      progressing: "Met on the basic case: an express handler at /oauth/redirect reads the code query parameter; an edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Met on the basic case and the edge cases: an express handler at /oauth/redirect reads the code query parameter; bad input, empty results and error responses are handled without crashing"
+      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
+      beginning: "Attempted, but the basic case does not work. What should happen: an express handler at /oauth/redirect reads the code query parameter"
+      progressing: "Meets the basic case: an express handler at /oauth/redirect reads the code query parameter. An edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Meets the basic case and the edge cases: an express handler at /oauth/redirect reads the code query parameter. Bad input, empty results and error responses do not crash it"
     - weight: 8
       description: "Part 2: state is checked"
-      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
-      beginning: "Attempted, but the requirement is not met on the basic case: the state returned equals the one you sent, and a mismatch is refused does not happen, or happens incorrectly"
-      progressing: "Met on the basic case: the state returned equals the one you sent, and a mismatch is refused; an edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Met on the basic case and the edge cases: the state returned equals the one you sent, and a mismatch is refused; bad input, empty results and error responses are handled without crashing"
+      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
+      beginning: "Attempted, but the basic case does not work. What should happen: the state returned equals the one you sent, and a mismatch is refused"
+      progressing: "Meets the basic case: the state returned equals the one you sent, and a mismatch is refused. An edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Meets the basic case and the edge cases: the state returned equals the one you sent, and a mismatch is refused. Bad input, empty results and error responses do not crash it"
     - weight: 14
       description: "Part 2: code exchanged for an access token"
-      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
-      beginning: "Attempted, but the requirement is not met on the basic case: the handler POSTs the code to the access_token URL with accept: application/json and reads access_token from the response does not happen, or happens incorrectly"
-      progressing: "Met on the basic case: the handler POSTs the code to the access_token URL with accept: application/json and reads access_token from the response; an edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Met on the basic case and the edge cases: the handler POSTs the code to the access_token URL with accept: application/json and reads access_token from the response; bad input, empty results and error responses are handled without crashing"
+      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
+      beginning: "Attempted, but the basic case does not work. What should happen: the handler POSTs the code to the access_token URL with accept: application/json and reads access_token from the response"
+      progressing: "Meets the basic case: the handler POSTs the code to the access_token URL with accept: application/json and reads access_token from the response. An edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Meets the basic case and the edge cases: the handler POSTs the code to the access_token URL with accept: application/json and reads access_token from the response. Bad input, empty results and error responses do not crash it"
     - weight: 8
       description: "Token stored and tied to a user ID"
       preemerging: "The token is only printed or lost"
@@ -44,10 +44,10 @@ info:
       proficient: "The token is kept against a user ID in a data store (encrypted if possible), and a missing or expired token starts OAuth again"
     - weight: 12
       description: "Part 3: GitHub user information fetched"
-      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
-      beginning: "Attempted, but the requirement is not met on the basic case: a GET to api.github.com/user with the Authorization: token header returns and shows the account information does not happen, or happens incorrectly"
-      progressing: "Met on the basic case: a GET to api.github.com/user with the Authorization: token header returns and shows the account information; an edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Met on the basic case and the edge cases: a GET to api.github.com/user with the Authorization: token header returns and shows the account information; bad input, empty results and error responses are handled without crashing"
+      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
+      beginning: "Attempted, but the basic case does not work. What should happen: a GET to api.github.com/user with the Authorization: token header returns and shows the account information"
+      progressing: "Meets the basic case: a GET to api.github.com/user with the Authorization: token header returns and shows the account information. An edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Meets the basic case and the edge cases: a GET to api.github.com/user with the Authorization: token header returns and shows the account information. Bad input, empty results and error responses do not crash it"
     - weight: 6
       description: "Secrets handled safely"
       preemerging: "The client secret or an access token is committed or printed in the README"
@@ -101,7 +101,7 @@ info:
       preemerging: "Names ignore what the assignment specifies and follow no consistent convention"
       beginning: "Many files, functions or variables have unclear or inconsistent names (for example x, temp, final2), or names the assignment specifies are not used"
       progressing: "Uses the names the assignment specifies, and a mostly consistent convention elsewhere; one or two names are unclear or inconsistent"
-      proficient: "Uses every name the assignment specifies; everything else follows a reasonable convention of your choosing, applied consistently, with names that say what each file, function and variable is for; no particular convention is required"
+      proficient: "Uses every name the assignment specifies; everything else follows a reasonable convention of your choosing, applied consistently, with names that say what each file, function and variable is for. No particular convention is required"
 
 tags:
   - oauth
