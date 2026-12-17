@@ -41,10 +41,10 @@ In this assignment, you will create a Progressive Web App (PWA) using the model 
 ## Part 1: PWA
 You may choose the topic of your PWA listing, but I suggest developing a client that utilizes a backend service that you've already created.  The requirements are that the PWA must:
 
-* Intercept its fetch calls with a `serviceWorker` and provide a cache
-* Call a web service to dynamically obtain data
-* Present that data using a card-style PWA
-* Link to something or provide a functional front-end to facilitate interaction with each card
+- Intercept its fetch calls with a `serviceWorker` and provide a cache
+- Call a web service to dynamically obtain data
+- Present that data using a card-style PWA
+- Link to something or provide a functional front-end to facilitate interaction with each card
 
 ## Part 2: Presentation
 

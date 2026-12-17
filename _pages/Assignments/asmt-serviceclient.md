@@ -42,16 +42,16 @@ In this assignment, you will choose two REST service endpoints and integrate the
 
 Here are some examples you can choose from (but you don't have to pick one of these!):
 
-* [Google Calendar](https://developers.google.com/calendar/v3/reference)
-* [Canvas](https://canvas.instructure.com/doc/api/)
-* [Yahoo! Finance](https://rapidapi.com/apidojo/api/yahoo-finance1)
-* [Pokemon](https://web.archive.org/web/20261120102042/https://pokeapi.co/docs/v2)
-* [Nexmo SMS Text Messaging](https://developer.nexmo.com/api/sms)
-* [International Space Station Location](https://wheretheiss.at/w/developer)
-* [Spoonacular Recipes](https://spoonacular.com/food-api/docs)
-* [Open Movie Database](http://www.omdbapi.com/)
-* [Text to Speech](http://www.voicerss.org/api/)
-* [SEPTA](http://www3.septa.org/api/)
+- [Google Calendar](https://developers.google.com/calendar/v3/reference)
+- [Canvas](https://canvas.instructure.com/doc/api/)
+- [Yahoo! Finance](https://rapidapi.com/apidojo/api/yahoo-finance1)
+- [Pokemon](https://web.archive.org/web/20261120102042/https://pokeapi.co/docs/v2)
+- [Nexmo SMS Text Messaging](https://developer.nexmo.com/api/sms)
+- [International Space Station Location](https://wheretheiss.at/w/developer)
+- [Spoonacular Recipes](https://spoonacular.com/food-api/docs)
+- [Open Movie Database](http://www.omdbapi.com/)
+- [Text to Speech](http://www.voicerss.org/api/)
+- [SEPTA](http://www3.septa.org/api/)
 
 Please advise the instructor of your choices before you begin (this is not intended to restrict you, but just to determine if you need any additional resources to complete the assignment based on the choices you make).  
 

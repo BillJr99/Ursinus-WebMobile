@@ -52,10 +52,10 @@ Design a RESTful web service in node.js that stores the name and address of food
 
 You should support:
 
-* GET: Retrieve a list of all food banks
-* POST: Create a food bank given its name and address
-* PUT: Update a food bank given its ID, its new name and/or new address
-* DELETE: Delete a food bank given its ID
+- GET: Retrieve a list of all food banks
+- POST: Create a food bank given its name and address
+- PUT: Update a food bank given its ID, its new name and/or new address
+- DELETE: Delete a food bank given its ID
 
 Test each of these using a client program, a web browser, or a cURL command, and show the results of your testing.
 

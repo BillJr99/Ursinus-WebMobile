@@ -572,7 +572,7 @@ university:
     kdate: "2020/09/18"
     kdisplay: true
   - kname: "Drop with a W Deadline"
-    kdate: "2020/11/4"
+    kdate: "2020/11/04"
     kdisplay: true  
   - kname: "Mid Semester Grades Posted"
     kdate: "2020/10/23"
@@ -594,16 +594,16 @@ university:
     kdisplay: false
   spring:
   - kname: "Reading Day"
-    kdate: "2021/05/6"
+    kdate: "2021/05/06"
     kdisplay: true
   - kname: "Add Deadline"
-    kdate: "2021/02/2"
+    kdate: "2021/02/02"
     kdisplay: true
   - kname: "Drop with a W Deadline"
     kdate: "2021/03/24"
     kdisplay: true
   - kname: "Mid Semester Grades Posted"
-    kdate: "2021/03/5"
+    kdate: "2021/03/05"
     kdisplay: false
   - kname: "Baccalaureate"
     kdate: "2021/05/14"
@@ -628,5 +628,6 @@ university:
   - date: "2021/03/11"
   - date: "2021/03/12"
     
+tags: [course]
 ---
 Welcome!

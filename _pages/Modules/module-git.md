@@ -8,4 +8,5 @@ info:
   next: "./Module2"
   video: "https://www.youtube.com/embed/zl7fgkRjG_c"
   
+tags: [course]
 ---

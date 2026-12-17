@@ -42,9 +42,9 @@ In this lab, you will use the [plot.ly](http://plot.ly) service to generate a gr
 ## Step 1: A plot.ly Tutorial
 First, deploy [this tutorial](https://chart-studio.plotly.com/~PlotBot/880.js) in [repl.it](http://repl.it) to test out the plot.ly service.  You can save your file as a `html` webpage, uncomment the HTML code, and place the provided JavaScript where specified inside the `<script>` tag.  When you open the webpage, you should see a sample plot with two traces.  Inspect the JavaScript source code, specifically:
 
-* What makes plot.ly generate a bar chart here?
-* How did the plot "know" to render in the `plotly-div` HTML `div` element?
-* Add a different animal to one or both of the traces, with a value of your choice.
+- What makes plot.ly generate a bar chart here?
+- How did the plot "know" to render in the `plotly-div` HTML `div` element?
+- Add a different animal to one or both of the traces, with a value of your choice.
 
 ## Step 2: Downloading COVID Data
 In the `<script>` section, [make an HTTP GET request](https://www.w3schools.com/xml/xml_http.asp) to the [COVID Tracking API](https://covidtracking.com/data/api).  For now, you can `console.log()` the text returned, so that it prints to the browser console window.  Specifically, you will use this endpoint: [https://api.covidtracking.com/v1/states/daily.json](https://api.covidtracking.com/v1/states/daily.json).  
