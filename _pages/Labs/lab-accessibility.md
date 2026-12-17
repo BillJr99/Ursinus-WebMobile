@@ -6,113 +6,135 @@ title: "Web and Mobile Development: Web Accessibility"
 
 info:
   coursenum: CS471
+  purpose: "To audit one of your earlier web pages with the WAVE accessibility tool, fix the deficiencies it surfaces, and explain how those changes make your site easier for all audiences."
   githubclassroom:
     clonelink: https://classroom.github.com/a/SwDpHYq1
   points: 100
   goals:
-    - To invoke a RESTful web service using node.js
+    - To evaluate a web page for accessibility using WAVE and fix the deficiencies found
   rubric:
     - weight: 8
       description: "A page from an earlier lab or assignment is chosen"
-      preemerging: "No page is chosen"
-      beginning: "A page is named, but it has no content to evaluate"
-      progressing: "A page is named and evaluated, but the README does not say where it came from"
-      proficient: "The page and the earlier lab or assignment it came from are named in the report"
+      preemerging: "No page is chosen."
+      beginning: "Names a page, but it has no meaningful content to evaluate."
+      progressing: "Evaluates a page, without stating which earlier lab or assignment it came from."
+      proficient: "Names both the page and the earlier lab or assignment it came from in the report."
     - weight: 10
       description: "The page is evaluated with WAVE"
-      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
-      beginning: "Attempted, but the basic case does not work. What should happen: the WAVE tool or extension is run on the page and its results are recorded in the report"
-      progressing: "Meets the basic case: the WAVE tool or extension is run on the page and its results are recorded in the report. An edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Meets the basic case and the edge cases: the WAVE tool or extension is run on the page and its results are recorded in the report. Bad input, empty results and error responses do not crash it"
+      preemerging: "WAVE is not run."
+      beginning: "Mentions WAVE without recording its findings."
+      progressing: "Runs WAVE on the before version and records findings, but omits the after re-check."
+      proficient: "Runs the WAVE tool or extension on both the before and after versions and records both results in the report."
     - weight: 14
       description: "Report lists the deficiencies found"
-      preemerging: "No report"
-      beginning: "The report mentions problems in general terms"
-      progressing: "The report lists the deficiencies, but not how many or where"
-      proficient: "The report lists each deficiency (for example errors, contrast errors and alerts) with counts and where it occurs"
+      preemerging: "No report."
+      beginning: "Mentions problems only in general terms."
+      progressing: "Lists deficiencies, without counts or locations."
+      proficient: "Lists every deficiency (errors, contrast errors, and alerts) with counts and where each occurs."
     - weight: 14
       description: "Deficiencies are fixed"
-      preemerging: "None of the deficiencies are fixed"
-      beginning: "Some are fixed, but others that are easy to fix remain"
-      progressing: "Most are fixed, with one or two remaining and not explained"
-      proficient: "All are fixed, and any left are explained in the report"
+      preemerging: "No deficiencies are fixed."
+      beginning: "Fixes a few issues, leaving easily fixable errors behind."
+      progressing: "Fixes most issues, leaving one or two unexplained."
+      proficient: "Fixes all deficiencies, or explains clearly in the report why any remaining alert cannot be changed."
     - weight: 8
       description: "Before and after versions are shown"
-      preemerging: "Only one version is submitted"
-      beginning: "Both versions are submitted, but they are not labeled"
-      progressing: "Both versions are labeled, but the report does not re-run WAVE on the after version"
-      proficient: "Both versions are labeled, and the report shows WAVE results for each so the improvement can be seen"
+      preemerging: "Only one version is submitted."
+      beginning: "Both versions are submitted, but unlabeled."
+      progressing: "Both versions are labeled, without WAVE results for the after version."
+      proficient: "Both before and after versions are clearly labeled, with WAVE results shown for each."
     - weight: 10
       description: "Discussion: most common deficiencies and how to avoid them"
-      preemerging: "No discussion"
-      beginning: "The discussion names a type of deficiency without how to avoid it"
-      progressing: "The discussion names the most common types and one way to avoid them"
-      proficient: "The discussion names the most common types, why they happen, and a concrete way to avoid each"
+      preemerging: "No discussion."
+      beginning: "Names a deficiency type without saying how to avoid it."
+      progressing: "Names the most common types and one general way to avoid them."
+      proficient: "Names the most common deficiency types, why they happen, and a concrete way to avoid each during development."
     - weight: 10
       description: "Discussion: easier for all audiences"
-      preemerging: "No discussion"
-      beginning: "A general sentence is given"
-      progressing: "One audience and how the improvements help it are described"
-      proficient: "Several audiences (for example screen reader or low vision users) and how each of your fixes helps them are described"
+      preemerging: "No discussion."
+      beginning: "One general sentence."
+      progressing: "Describes one audience and how your fixes help."
+      proficient: "Describes several audiences (such as screen-reader, low-vision, or keyboard-only users) and how your fixes help each."
     - weight: 4
-      description: "Submitted on time"
-      preemerging: "Not submitted, or submitted after the deliverable closed (10 days after the due date, and never during finals week)"
-      beginning: "Submitted 6 to 10 days after the due date, so 60% to 100% of the late penalty applies"
-      progressing: "Submitted 1 to 5 days after the due date, with the 10% per day late penalty applied"
-      proficient: "Submitted by the due date, with the final commit and the submission both timestamped on or before it"
+      description: "On time"
+      preemerging: "Not submitted before the lab locks (10 days after the due date, or the last day of class)."
+      beginning: "Submitted two or more days late, before the lock."
+      progressing: "Submitted up to one day late."
+      proficient: "Submitted by 11:59 PM Eastern on the due date, with final commit and submission both on time."
     - weight: 4
       description: "Submission logistics"
-      preemerging: "Nothing arrives in the required place, or the repository or link cannot be opened by the grader"
-      beginning: "Submitted, but with a logistics error such as the wrong repository, work left on a side branch, or a broken link in the README"
-      progressing: "Submitted correctly in your GitHub Classroom repository for this lab (the lab's clone link), with the final work on the main branch, with one small slip (for example one link that needs fixing)"
-      proficient: "Submitted once, correctly, in your GitHub Classroom repository for this lab (the lab's clone link), with the final work on the main branch; every required link opens without asking for a login, and nothing is left on a side branch"
+      preemerging: "Nothing arrives in GitHub Classroom, or the grader cannot open the repository."
+      beginning: "Wrong repository, work left on a side branch, or broken links in the README."
+      progressing: "Submitted on main in your GitHub Classroom repository, with one minor link or setup slip."
+      proficient: "Submitted once on main in your GitHub Classroom repository (from the clone link on this page), with all links opening without a login."
     - weight: 5
-      description: "Documentation"
-      preemerging: "No README and no comments"
-      beginning: "A README exists but is a template or a single line, and comments are missing or restate the code line by line"
-      progressing: "The README covers the page chosen, the WAVE findings, the fixes and the two discussions, written in the README or a report file, but leaves out how to install and run it; comments explain most non-trivial code"
-      proficient: "The README covers the page chosen, the WAVE findings, the fixes and the two discussions, written in the README or a report file, and gives the exact commands to install and run; comments and docstrings explain every non-trivial function and decision"
+      description: "Documented"
+      preemerging: "No README and no report."
+      beginning: "Template or one-line README, with missing details."
+      progressing: "Report covers the chosen page, WAVE findings, fixes, and discussions, but omits how to open the before/after pages."
+      proficient: "README has your name at the top, explains how to open both versions, and includes (or links to) your full report."
     - weight: 4
       description: "All required files included"
-      preemerging: "Most required files are missing, or the submission does not open"
-      beginning: "Several required files are missing or will not open"
-      progressing: "One required file is missing or will not open"
-      proficient: "Every required file is present and opens: the before version, the after version and the report"
+      preemerging: "Most required files are missing or will not open."
+      beginning: "Several required files are missing."
+      progressing: "One required file is missing."
+      proficient: "Before version, after version, and report (in README.md or a separate report file) are all present and open cleanly."
     - weight: 3
       description: "Nothing extraneous"
-      preemerging: "The submission is full of generated or private material (dependency folders, build output, IDE or OS files, keys or passwords)"
-      beginning: "Several unneeded items are committed, such as a dependency folder, IDE or OS files, or old copies of the work"
-      progressing: "One unneeded item is committed (for example a stray file or a duplicate copy)"
-      proficient: "Only needed files are committed: no dependency folders (node_modules), no build output, no IDE or OS files, no old or duplicate copies, and no keys, tokens or passwords"
+      preemerging: "Repository contains node_modules, build output, IDE files, or secrets."
+      beginning: "Several unneeded files are committed."
+      progressing: "One stray or duplicate file is committed."
+      proficient: "Only needed files are committed: no node_modules, build output, IDE or OS files, duplicate copies, or secrets."
     - weight: 3
-      description: "Organization"
-      preemerging: "Files are dumped in one folder with no structure, or cannot be told apart"
-      beginning: "Some structure exists, but related files are scattered or formatting varies from file to file"
-      progressing: "A clear folder layout with one or two inconsistencies"
-      proficient: "A clear, logical folder layout, with source, documentation and supporting files in separate, predictable places, and consistent formatting throughout"
+      description: "Well organized"
+      preemerging: "Files are dumped together with no clear structure."
+      beginning: "Some structure exists, but before and after files are mixed together."
+      progressing: "Clear layout with one or two inconsistencies."
+      proficient: "Logical folder layout (for example, `before/` and `after/` folders) with consistent formatting throughout."
     - weight: 3
-      description: "Naming"
-      preemerging: "Names ignore what the assignment specifies and follow no consistent convention"
-      beginning: "Many files, functions or variables have unclear or inconsistent names (for example x, temp, final2), or names the assignment specifies are not used"
-      progressing: "Uses the names the assignment specifies, and a mostly consistent convention elsewhere; one or two names are unclear or inconsistent"
-      proficient: "Uses every name the assignment specifies; everything else follows a reasonable convention of your choosing, applied consistently, with names that say what each file, function and variable is for. No particular convention is required"
+      description: "Properly named"
+      preemerging: "Names ignore what this page specifies and follow no consistent convention."
+      beginning: "Several files have unclear or inconsistent names (such as x, temp, final2)."
+      progressing: "Uses every name this page specifies and a mostly consistent convention elsewhere, with one or two unclear names."
+      proficient: "Uses every name this page specifies; everything else follows one consistent, descriptive convention of your choosing."
 
 tags:
   - accessibility
-  
+
 ---
 
-In this lab, you will identify one of your webpages from any lab or assignment, and evaluate it using the [WAVE Accessibility Evaluation Tool](https://wave.webaim.org/) or [WAVE plugin extension](https://wave.webaim.org/extension/).
+## What to Do
 
-Write up a report of the deficiencies that you identify, and fix them.  Submit your "before" and "after" versions.  In your report, discuss the types of deficiencies that were most commonly identified and how you can avoid these.  In what ways will your content be easier to consume by all audiences thanks to the improvements that you've made?
+1. Pick one web page you built for an earlier lab or assignment and save an unchanged copy as your **before** version.
+2. Audit that page using the [WAVE Accessibility Evaluation Tool](https://wave.webaim.org/) or the [WAVE browser extension](https://wave.webaim.org/extension/). Record every deficiency WAVE reports (errors, contrast errors, and alerts), with counts and where each occurs.
+3. Fix the deficiencies in your **after** version, then re-run WAVE on the after version to confirm the improvements.
+4. Write a short report (in `README.md` or a separate report file) that:
+   - Names the page and earlier lab or assignment it came from, and shows your before and after WAVE results.
+   - Lists the deficiencies found, what you fixed, and why any remaining alert could not be changed.
+   - Discusses **which types of deficiencies appeared most often and how to avoid them** while building pages.
+   - Answers: **In what ways will your content be easier to consume by all audiences thanks to the improvements you made?**
 
 ## What to Turn In
 
-Submit your work in your GitHub Classroom repository for this lab (the clone link is on this page), with the final work on the `main` branch. Put these files in the repository:
+Submit your work on the `main` branch of your GitHub Classroom repository (use the clone link at the top of this page):
 
-1. The "before" version of your page.
-2. The "after" version of your page.
-3. Your report on the deficiencies, the fixes, and the two discussion questions, either in your `README.md` or in a separate report file.
-4. A `README.md` that explains how to install and run your work, with your name at the top.
+1. Your clearly labeled **before** version of the page.
+2. Your clearly labeled **after** version of the page.
+3. Your accessibility report (in `README.md` or a linked report file) covering the WAVE results, fixes, and both discussion questions.
+4. `README.md` with your name at the top and instructions for opening both versions.
 
-Use the file names this page gives; otherwise name files clearly and use the same convention throughout. Do not include `node_modules`, build output, IDE or operating system files (such as `.idea`, `.vscode` or `.DS_Store`), old copies of your work, or any keys, tokens or passwords. Add a `.gitignore` so these stay out of the repository.
+Keep `node_modules`, build output, IDE or OS files (`.idea`, `.vscode`, `.DS_Store`), and secrets out of the repository with a `.gitignore`.
+
+## How It Is Graded
+
+The rubric below checks your before/after WAVE audits, deficiency listing and fixes, both discussion questions, and clean submission on time. Matching the Proficient column in every row earns full credit.
+
+## Self-Check
+
+Before you push your final commit, verify:
+
+- [ ] Both `before` and `after` versions are committed and clearly labeled.
+- [ ] WAVE results (counts and locations) appear for both before and after versions.
+- [ ] All fixable deficiencies are resolved, and any remaining alert is explained.
+- [ ] Both discussion questions (common deficiencies + how to avoid them; how fixes help multiple audiences) are answered thoughtfully.
+- [ ] `README.md` has your name and explains how to open both versions.
