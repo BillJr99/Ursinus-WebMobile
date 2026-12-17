@@ -13,6 +13,79 @@ info:
   chatname: "GroupMe"
   submission: "Submit this assignment in Canvas: your survey answers, your answers to the syllabus questions, and the Syllabus Quiz. There is no need to write up any documentation. You may also message me on GroupMe if you have a question or want to say hello, but that is optional."
   points: 15
+  rubric:
+    - weight: 20
+      description: "Personal survey questions 1 to 9 answered"
+      preemerging: "No survey answers"
+      beginning: "Several of the questions are skipped, or each is answered in a word"
+      progressing: "Most are answered, but a few are one-word or missing"
+      proficient: "All nine questions are answered with an honest, complete answer or a clear note that you prefer not to say"
+    - weight: 5
+      description: "Headshot attached"
+      preemerging: "No picture"
+      beginning: "A picture is attached, but it is not a headshot or cannot be opened"
+      progressing: "A headshot is attached, but it is too small or too dark to recognize"
+      proficient: "A clear headshot is attached to the Canvas submission and opens"
+    - weight: 7
+      description: "Introduction posted to the Canvas Introductions forum"
+      preemerging: "No post"
+      beginning: "A post is made but is not an introduction, or is in the wrong forum"
+      progressing: "An introduction is posted in the Introductions forum, but it does not say hello to the class"
+      proficient: "A short introduction with a hello to the class is posted in the Introductions forum"
+    - weight: 3
+      description: "Pseudonym preference stated"
+      preemerging: "The question is not answered"
+      beginning: "The answer is unclear"
+      progressing: "A preference is stated, but not the name"
+      proficient: "You say whether you want a pseudonym and, if so, give the name"
+    - weight: 15
+      description: "Syllabus true/false and help room questions"
+      preemerging: "No answers"
+      beginning: "One or two of the four questions are answered correctly"
+      progressing: "Three of the four are correct"
+      proficient: "All four are answered correctly: buddy rules for labs, buddy rules for assignments, classmate code on regular assignments, and the help room location"
+    - weight: 20
+      description: "Syllabus Quiz completed in Canvas"
+      preemerging: "The quiz is not taken"
+      beginning: "The quiz is taken, but fewer than half the questions are correct"
+      progressing: "Three of the four questions are correct"
+      proficient: "The Syllabus Quiz is taken in Canvas with all four questions correct (late penalty, when work closes, On-Time Submissions, finals week)"
+    - weight: 10
+      description: "Submitted on time"
+      preemerging: "Not submitted, or submitted after the deliverable closed (10 days after the due date)"
+      beginning: "Submitted 6 to 10 days late, so 60% to 100% of the late penalty applies"
+      progressing: "Submitted 1 to 5 days late, with the 10% per day penalty applied"
+      proficient: "Submitted by the due date"
+    - weight: 6
+      description: "Submission logistics"
+      preemerging: "Nothing is submitted in Canvas"
+      beginning: "Parts are sent somewhere other than Canvas (for example only by message)"
+      progressing: "Everything is in Canvas, but in more than one submission or one part is missing"
+      proficient: "Survey answers, syllabus answers and the headshot are in one Canvas submission, with the Quiz taken in Canvas"
+    - weight: 4
+      description: "All required files included"
+      preemerging: "The submission is empty"
+      beginning: "Several parts are missing"
+      progressing: "One part is missing"
+      proficient: "The survey answers, the syllabus answers and the headshot are all present and open"
+    - weight: 3
+      description: "Nothing extraneous"
+      preemerging: "Unrelated or private files are attached"
+      beginning: "Several unrelated files are attached"
+      progressing: "One unrelated file is attached"
+      proficient: "Only the requested answers and the headshot are attached"
+    - weight: 4
+      description: "Organization and readability of answers"
+      preemerging: "Answers are in one block with no numbers"
+      beginning: "Some answers are numbered, but they are out of order or mixed together"
+      progressing: "Answers are numbered to match the questions, with a few that are unclear"
+      proficient: "Answers are numbered to match the questions in order, each in complete, readable sentences"
+    - weight: 3
+      description: "Naming"
+      preemerging: "The name, nickname and pronouns are not given and the headshot has a default file name"
+      beginning: "Only some of the name information is given"
+      progressing: "Name, nickname and pronouns are given, but the headshot has a default file name"
+      proficient: "Name, nickname (if any) and pronouns are given as question 1 asks, and the headshot file name includes your name"
   
 tags:
   - introduction

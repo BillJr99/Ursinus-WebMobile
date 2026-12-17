@@ -12,24 +12,96 @@ info:
   goals:
     - To implement the OAuth protocol with a node.js receiver
   rubric:
-    - weight: 50
-      description: Algorithm Implementation
-      preemerging: The algorithm fails on the test inputs due to major issues, or the program fails to compile and/or run
-      beginning: The algorithm fails on the test inputs due to one or more minor issues
-      progressing: The algorithm is implemented to solve the problem correctly according to given test inputs, but would fail if executed in a general case due to a minor issue or omission in the algorithm design or implementation
-      proficient: A reasonable algorithm is implemented to solve the problem which correctly solves the problem according to the given test inputs, and would be reasonably expected to solve the problem in the general case
-    - weight: 40
-      description: Code Quality and Documentation
-      preemerging: Code commenting and structure are absent, or code structure departs significantly from best practice, and/or the code departs significantly from the style guide
-      beginning: Code commenting and structure is limited in ways that reduce the readability of the program, and/or there are minor departures from the style guide
-      progressing: Code documentation is present that re-states the explicit code definitions, and/or code is written that mostly adheres to the style guide
-      proficient: Code is documented at non-trivial points in a manner that enhances the readability of the program, and code is written according to the style guide
+    - weight: 12
+      description: "Part 1: user is sent to the GitHub authorize URL"
+      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
+      beginning: "Attempted, but the requirement is not met on the basic case: the user is redirected to the provider's authorize page with client_id, redirect_uri and a random state value does not happen, or happens incorrectly"
+      progressing: "Met on the basic case: the user is redirected to the provider's authorize page with client_id, redirect_uri and a random state value; an edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Met on the basic case and the edge cases: the user is redirected to the provider's authorize page with client_id, redirect_uri and a random state value; bad input, empty results and error responses are handled without crashing"
     - weight: 10
-      description: Writeup and Submission
-      preemerging: An incomplete submission is provided
-      beginning: The program is submitted, but not according to the directions in one or more ways (for example, because it is lacking a readme writeup)
-      progressing: The program is submitted according to the directions with a minor omission or correction needed
-      proficient: The program is submitted according to the directions, including a readme writeup describing the solution
+      description: "Part 2: /oauth/redirect captures the code"
+      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
+      beginning: "Attempted, but the requirement is not met on the basic case: an express handler at /oauth/redirect reads the code query parameter does not happen, or happens incorrectly"
+      progressing: "Met on the basic case: an express handler at /oauth/redirect reads the code query parameter; an edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Met on the basic case and the edge cases: an express handler at /oauth/redirect reads the code query parameter; bad input, empty results and error responses are handled without crashing"
+    - weight: 8
+      description: "Part 2: state is checked"
+      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
+      beginning: "Attempted, but the requirement is not met on the basic case: the state returned equals the one you sent, and a mismatch is refused does not happen, or happens incorrectly"
+      progressing: "Met on the basic case: the state returned equals the one you sent, and a mismatch is refused; an edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Met on the basic case and the edge cases: the state returned equals the one you sent, and a mismatch is refused; bad input, empty results and error responses are handled without crashing"
+    - weight: 14
+      description: "Part 2: code exchanged for an access token"
+      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
+      beginning: "Attempted, but the requirement is not met on the basic case: the handler POSTs the code to the access_token URL with accept: application/json and reads access_token from the response does not happen, or happens incorrectly"
+      progressing: "Met on the basic case: the handler POSTs the code to the access_token URL with accept: application/json and reads access_token from the response; an edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Met on the basic case and the edge cases: the handler POSTs the code to the access_token URL with accept: application/json and reads access_token from the response; bad input, empty results and error responses are handled without crashing"
+    - weight: 8
+      description: "Token stored and tied to a user ID"
+      preemerging: "The token is only printed or lost"
+      beginning: "The token is kept in a variable, but not tied to a user"
+      progressing: "The token is kept against a user ID in a data store, but plain and without a plan for expiry"
+      proficient: "The token is kept against a user ID in a data store (encrypted if possible), and a missing or expired token starts OAuth again"
+    - weight: 12
+      description: "Part 3: GitHub user information fetched"
+      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
+      beginning: "Attempted, but the requirement is not met on the basic case: a GET to api.github.com/user with the Authorization: token header returns and shows the account information does not happen, or happens incorrectly"
+      progressing: "Met on the basic case: a GET to api.github.com/user with the Authorization: token header returns and shows the account information; an edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Met on the basic case and the edge cases: a GET to api.github.com/user with the Authorization: token header returns and shows the account information; bad input, empty results and error responses are handled without crashing"
+    - weight: 6
+      description: "Secrets handled safely"
+      preemerging: "The client secret or an access token is committed or printed in the README"
+      beginning: "The client secret is in the code, but not committed to a public place"
+      progressing: "The client secret is read from the environment, but a token or secret appears in a log"
+      proficient: "The client ID and secret are read from the environment or a secrets store, with no token or secret in the code, the logs or the README"
+    - weight: 4
+      description: "Code quality: structure and style guide"
+      preemerging: "The code is one tangled block, or it departs sharply from the course style guide throughout"
+      beginning: "The code runs, but long functions, repeated code or unclear structure make it hard to read, and the style guide is missed in several places"
+      progressing: "The code is split into sensible functions or modules and mostly follows the style guide, with a few slips (for example a long function or inconsistent indentation)"
+      proficient: "The code is split into short, single-purpose functions or modules, has no repeated blocks, and follows the style guide throughout"
+    - weight: 4
+      description: "Submitted on time"
+      preemerging: "Not submitted, or submitted after the deliverable closed (10 days after the due date, and never during finals week)"
+      beginning: "Submitted 6 to 10 days after the due date, so 60% to 100% of the late penalty applies"
+      progressing: "Submitted 1 to 5 days after the due date, with the 10% per day late penalty applied"
+      proficient: "Submitted by the due date, with the final commit and the submission both timestamped on or before it"
+    - weight: 4
+      description: "Submission logistics"
+      preemerging: "Nothing arrives in the required place, or the repository or link cannot be opened by the grader"
+      beginning: "Submitted, but with a logistics error such as the wrong repository, work left on a side branch, or a broken link in the README"
+      progressing: "Submitted correctly in your GitHub Classroom repository for this lab (the lab's clone link), with the final work on the main branch, with one small slip (for example one link that needs fixing)"
+      proficient: "Submitted once, correctly, in your GitHub Classroom repository for this lab (the lab's clone link), with the final work on the main branch; every required link opens without asking for a login, and nothing is left on a side branch"
+    - weight: 5
+      description: "Documentation"
+      preemerging: "No README and no comments"
+      beginning: "A README exists but is a template or a single line, and comments are missing or restate the code line by line"
+      progressing: "The README covers the OAuth steps, which provider you used, how to set the client ID and secret, and how to run the receiver, but leaves out how to install and run it; comments explain most non-trivial code"
+      proficient: "The README covers the OAuth steps, which provider you used, how to set the client ID and secret, and how to run the receiver, and gives the exact commands to install and run; comments and docstrings explain every non-trivial function and decision"
+    - weight: 4
+      description: "All required files included"
+      preemerging: "Most required files are missing, or the submission does not open"
+      beginning: "Several required files are missing or will not open"
+      progressing: "One required file is missing or will not open"
+      proficient: "Every required file is present and opens: the express code, package.json, the README, and a screenshot or output showing the user information returned"
+    - weight: 3
+      description: "Nothing extraneous"
+      preemerging: "The submission is full of generated or private material (dependency folders, build output, IDE or OS files, keys or passwords)"
+      beginning: "Several unneeded items are committed, such as a dependency folder, IDE or OS files, or old copies of the work"
+      progressing: "One unneeded item is committed (for example a stray file or a duplicate copy)"
+      proficient: "Only needed files are committed: no dependency folders (node_modules), no build output, no IDE or OS files, no old or duplicate copies, and no keys, tokens or passwords (the client secret and any environment file that holds it are the most important to leave out)"
+    - weight: 3
+      description: "Organization"
+      preemerging: "Files are dumped in one folder with no structure, or cannot be told apart"
+      beginning: "Some structure exists, but related files are scattered or formatting varies from file to file"
+      progressing: "A clear folder layout with one or two inconsistencies"
+      proficient: "A clear, logical folder layout, with source, documentation and supporting files in separate, predictable places, and consistent formatting throughout"
+    - weight: 3
+      description: "Naming"
+      preemerging: "Names do not follow the assignment or the style guide anywhere"
+      beginning: "Many files, functions or variables have unclear or inconsistent names (for example x, temp, final2), or the names the assignment asks for are not used"
+      progressing: "Names are mostly descriptive and consistent; one or two do not match the assignment or style guide"
+      proficient: "Files, functions and variables use the names the assignment gives and the style guide's conventions (the callback route is /oauth/redirect, as the lab asks); commit messages say what changed"
 
 tags:
   - oauth

@@ -12,18 +12,96 @@ info:
   goals:
     - To document web services in node.js using Swagger
   rubric:
-    - weight: 90
-      description: Code Quality and Documentation
-      preemerging: Code commenting and structure are absent, or code structure departs significantly from best practice, and/or the code departs significantly from the style guide
-      beginning: Code commenting and structure is limited in ways that reduce the readability of the program, and/or there are minor departures from the style guide
-      progressing: Code documentation is present that re-states the explicit code definitions, and/or code is written that mostly adheres to the style guide
-      proficient: Code is documented at non-trivial points in a manner that enhances the readability of the program, and code is written according to the style guide
+    - weight: 12
+      description: "Swagger UI served at /api/doc"
+      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
+      beginning: "Attempted, but the requirement is not met on the basic case: the project serves the Swagger UI at /api/doc with swagger-ui-express does not happen, or happens incorrectly"
+      progressing: "Met on the basic case: the project serves the Swagger UI at /api/doc with swagger-ui-express; an edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Met on the basic case and the edge cases: the project serves the Swagger UI at /api/doc with swagger-ui-express; bad input, empty results and error responses are handled without crashing"
+    - weight: 16
+      description: "Every endpoint is documented"
+      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
+      beginning: "Attempted, but the requirement is not met on the basic case: the swaggerDocument lists every path and verb of the chosen assignment or lab does not happen, or happens incorrectly"
+      progressing: "Met on the basic case: the swaggerDocument lists every path and verb of the chosen assignment or lab; an edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Met on the basic case and the edge cases: the swaggerDocument lists every path and verb of the chosen assignment or lab; bad input, empty results and error responses are handled without crashing"
+    - weight: 12
+      description: "Data schemas documented"
+      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
+      beginning: "Attempted, but the requirement is not met on the basic case: the swaggerDocument defines the schema of each request and response body does not happen, or happens incorrectly"
+      progressing: "Met on the basic case: the swaggerDocument defines the schema of each request and response body; an edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Met on the basic case and the edge cases: the swaggerDocument defines the schema of each request and response body; bad input, empty results and error responses are handled without crashing"
     - weight: 10
-      description: Writeup and Submission
-      preemerging: An incomplete submission is provided
-      beginning: The program is submitted, but not according to the directions in one or more ways (for example, because it is lacking a readme writeup)
-      progressing: The program is submitted according to the directions with a minor omission or correction needed
-      proficient: The program is submitted according to the directions, including a readme writeup describing the solution
+      description: "Parameters, responses and status codes documented"
+      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
+      beginning: "Attempted, but the requirement is not met on the basic case: each endpoint lists its parameters, its response bodies and the status codes it returns does not happen, or happens incorrectly"
+      progressing: "Met on the basic case: each endpoint lists its parameters, its response bodies and the status codes it returns; an edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Met on the basic case and the edge cases: each endpoint lists its parameters, its response bodies and the status codes it returns; bad input, empty results and error responses are handled without crashing"
+    - weight: 6
+      description: "Authentication documented where it exists"
+      preemerging: "The service has authentication, but none is documented"
+      beginning: "Authentication is mentioned in text only"
+      progressing: "The authentication scheme is declared, but not applied to the endpoints that need it"
+      proficient: "The authentication scheme (for example OAuth or a token) is declared and applied to each protected endpoint; if there is no authentication, the README says so"
+    - weight: 8
+      description: "CORS enabled so the endpoints can be tried"
+      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
+      beginning: "Attempted, but the requirement is not met on the basic case: the Try it out button on the Swagger page sends a request to the service and receives a response does not happen, or happens incorrectly"
+      progressing: "Met on the basic case: the Try it out button on the Swagger page sends a request to the service and receives a response; an edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Met on the basic case and the edge cases: the Try it out button on the Swagger page sends a request to the service and receives a response; bad input, empty results and error responses are handled without crashing"
+    - weight: 6
+      description: "Screenshot of /api/doc"
+      preemerging: "No screenshot"
+      beginning: "A screenshot is included, but it is not of /api/doc"
+      progressing: "A screenshot of /api/doc is included, but it shows only part of the page"
+      proficient: "A screenshot shows the whole /api/doc page for the running project"
+    - weight: 4
+      description: "Code quality: structure and style guide"
+      preemerging: "The code is one tangled block, or it departs sharply from the course style guide throughout"
+      beginning: "The code runs, but long functions, repeated code or unclear structure make it hard to read, and the style guide is missed in several places"
+      progressing: "The code is split into sensible functions or modules and mostly follows the style guide, with a few slips (for example a long function or inconsistent indentation)"
+      proficient: "The code is split into short, single-purpose functions or modules, has no repeated blocks, and follows the style guide throughout"
+    - weight: 4
+      description: "Submitted on time"
+      preemerging: "Not submitted, or submitted after the deliverable closed (10 days after the due date, and never during finals week)"
+      beginning: "Submitted 6 to 10 days after the due date, so 60% to 100% of the late penalty applies"
+      progressing: "Submitted 1 to 5 days after the due date, with the 10% per day late penalty applied"
+      proficient: "Submitted by the due date, with the final commit and the submission both timestamped on or before it"
+    - weight: 4
+      description: "Submission logistics"
+      preemerging: "Nothing arrives in the required place, or the repository or link cannot be opened by the grader"
+      beginning: "Submitted, but with a logistics error such as the wrong repository, work left on a side branch, or a broken link in the README"
+      progressing: "Submitted correctly in your GitHub Classroom repository for this lab (the lab's clone link), with the final work on the main branch, with one small slip (for example one link that needs fixing)"
+      proficient: "Submitted once, correctly, in your GitHub Classroom repository for this lab (the lab's clone link), with the final work on the main branch; every required link opens without asking for a login, and nothing is left on a side branch"
+    - weight: 5
+      description: "Documentation"
+      preemerging: "No README and no comments"
+      beginning: "A README exists but is a template or a single line, and comments are missing or restate the code line by line"
+      progressing: "The README covers which assignment or lab you documented, how to open /api/doc and how to run the project, but leaves out how to install and run it; comments explain most non-trivial code"
+      proficient: "The README covers which assignment or lab you documented, how to open /api/doc and how to run the project, and gives the exact commands to install and run; comments and docstrings explain every non-trivial function and decision"
+    - weight: 4
+      description: "All required files included"
+      preemerging: "Most required files are missing, or the submission does not open"
+      beginning: "Several required files are missing or will not open"
+      progressing: "One required file is missing or will not open"
+      proficient: "Every required file is present and opens: the project with the Swagger document, package.json, the README and the screenshot"
+    - weight: 3
+      description: "Nothing extraneous"
+      preemerging: "The submission is full of generated or private material (dependency folders, build output, IDE or OS files, keys or passwords)"
+      beginning: "Several unneeded items are committed, such as a dependency folder, IDE or OS files, or old copies of the work"
+      progressing: "One unneeded item is committed (for example a stray file or a duplicate copy)"
+      proficient: "Only needed files are committed: no dependency folders (node_modules), no build output, no IDE or OS files, no old or duplicate copies, and no keys, tokens or passwords"
+    - weight: 3
+      description: "Organization"
+      preemerging: "Files are dumped in one folder with no structure, or cannot be told apart"
+      beginning: "Some structure exists, but related files are scattered or formatting varies from file to file"
+      progressing: "A clear folder layout with one or two inconsistencies"
+      proficient: "A clear, logical folder layout, with source, documentation and supporting files in separate, predictable places, and consistent formatting throughout"
+    - weight: 3
+      description: "Naming"
+      preemerging: "Names do not follow the assignment or the style guide anywhere"
+      beginning: "Many files, functions or variables have unclear or inconsistent names (for example x, temp, final2), or the names the assignment asks for are not used"
+      progressing: "Names are mostly descriptive and consistent; one or two do not match the assignment or style guide"
+      proficient: "Files, functions and variables use the names the assignment gives and the style guide's conventions (for example the document in swagger.json and operation names that say what they do); commit messages say what changed"
 
 tags:
   - documentation

@@ -14,44 +14,137 @@ info:
   first_draft:
     description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
     rubric:
-      - description: "Plan"
-        one: "No plan yet."
-        two: "A plan with gaps: some steps, but not how you will test them."
-        three: "A clear plan: the steps, the data you need, and how you will check it works."
-      - description: "Working start"
-        one: "Little or no code runs yet."
-        two: "Part of the program runs, or it runs only on the simplest case."
-        three: "The core of the program runs on a simple case, and you can show it."
+      - description: "Client plan and start"
+        one: "No plan and no client code"
+        two: "A plan or part of the client (for example the socket connects) but no request is sent"
+        three: "The client connects and sends the GET request, with a plan for reading and printing the response"
+      - description: "Server plan and start"
+        one: "No plan and no server code"
+        two: "A plan, or a server that binds a port but does not answer"
+        three: "The server listens and accepts a connection, with a plan for parsing the request and sending the file"
       - description: "Questions for feedback"
-        one: "No questions or notes."
-        two: "A question or a blocker is described, but not what you tried."
-        three: "Specific questions about what is hard, with what you already tried."
+        one: "No questions or notes"
+        two: "A question or blocker is described, but not what you tried"
+        three: "Specific questions about what is hard, with what you already tried"
+      - description: "Submitted on time"
+        one: "Not submitted by the first-draft due date"
+        two: "Submitted after the due date but before the final due date"
+        three: "Submitted by the first-draft due date"
+      - description: "Documentation"
+        one: "No README and no comments"
+        two: "A short README or some comments, but no notes on how to run it or what is not done yet"
+        three: "A README that says how to run the draft and what is done and not done, with comments at the non-trivial points"
+      - description: "Files and organization"
+        one: "Files are missing or dumped in one folder, or generated files are committed (for example node_modules)"
+        two: "The needed files are present, but the layout is unclear or one extra item is committed"
+        three: "The client file, the server file and a README, in a clear layout, with no dependency folders, build output or secrets"
+      - description: "Naming"
+        one: "Names are unclear or ignore the assignment"
+        two: "Some names are descriptive; others are not"
+        three: "Files, functions and variables use the assignment's names and the style guide; commit messages say what changed"
   rubric:
-    - weight: 54
-      description: Algorithm Implementation
-      preemerging: The algorithm fails on the test inputs due to major issues, or the program fails to compile and/or run
-      beginning: The algorithm fails on the test inputs due to one or more minor issues
-      progressing: The algorithm is implemented to solve the problem correctly according to given test inputs, but would fail if executed in a general case due to a minor issue or omission in the algorithm design or implementation
-      proficient: A reasonable algorithm is implemented to solve the problem which correctly solves the problem according to the given test inputs, and would be reasonably expected to solve the problem in the general case
-    - weight: 27
-      description: Code Quality and Documentation
-      preemerging: Code commenting and structure are absent, or code structure departs significantly from best practice, and/or the code departs significantly from the style guide
-      beginning: Code commenting and structure is limited in ways that reduce the readability of the program, and/or there are minor departures from the style guide
-      progressing: Code documentation is present that re-states the explicit code definitions, and/or code is written that mostly adheres to the style guide
-      proficient: Code is documented at non-trivial points in a manner that enhances the readability of the program, and code is written according to the style guide
-    - weight: 9
-      description: Writeup and Submission
-      preemerging: An incomplete submission is provided
-      beginning: The program is submitted, but not according to the directions in one or more ways (for example, because it is lacking a readme writeup)
-      progressing: The program is submitted according to the directions with a minor omission or correction needed, and with at least superficial responses to the bolded questions throughout
-      proficient: The program is submitted according to the directions, including a readme writeup describing the solution, and thoughtful answers to the bolded questions throughout
-  
+    - weight: 8
+      description: "HTTP client: sends a well-formed GET request"
+      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
+      beginning: "Attempted, but the requirement is not met on the basic case: the client sends the request line (GET path HTTP/1.1), a Host header and a blank line to the server named on the command line, on port 80 or a port you pass does not happen, or happens incorrectly"
+      progressing: "Met on the basic case: the client sends the request line (GET path HTTP/1.1), a Host header and a blank line to the server named on the command line, on port 80 or a port you pass; an edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Met on the basic case and the edge cases: the client sends the request line (GET path HTTP/1.1), a Host header and a blank line to the server named on the command line, on port 80 or a port you pass; bad input, empty results and error responses are handled without crashing"
+    - weight: 6
+      description: "HTTP client: reads the entire response"
+      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
+      beginning: "Attempted, but the requirement is not met on the basic case: the client reads from the socket until the server closes it and holds the whole response does not happen, or happens incorrectly"
+      progressing: "Met on the basic case: the client reads from the socket until the server closes it and holds the whole response; an edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Met on the basic case and the edge cases: the client reads from the socket until the server closes it and holds the whole response; bad input, empty results and error responses are handled without crashing"
+    - weight: 8
+      description: "HTTP client: prints headers and body"
+      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
+      beginning: "Attempted, but the requirement is not met on the basic case: the client prints each header and its value separately, then the body after the first blank line does not happen, or happens incorrectly"
+      progressing: "Met on the basic case: the client prints each header and its value separately, then the body after the first blank line; an edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Met on the basic case and the edge cases: the client prints each header and its value separately, then the body after the first blank line; bad input, empty results and error responses are handled without crashing"
+    - weight: 8
+      description: "HTTP server: listens and accepts connections"
+      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
+      beginning: "Attempted, but the requirement is not met on the basic case: the server binds to a port above 1023 and accepts one connection after another does not happen, or happens incorrectly"
+      progressing: "Met on the basic case: the server binds to a port above 1023 and accepts one connection after another; an edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Met on the basic case and the edge cases: the server binds to a port above 1023 and accepts one connection after another; bad input, empty results and error responses are handled without crashing"
+    - weight: 6
+      description: "HTTP server: parses the request"
+      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
+      beginning: "Attempted, but the requirement is not met on the basic case: the server reads the request headers and takes the second token of the first line as the file path does not happen, or happens incorrectly"
+      progressing: "Met on the basic case: the server reads the request headers and takes the second token of the first line as the file path; an edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Met on the basic case and the edge cases: the server reads the request headers and takes the second token of the first line as the file path; bad input, empty results and error responses are handled without crashing"
+    - weight: 10
+      description: "HTTP server: sends a proper response"
+      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
+      beginning: "Attempted, but the requirement is not met on the basic case: the server opens the requested file and returns HTTP/1.1 200 OK, a correct Content-Length header, a blank line and the file data does not happen, or happens incorrectly"
+      progressing: "Met on the basic case: the server opens the requested file and returns HTTP/1.1 200 OK, a correct Content-Length header, a blank line and the file data; an edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Met on the basic case and the edge cases: the server opens the requested file and returns HTTP/1.1 200 OK, a correct Content-Length header, a blank line and the file data; bad input, empty results and error responses are handled without crashing"
+    - weight: 6
+      description: "Testing: client against browser and against your server"
+      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
+      beginning: "Attempted, but the requirement is not met on the basic case: the client works against a known web server and your server, and a browser loads your server at localhost does not happen, or happens incorrectly"
+      progressing: "Met on the basic case: the client works against a known web server and your server, and a browser loads your server at localhost; an edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Met on the basic case and the edge cases: the client works against a known web server and your server, and a browser loads your server at localhost; bad input, empty results and error responses are handled without crashing"
+    - weight: 6
+      description: "Written answer: securing the server"
+      preemerging: "No answer to the bolded question about preventing the server from reading any path"
+      beginning: "An answer is given, but it does not name a concrete risk or fix"
+      progressing: "The answer names the risk (any file on the computer can be read) and one fix, without saying how it would be done"
+      proficient: "The answer names the risk and a concrete fix (for example restrict requests to one folder and reject paths with ..), and says how you would test it"
+    - weight: 6
+      description: "Code quality: structure and style guide"
+      preemerging: "The code is one tangled block, or it departs sharply from the course style guide throughout"
+      beginning: "The code runs, but long functions, repeated code or unclear structure make it hard to read, and the style guide is missed in several places"
+      progressing: "The code is split into sensible functions or modules and mostly follows the style guide, with a few slips (for example a long function or inconsistent indentation)"
+      proficient: "The code is split into short, single-purpose functions or modules, has no repeated blocks, and follows the style guide throughout"
     - weight: 10
       description: "Use of first-draft feedback"
       preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
       beginning: "The feedback is mentioned, but the revision changes little."
       progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
       proficient: "The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why."
+    - weight: 4
+      description: "Submitted on time"
+      preemerging: "Not submitted, or submitted after the deliverable closed (10 days after the due date, and never during finals week)"
+      beginning: "Submitted 6 to 10 days after the due date, so 60% to 100% of the late penalty applies"
+      progressing: "Submitted 1 to 5 days after the due date, with the 10% per day late penalty applied"
+      proficient: "Submitted by the due date, with the final commit and the submission both timestamped on or before it"
+    - weight: 4
+      description: "Submission logistics"
+      preemerging: "Nothing arrives in the required place, or the repository or link cannot be opened by the grader"
+      beginning: "Submitted, but with a logistics error such as the wrong repository, work left on a side branch, more than one competing submission, or a broken link in the README"
+      progressing: "Submitted correctly in your GitHub Classroom repository for this assignment (the assignment's clone link), with the final work on the main branch, with one small slip (for example one link that needs fixing)"
+      proficient: "Submitted once, correctly, in your GitHub Classroom repository for this assignment (the assignment's clone link), with the final work on the main branch; every required link opens without asking for a login, and nothing is left on a side branch"
+    - weight: 5
+      description: "Documentation"
+      preemerging: "No README and no comments"
+      beginning: "A README exists but is a template or a single line, and comments are missing or restate the code line by line"
+      progressing: "The README covers what the client and server do, the answer to the bolded question and the commands to run each, but leaves out how to install and run it; comments explain most non-trivial code"
+      proficient: "The README covers what the client and server do, the answer to the bolded question and the commands to run each, and gives the exact commands to install and run; comments and docstrings explain every non-trivial function and decision"
+    - weight: 4
+      description: "All required files included"
+      preemerging: "Most required files are missing, or the submission does not open"
+      beginning: "Several required files are missing or will not open"
+      progressing: "One required file is missing or will not open"
+      proficient: "Every required file is present and opens: the client program, the server program, and the README with its answers"
+    - weight: 3
+      description: "Nothing extraneous"
+      preemerging: "The submission is full of generated or private material (dependency folders, build output, IDE or OS files, keys or passwords)"
+      beginning: "Several unneeded items are committed, such as a dependency folder, IDE or OS files, or old copies of the work"
+      progressing: "One unneeded item is committed (for example a stray file or a duplicate copy)"
+      proficient: "Only needed files are committed: no dependency folders (node_modules), no build output, no IDE or OS files, no old or duplicate copies, and no keys, tokens or passwords (including saved server output)"
+    - weight: 3
+      description: "Organization"
+      preemerging: "Files are dumped in one folder with no structure, or cannot be told apart"
+      beginning: "Some structure exists, but related files are scattered or formatting varies from file to file"
+      progressing: "A clear folder layout with one or two inconsistencies"
+      proficient: "A clear, logical folder layout, with source, documentation and supporting files in separate, predictable places, and consistent formatting throughout"
+    - weight: 3
+      description: "Naming"
+      preemerging: "Names do not follow the assignment or the style guide anywhere"
+      beginning: "Many files, functions or variables have unclear or inconsistent names (for example x, temp, final2), or the names the assignment asks for are not used"
+      progressing: "Names are mostly descriptive and consistent; one or two do not match the assignment or style guide"
+      proficient: "Files, functions and variables use the names the assignment gives and the style guide's conventions (for example client and server files that say which they are); commit messages say what changed"
 tags:
   - http
   

@@ -13,24 +13,96 @@ info:
     - To invoke a RESTful web service using the web browser
     - To use JavaScript to manipulate web page elements dynamically
   rubric:
-    - weight: 50
-      description: Algorithm Implementation
-      preemerging: The algorithm fails on the test inputs due to major issues, or the program fails to compile and/or run
-      beginning: The algorithm fails on the test inputs due to one or more minor issues
-      progressing: The algorithm is implemented to solve the problem correctly according to given test inputs, but would fail if executed in a general case due to a minor issue or omission in the algorithm design or implementation
-      proficient: A reasonable algorithm is implemented to solve the problem which correctly solves the problem according to the given test inputs, and would be reasonably expected to solve the problem in the general case
-    - weight: 40
-      description: Code Quality and Documentation
-      preemerging: Code commenting and structure are absent, or code structure departs significantly from best practice, and/or the code departs significantly from the style guide
-      beginning: Code commenting and structure is limited in ways that reduce the readability of the program, and/or there are minor departures from the style guide
-      progressing: Code documentation is present that re-states the explicit code definitions, and/or code is written that mostly adheres to the style guide
-      proficient: Code is documented at non-trivial points in a manner that enhances the readability of the program, and code is written according to the style guide
-    - weight: 10
-      description: Writeup and Submission
-      preemerging: An incomplete submission is provided
-      beginning: The program is submitted, but not according to the directions in one or more ways (for example, because it is lacking a readme writeup)
-      progressing: The program is submitted according to the directions with a minor omission or correction needed
-      proficient: The program is submitted according to the directions, including a readme writeup describing the solution
+    - weight: 8
+      description: "Step 1: tutorial questions answered"
+      preemerging: "No answers"
+      beginning: "One of the two questions (what makes plot.ly draw a bar chart, how the plot knew to render in plotly-div) is answered"
+      progressing: "Both are answered, but one is incomplete or wrong"
+      proficient: "Both are answered correctly in the README, citing the lines of the script"
+    - weight: 6
+      description: "Step 1: a different animal added to a trace"
+      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
+      beginning: "Attempted, but the requirement is not met on the basic case: the sample plot shows an extra animal with a value you chose does not happen, or happens incorrectly"
+      progressing: "Met on the basic case: the sample plot shows an extra animal with a value you chose; an edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Met on the basic case and the edge cases: the sample plot shows an extra animal with a value you chose; bad input, empty results and error responses are handled without crashing"
+    - weight: 12
+      description: "Step 2: GET request to the COVID Tracking API"
+      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
+      beginning: "Attempted, but the requirement is not met on the basic case: the page requests the daily states JSON, parses it with JSON.parse and logs it to the browser console does not happen, or happens incorrectly"
+      progressing: "Met on the basic case: the page requests the daily states JSON, parses it with JSON.parse and logs it to the browser console; an edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Met on the basic case and the edge cases: the page requests the daily states JSON, parses it with JSON.parse and logs it to the browser console; bad input, empty results and error responses are handled without crashing"
+    - weight: 14
+      description: "Step 2: xarr and yarr built for one state"
+      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
+      beginning: "Attempted, but the requirement is not met on the basic case: the arrays xarr (dates) and yarr (positive counts) hold only the records for the state you chose, such as PA does not happen, or happens incorrectly"
+      progressing: "Met on the basic case: the arrays xarr (dates) and yarr (positive counts) hold only the records for the state you chose, such as PA; an edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Met on the basic case and the edge cases: the arrays xarr (dates) and yarr (positive counts) hold only the records for the state you chose, such as PA; bad input, empty results and error responses are handled without crashing"
+    - weight: 8
+      description: "Step 2: dates converted to yyyy-mm-dd"
+      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
+      beginning: "Attempted, but the requirement is not met on the basic case: each yyyymmdd date is converted with substring to the yyyy-mm-dd form plot.ly expects does not happen, or happens incorrectly"
+      progressing: "Met on the basic case: each yyyymmdd date is converted with substring to the yyyy-mm-dd form plot.ly expects; an edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Met on the basic case and the edge cases: each yyyymmdd date is converted with substring to the yyyy-mm-dd form plot.ly expects; bad input, empty results and error responses are handled without crashing"
+    - weight: 14
+      description: "Step 3: plot rendered in plotly-div"
+      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
+      beginning: "Attempted, but the requirement is not met on the basic case: a line plot with the trace and layout appears in the plotly-div element, with the x axis range running to the current date does not happen, or happens incorrectly"
+      progressing: "Met on the basic case: a line plot with the trace and layout appears in the plotly-div element, with the x axis range running to the current date; an edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Met on the basic case and the edge cases: a line plot with the trace and layout appears in the plotly-div element, with the x axis range running to the current date; bad input, empty results and error responses are handled without crashing"
+    - weight: 6
+      description: "Step 3: plot values and labels are correct"
+      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
+      beginning: "Attempted, but the requirement is not met on the basic case: the plotted counts match the API data and the title, axis labels and trace name read correctly does not happen, or happens incorrectly"
+      progressing: "Met on the basic case: the plotted counts match the API data and the title, axis labels and trace name read correctly; an edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Met on the basic case and the edge cases: the plotted counts match the API data and the title, axis labels and trace name read correctly; bad input, empty results and error responses are handled without crashing"
+    - weight: 6
+      description: "Code quality: structure and style guide"
+      preemerging: "The code is one tangled block, or it departs sharply from the course style guide throughout"
+      beginning: "The code runs, but long functions, repeated code or unclear structure make it hard to read, and the style guide is missed in several places"
+      progressing: "The code is split into sensible functions or modules and mostly follows the style guide, with a few slips (for example a long function or inconsistent indentation)"
+      proficient: "The code is split into short, single-purpose functions or modules, has no repeated blocks, and follows the style guide throughout"
+    - weight: 4
+      description: "Submitted on time"
+      preemerging: "Not submitted, or submitted after the deliverable closed (10 days after the due date, and never during finals week)"
+      beginning: "Submitted 6 to 10 days after the due date, so 60% to 100% of the late penalty applies"
+      progressing: "Submitted 1 to 5 days after the due date, with the 10% per day late penalty applied"
+      proficient: "Submitted by the due date, with the final commit and the submission both timestamped on or before it"
+    - weight: 4
+      description: "Submission logistics"
+      preemerging: "Nothing arrives in the required place, or the repository or link cannot be opened by the grader"
+      beginning: "Submitted, but with a logistics error such as the wrong repository, work left on a side branch, or a broken link in the README"
+      progressing: "Submitted correctly in your GitHub Classroom repository for this lab (the lab's clone link), with the final work on the main branch, with one small slip (for example one link that needs fixing)"
+      proficient: "Submitted once, correctly, in your GitHub Classroom repository for this lab (the lab's clone link), with the final work on the main branch; every required link opens without asking for a login, and nothing is left on a side branch"
+    - weight: 5
+      description: "Documentation"
+      preemerging: "No README and no comments"
+      beginning: "A README exists but is a template or a single line, and comments are missing or restate the code line by line"
+      progressing: "The README covers your answers to the Step 1 questions, the state you plotted and how to open the page, but leaves out how to install and run it; comments explain most non-trivial code"
+      proficient: "The README covers your answers to the Step 1 questions, the state you plotted and how to open the page, and gives the exact commands to install and run; comments and docstrings explain every non-trivial function and decision"
+    - weight: 4
+      description: "All required files included"
+      preemerging: "Most required files are missing, or the submission does not open"
+      beginning: "Several required files are missing or will not open"
+      progressing: "One required file is missing or will not open"
+      proficient: "Every required file is present and opens: the HTML page and script, the README with the Step 1 answers and a screenshot of your plot"
+    - weight: 3
+      description: "Nothing extraneous"
+      preemerging: "The submission is full of generated or private material (dependency folders, build output, IDE or OS files, keys or passwords)"
+      beginning: "Several unneeded items are committed, such as a dependency folder, IDE or OS files, or old copies of the work"
+      progressing: "One unneeded item is committed (for example a stray file or a duplicate copy)"
+      proficient: "Only needed files are committed: no dependency folders (node_modules), no build output, no IDE or OS files, no old or duplicate copies, and no keys, tokens or passwords"
+    - weight: 3
+      description: "Organization"
+      preemerging: "Files are dumped in one folder with no structure, or cannot be told apart"
+      beginning: "Some structure exists, but related files are scattered or formatting varies from file to file"
+      progressing: "A clear folder layout with one or two inconsistencies"
+      proficient: "A clear, logical folder layout, with source, documentation and supporting files in separate, predictable places, and consistent formatting throughout"
+    - weight: 3
+      description: "Naming"
+      preemerging: "Names do not follow the assignment or the style guide anywhere"
+      beginning: "Many files, functions or variables have unclear or inconsistent names (for example x, temp, final2), or the names the assignment asks for are not used"
+      progressing: "Names are mostly descriptive and consistent; one or two do not match the assignment or style guide"
+      proficient: "Files, functions and variables use the names the assignment gives and the style guide's conventions (the arrays are named xarr and yarr, as the lab asks); commit messages say what changed"
 
 tags:
   - restclient

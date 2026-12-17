@@ -16,60 +16,136 @@ info:
     description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
     rubric:
       - description: "Problem and scope"
-        one: "The problem or the goal is unclear."
-        two: "The problem is stated, but the scope is too big or too vague to finish."
-        three: "A clear problem and a scope you can finish in the time left."
+        one: "The problem or the goal is unclear"
+        two: "The problem is stated, but the scope is too big or too vague to finish"
+        three: "A clear problem and a scope the team can finish in the time left"
+      - description: "Interface definition"
+        one: "No interface yet"
+        two: "Some calls are listed, but data schemas or responses are missing"
+        three: "Calls and data schemas written as if in a Swagger document, with verbs and nouns mapped properly"
+      - description: "Authentication plan"
+        one: "No plan for authentication"
+        two: "OAuth or JWT is named, but not how it protects the database or lookup"
+        three: "OAuth or JWT, and the authenticated database or NoSQL lookup, are described with what each call needs"
       - description: "Plan and milestones"
-        one: "No plan for the remaining work."
-        two: "A plan, but the steps or dates are missing."
-        three: "Steps with dates and who does what, ready to check against."
-      - description: "Evidence of progress"
-        one: "No work to show yet."
-        two: "Some work to show, but little of it supports the plan."
-        three: "Work you can show that supports the plan, with what you learned so far."
+        one: "No plan for the remaining work"
+        two: "A plan, but steps, dates or who does what are missing"
+        three: "Steps with dates and who does what, ready to check against"
+      - description: "Submitted on time"
+        one: "Not submitted by the first-draft due date"
+        two: "Submitted after the due date but before the final due date"
+        three: "Submitted by the first-draft due date"
+      - description: "Documentation"
+        one: "No README or proposal text"
+        two: "A short README, but no team members or no way to run anything"
+        three: "A README that names the team members, states the problem and says what is done so far"
+      - description: "Files, organization and naming"
+        one: "Files are missing, dumped in one folder, or generated files are committed (for example node_modules)"
+        two: "The needed files are present, with some unclear names or layout"
+        three: "The proposal and interface definition are in clearly named files in a clear layout, with no generated files or secrets"
   rubric:
-    - weight: 36
-      description: Algorithm Implementation
-      preemerging: The algorithm fails on the test inputs due to major issues, or the program fails to compile and/or run
-      beginning: The algorithm fails on the test inputs due to one or more minor issues
-      progressing: The algorithm is implemented to solve the problem correctly according to given test inputs, but would fail if executed in a general case due to a minor issue or omission in the algorithm design or implementation
-      proficient: A reasonable algorithm is implemented to solve the problem which correctly solves the problem according to the given test inputs, and would be reasonably expected to solve the problem in the general case
-    - weight: 9
-      description: Test Cases
-      preemerging: Testing was performed outside of the unit test framework, or not performed at all
-      beginning: Trivial test cases are provided in a unit test framework
-      progressing: Test cases that cover some, but not all, boundary cases and branches of the program are provided
-      proficient: Test cases that cover all boundary cases and branches of the program are provided
-    - weight: 18
-      description: Service Endpoint Interface Design
-      preemerging: Improper service endpoints are given, or use verbs instead of a CRUD model
-      beginning: An arbitrary mapping of service endpoints is given to HTTP verbs (for example, only GET or POST verbs are used)
-      progressing: Some service endpoints are ambiguous or improperly mapped
-      proficient: Service endpoints are thoroughly defined for the application chosen, with CRUD endpoints that represent nouns that are appropriately mapped to HTTP verbs      
-    - weight: 9
-      description: Code Quality and Documentation
-      preemerging: Code commenting and structure are absent, or code structure departs significantly from best practice, and/or the code departs significantly from the style guide
-      beginning: Code commenting and structure is limited in ways that reduce the readability of the program, and/or there are minor departures from the style guide
-      progressing: Code documentation is present that re-states the explicit code definitions, and/or code is written that mostly adheres to the style guide
-      proficient: Code is documented using Swagger at non-trivial points in a manner that enhances the readability of the program, and code is written according to the style guide
-    - weight: 9
-      description: Presentation
-      preemerging: No presentation was provided, the presentation could not be viewed, or the presentation was not on the subject of the final project
-      beginning: A presentation was provided that summarizes the project, but does not provide a demo or discuss broader impacts
-      progressing: A presentation was provided that summarizes the project, provides a demo, and discusses broader impacts
-      proficient: A presentation was provided that that summarizes the project, provides a demo, discusses broader impacts, and highlights challenges overcome and methodologies for developing the system as a group
-    - weight: 9
-      description: Writeup and Submission
-      preemerging: An incomplete submission is provided
-      beginning: The program is submitted, but not according to the directions in one or more ways (for example, because it is lacking a readme writeup)
-      progressing: The program is submitted according to the directions with a minor omission or correction needed
-      proficient: The program is submitted according to the directions, including a readme writeup describing the solution
+    - weight: 8
+      description: "Project proposal and RESTful interface definition"
+      preemerging: "No proposal or interface definition"
+      beginning: "A proposal with an idea, but no calls or data schemas"
+      progressing: "A proposal with calls and data schemas, missing some responses, errors or data types"
+      proficient: "A proposal with every call and data schema (as in a Swagger document), including responses and errors, approved by the instructor"
+    - weight: 10
+      description: "Service endpoint interface design"
+      preemerging: "Improper service endpoints, or verbs instead of a CRUD model"
+      beginning: "An arbitrary mapping of endpoints to HTTP verbs (for example only GET or POST)"
+      progressing: "Some endpoints are ambiguous or improperly mapped"
+      proficient: "Endpoints are thoroughly defined for the application, as nouns mapped to the appropriate HTTP verbs"
+    - weight: 10
+      description: "Server implementation"
+      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
+      beginning: "Attempted, but the requirement is not met on the basic case: the server starts and implements each call in the interface definition with the right status and body does not happen, or happens incorrectly"
+      progressing: "Met on the basic case: the server starts and implements each call in the interface definition with the right status and body; an edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Met on the basic case and the edge cases: the server starts and implements each call in the interface definition with the right status and body; bad input, empty results and error responses are handled without crashing"
+    - weight: 10
+      description: "Authenticated user database or NoSQL lookup"
+      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
+      beginning: "Attempted, but the requirement is not met on the basic case: a user logs in with OAuth or a JWT token, and the service uses that identity to read from a user database or a NoSQL collection, rejecting requests with no or a bad token does not happen, or happens incorrectly"
+      progressing: "Met on the basic case: a user logs in with OAuth or a JWT token, and the service uses that identity to read from a user database or a NoSQL collection, rejecting requests with no or a bad token; an edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Met on the basic case and the edge cases: a user logs in with OAuth or a JWT token, and the service uses that identity to read from a user database or a NoSQL collection, rejecting requests with no or a bad token; bad input, empty results and error responses are handled without crashing"
+    - weight: 4
+      description: "Client implementation"
+      preemerging: "Missing, or the program crashes or will not start before it reaches this requirement"
+      beginning: "Attempted, but the requirement is not met on the basic case: the client calls the service and shows the results to the user does not happen, or happens incorrectly"
+      progressing: "Met on the basic case: the client calls the service and shows the results to the user; an edge case (bad input, an empty result or an error response) is mishandled or untested"
+      proficient: "Met on the basic case and the edge cases: the client calls the service and shows the results to the user; bad input, empty results and error responses are handled without crashing"
+    - weight: 8
+      description: "Test cases"
+      preemerging: "Testing is performed outside the unit test framework, or not at all"
+      beginning: "Trivial test cases are in a unit test framework"
+      progressing: "Test cases cover some, but not all, boundary cases and branches"
+      proficient: "Test cases in a unit test framework cover all boundary cases and branches, and run with one command given in the README"
+    - weight: 4
+      description: "Code documented with Swagger"
+      preemerging: "No Swagger documentation"
+      beginning: "A Swagger page exists but lists only a few endpoints"
+      progressing: "Swagger documents every endpoint, but not its schemas or errors"
+      proficient: "Swagger documents every endpoint with its parameters, schemas and responses, and the page is served by the project"
+    - weight: 6
+      description: "Presentation (screencast or live)"
+      preemerging: "No presentation was provided, or it could not be viewed, or it is not about the project"
+      beginning: "A presentation summarizes the project, but has no demo and does not discuss broader impacts"
+      progressing: "A presentation summarizes the project, gives a demo and discusses broader impacts"
+      proficient: "A presentation summarizes the project, gives a demo, discusses broader impacts, and highlights challenges overcome and the methods the group used to develop it"
+    - weight: 4
+      description: "Team version control"
+      preemerging: "The repository shows work by only one member, or a single commit"
+      beginning: "Commits from every member, but with no branches, pull requests or messages that say what changed"
+      progressing: "Commits from every member with clear messages, but little use of branches or reviews"
+      proficient: "Every member (2 or 3) has commits, and the history shows branches or pull requests and clear messages"
     - weight: 10
       description: "Use of first-draft feedback"
       preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
       beginning: "The feedback is mentioned, but the revision changes little."
       progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
       proficient: "The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why."
+    - weight: 4
+      description: "Submitted on time"
+      preemerging: "Not submitted, or submitted after the deliverable closed (10 days after the due date, and never during finals week)"
+      beginning: "Submitted 6 to 10 days after the due date, so 60% to 100% of the late penalty applies"
+      progressing: "Submitted 1 to 5 days after the due date, with the 10% per day late penalty applied"
+      proficient: "Submitted by the due date, with the final commit and the submission both timestamped on or before it"
+    - weight: 4
+      description: "Submission logistics"
+      preemerging: "Nothing arrives in the required place, or the repository or link cannot be opened by the grader"
+      beginning: "Submitted, but with a logistics error such as the wrong repository, work on a side branch, team members not listed, or a presentation link that does not open"
+      progressing: "Submitted correctly in your team's GitHub Classroom repository (the project's clone link), with the final work on the main branch and all team members listed in the README, with one small slip (for example one link that needs fixing)"
+      proficient: "Submitted once, correctly, in your team's GitHub Classroom repository (the project's clone link), with the final work on the main branch and all team members listed in the README; every required link opens without asking for a login, and nothing is left on a side branch"
+    - weight: 5
+      description: "Documentation"
+      preemerging: "No README and no comments"
+      beginning: "A README exists but is a template or a single line, and comments are missing or restate the code line by line"
+      progressing: "The README covers the project, every team member, how to install, configure authentication, run the tests and run the project, and whether the repository is public (extra credit), but leaves out how to install and run it; comments explain most non-trivial code"
+      proficient: "The README covers the project, every team member, how to install, configure authentication, run the tests and run the project, and whether the repository is public (extra credit), and gives the exact commands to install and run; comments and docstrings explain every non-trivial function and decision"
+    - weight: 4
+      description: "All required files included"
+      preemerging: "Most required files are missing, or the submission does not open"
+      beginning: "Several required files are missing or will not open"
+      progressing: "One required file is missing or will not open"
+      proficient: "Every required file is present and opens: the server, the client, the tests, the Swagger document, the README with team members and the project proposal, and the presentation link"
+    - weight: 3
+      description: "Nothing extraneous"
+      preemerging: "The submission is full of generated or private material (dependency folders, build output, IDE or OS files, keys or passwords)"
+      beginning: "Several unneeded items are committed, such as a dependency folder, IDE or OS files, or old copies of the work"
+      progressing: "One unneeded item is committed (for example a stray file or a duplicate copy)"
+      proficient: "Only needed files are committed: no dependency folders (node_modules), no build output, no IDE or OS files, no old or duplicate copies, and no keys, tokens or passwords (and no OAuth client secret, JWT signing key or password in the repository)"
+    - weight: 3
+      description: "Organization"
+      preemerging: "Files are dumped in one folder with no structure, or cannot be told apart"
+      beginning: "Some structure exists, but related files are scattered or formatting varies from file to file"
+      progressing: "A clear folder layout with one or two inconsistencies (for example server, client, tests and documentation in separate folders)"
+      proficient: "A clear, logical folder layout, with source, documentation and supporting files in separate, predictable places, and consistent formatting throughout (for example server, client, tests and documentation in separate folders)"
+    - weight: 3
+      description: "Naming"
+      preemerging: "Names do not follow the assignment or the style guide anywhere"
+      beginning: "Many files, functions or variables have unclear or inconsistent names (for example x, temp, final2), or the names the assignment asks for are not used"
+      progressing: "Names are mostly descriptive and consistent; one or two do not match the assignment or style guide"
+      proficient: "Files, functions and variables use the names the assignment gives and the style guide's conventions (for example endpoints named for the nouns they manage, and test files named for what they test); commit messages say what changed"
 tags:
   - project
   
