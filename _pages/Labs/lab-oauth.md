@@ -6,6 +6,7 @@ title: "Web and Mobile Development: OAuth Receiver"
 
 info:
   coursenum: CS471
+  purpose: "To implement a 3-legged OAuth callback receiver in Node.js and Express, exchange the authorization code for an access token, and fetch authenticated user data."
   githubclassroom:
     clonelink: https://classroom.github.com/a/epgvwhOa
   points: 100
@@ -14,135 +15,147 @@ info:
   rubric:
     - weight: 12
       description: "Part 1: user is sent to the GitHub authorize URL"
-      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
-      beginning: "Attempted, but the basic case does not work. What should happen: the user is redirected to the provider's authorize page with client_id, redirect_uri and a random state value"
-      progressing: "Meets the basic case: the user is redirected to the provider's authorize page with client_id, redirect_uri and a random state value. An edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Meets the basic case and the edge cases: the user is redirected to the provider's authorize page with client_id, redirect_uri and a random state value. Bad input, empty results and error responses do not crash it"
+      preemerging: "Missing, or never redirects to the provider."
+      beginning: "Redirects, but omits client_id, redirect_uri, or a random state value."
+      progressing: "Redirects to the provider's authorize URL with client_id, redirect_uri, and random state, with minor edge-case issues."
+      proficient: "Redirects to the provider's authorize page with client_id, redirect_uri, and a fresh random state value, handling errors cleanly."
     - weight: 10
       description: "Part 2: /oauth/redirect captures the code"
-      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
-      beginning: "Attempted, but the basic case does not work. What should happen: an express handler at /oauth/redirect reads the code query parameter"
-      progressing: "Meets the basic case: an express handler at /oauth/redirect reads the code query parameter. An edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Meets the basic case and the edge cases: an express handler at /oauth/redirect reads the code query parameter. Bad input, empty results and error responses do not crash it"
+      preemerging: "Missing, or no /oauth/redirect route exists."
+      beginning: "Route exists, but does not read the code query parameter."
+      progressing: "Express handler at /oauth/redirect reads code on normal callbacks, but crashes if code is missing."
+      proficient: "Express handler at /oauth/redirect reads the code query parameter and handles missing or denied callbacks cleanly."
     - weight: 8
       description: "Part 2: state is checked"
-      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
-      beginning: "Attempted, but the basic case does not work. What should happen: the state returned equals the one you sent, and a mismatch is refused"
-      progressing: "Meets the basic case: the state returned equals the one you sent, and a mismatch is refused. An edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Meets the basic case and the edge cases: the state returned equals the one you sent, and a mismatch is refused. Bad input, empty results and error responses do not crash it"
+      preemerging: "State is never checked."
+      beginning: "Reads state, but does not compare it to the original value."
+      progressing: "Checks state against the original value, but fails to refuse mismatches cleanly."
+      proficient: "Verifies returned state matches the original random value and refuses any mismatch with an error response."
     - weight: 14
       description: "Part 2: code exchanged for an access token"
-      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
-      beginning: "Attempted, but the basic case does not work. What should happen: the handler POSTs the code to the access_token URL with accept: application/json and reads access_token from the response"
-      progressing: "Meets the basic case: the handler POSTs the code to the access_token URL with accept: application/json and reads access_token from the response. An edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Meets the basic case and the edge cases: the handler POSTs the code to the access_token URL with accept: application/json and reads access_token from the response. Bad input, empty results and error responses do not crash it"
+      preemerging: "Missing, or never calls the access_token endpoint."
+      beginning: "Sends a request, but uses wrong method, missing Accept header, or fails to parse access_token."
+      progressing: "POSTs code to the access_token URL with accept: application/json and parses access_token on normal responses, but mishandles errors."
+      proficient: "POSTs code with accept: application/json, reads access_token cleanly, and handles provider errors without crashing."
     - weight: 8
       description: "Token stored and tied to a user ID"
-      preemerging: "The token is only printed or lost"
-      beginning: "The token is kept in a variable, but not tied to a user"
-      progressing: "The token is kept against a user ID in a data store, but plain and without a plan for expiry"
-      proficient: "The token is kept against a user ID in a data store (encrypted if possible), and a missing or expired token starts OAuth again"
+      preemerging: "Token is only printed or discarded."
+      beginning: "Token is kept in a single variable, not tied to a user."
+      progressing: "Token is stored against a user ID, without encryption or an expiry re-auth path."
+      proficient: "Token is stored against a user ID (encrypted if possible), and a missing or expired token restarts OAuth cleanly."
     - weight: 12
       description: "Part 3: GitHub user information fetched"
-      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
-      beginning: "Attempted, but the basic case does not work. What should happen: a GET to api.github.com/user with the Authorization: token header returns and shows the account information"
-      progressing: "Meets the basic case: a GET to api.github.com/user with the Authorization: token header returns and shows the account information. An edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Meets the basic case and the edge cases: a GET to api.github.com/user with the Authorization: token header returns and shows the account information. Bad input, empty results and error responses do not crash it"
+      preemerging: "Missing, or never calls api.github.com/user."
+      beginning: "Calls the endpoint without the Authorization header or fails to display user info."
+      progressing: "Sends GET to api.github.com/user with Authorization: token header and shows user info, but mishandles errors."
+      proficient: "Sends GET to api.github.com/user with Authorization: token header, displays account info cleanly, and handles errors."
     - weight: 6
       description: "Secrets handled safely"
-      preemerging: "The client secret or an access token is committed or printed in the README"
-      beginning: "The client secret is in the code, but not committed to a public place"
-      progressing: "The client secret is read from the environment, but a token or secret appears in a log"
-      proficient: "The client ID and secret are read from the environment or a secrets store, with no token or secret in the code, the logs or the README"
+      preemerging: "Client secret or access token is committed or printed in the README."
+      beginning: "Client secret is hardcoded in code."
+      progressing: "Client secret is read from environment variables, but a token or secret appears in logs."
+      proficient: "Client ID and secret come from environment variables or a secrets store, with no secret or token in code, logs, or README."
     - weight: 4
-      description: "Code quality: structure and style guide"
-      preemerging: "The code is one tangled block, or it departs sharply from the course style guide throughout"
-      beginning: "The code runs, but long functions, repeated code or unclear structure make it hard to read, and the style guide is missed in several places"
-      progressing: "The code is split into sensible functions or modules and mostly follows the style guide, with a few slips (for example a long function or inconsistent indentation)"
-      proficient: "The code is split into short, single-purpose functions or modules, has no repeated blocks, and follows the style guide throughout"
+      description: "Code quality: structure and style"
+      preemerging: "One tangled block of code that ignores readability and formatting."
+      beginning: "Runs, but long functions, repeated code, or inconsistent formatting make it hard to read."
+      progressing: "Split into sensible functions or modules with mostly consistent formatting and a few minor slips."
+      proficient: "Split into short, single-purpose functions or modules with no duplicated blocks and consistent formatting throughout."
     - weight: 4
-      description: "Submitted on time"
-      preemerging: "Not submitted, or submitted after the deliverable closed (10 days after the due date, and never during finals week)"
-      beginning: "Submitted 6 to 10 days after the due date, so 60% to 100% of the late penalty applies"
-      progressing: "Submitted 1 to 5 days after the due date, with the 10% per day late penalty applied"
-      proficient: "Submitted by the due date, with the final commit and the submission both timestamped on or before it"
+      description: "On time"
+      preemerging: "Not submitted before the lab locks (10 days after the due date, or the last day of class)."
+      beginning: "Submitted two or more days late, before the lock."
+      progressing: "Submitted up to one day late."
+      proficient: "Submitted by 11:59 PM Eastern on the due date, with final commit and submission both on time."
     - weight: 4
       description: "Submission logistics"
-      preemerging: "Nothing arrives in the required place, or the repository or link cannot be opened by the grader"
-      beginning: "Submitted, but with a logistics error such as the wrong repository, work left on a side branch, or a broken link in the README"
-      progressing: "Submitted correctly in your GitHub Classroom repository for this lab (the lab's clone link), with the final work on the main branch, with one small slip (for example one link that needs fixing)"
-      proficient: "Submitted once, correctly, in your GitHub Classroom repository for this lab (the lab's clone link), with the final work on the main branch; every required link opens without asking for a login, and nothing is left on a side branch"
+      preemerging: "Nothing arrives in GitHub Classroom, or the grader cannot open the repository."
+      beginning: "Wrong repository, work left on a side branch, or broken links in the README."
+      progressing: "Submitted on main in your GitHub Classroom repository, with one minor link or setup slip."
+      proficient: "Submitted once on main in your GitHub Classroom repository (from the clone link on this page), with all links opening without a login."
     - weight: 5
-      description: "Documentation"
-      preemerging: "No README and no comments"
-      beginning: "A README exists but is a template or a single line, and comments are missing or restate the code line by line"
-      progressing: "The README covers the OAuth steps, which provider you used, how to set the client ID and secret, and how to run the receiver, but leaves out how to install and run it; comments explain most non-trivial code"
-      proficient: "The README covers the OAuth steps, which provider you used, how to set the client ID and secret, and how to run the receiver, and gives the exact commands to install and run; comments and docstrings explain every non-trivial function and decision"
+      description: "Documented"
+      preemerging: "No README and no comments."
+      beginning: "Template or one-line README, with missing or unhelpful comments."
+      progressing: "README covers OAuth steps, provider, and env var names, but omits exact install/run commands; most non-trivial code is commented."
+      proficient: "README has your name at the top, covers the OAuth steps, provider, env var setup (no secrets), and exact install/run commands; comments explain non-trivial code."
     - weight: 4
       description: "All required files included"
-      preemerging: "Most required files are missing, or the submission does not open"
-      beginning: "Several required files are missing or will not open"
-      progressing: "One required file is missing or will not open"
-      proficient: "Every required file is present and opens: the express code, package.json, the README, and a screenshot or output showing the user information returned"
+      preemerging: "Most required files are missing or will not open."
+      beginning: "Several required files are missing."
+      progressing: "One required file is missing."
+      proficient: "Express code, package.json, README.md, and a screenshot or output showing the returned user info are all present and open cleanly."
     - weight: 3
       description: "Nothing extraneous"
-      preemerging: "The submission is full of generated or private material (dependency folders, build output, IDE or OS files, keys or passwords)"
-      beginning: "Several unneeded items are committed, such as a dependency folder, IDE or OS files, or old copies of the work"
-      progressing: "One unneeded item is committed (for example a stray file or a duplicate copy)"
-      proficient: "Only needed files are committed: no dependency folders (node_modules), no build output, no IDE or OS files, no old or duplicate copies, and no keys, tokens or passwords (the client secret and any environment file that holds it are the most important to leave out)"
+      preemerging: "Repository contains node_modules, build output, IDE files, or secrets."
+      beginning: "Several unneeded files are committed (such as node_modules or a .env file with secrets)."
+      progressing: "One stray or duplicate file is committed."
+      proficient: "Only needed files are committed: no node_modules, build output, IDE or OS files, .env files, client secrets, or tokens."
     - weight: 3
-      description: "Organization"
-      preemerging: "Files are dumped in one folder with no structure, or cannot be told apart"
-      beginning: "Some structure exists, but related files are scattered or formatting varies from file to file"
-      progressing: "A clear folder layout with one or two inconsistencies"
-      proficient: "A clear, logical folder layout, with source, documentation and supporting files in separate, predictable places, and consistent formatting throughout"
+      description: "Well organized"
+      preemerging: "Files are dumped together with no clear structure."
+      beginning: "Some structure exists, but related files are scattered or formatting varies."
+      progressing: "Clear layout with one or two inconsistencies."
+      proficient: "Logical folder layout with source, documentation, and supporting files in predictable places and consistent formatting."
     - weight: 3
-      description: "Naming"
-      preemerging: "Names ignore what the assignment specifies and follow no consistent convention"
-      beginning: "Many files, functions or variables have unclear or inconsistent names (for example x, temp, final2), or names the assignment specifies are not used"
-      progressing: "Uses the names the assignment specifies, and a mostly consistent convention elsewhere; one or two names are unclear or inconsistent"
-      proficient: "Uses every name the assignment specifies; everything else follows a reasonable convention of your choosing, applied consistently, with names that say what each file, function and variable is for. No particular convention is required"
+      description: "Properly named"
+      preemerging: "Names ignore what this page specifies and follow no consistent convention."
+      beginning: "Several files, functions, or variables have unclear or inconsistent names (such as x, temp, final2)."
+      progressing: "Uses every name this page specifies and a mostly consistent convention elsewhere, with one or two unclear names."
+      proficient: "Uses every name this page specifies; everything else follows one consistent, descriptive convention of your choosing."
 
 tags:
   - oauth
-  
+
 ---
 
-In this lab, you will connect to a service using OAuth and obtain a key \[[^1]\].  We will implement a proper online OAuth protocol, such that a node.js web service will receive the callback from the service provider to parse the token for the user.  We will use [Github](https://docs.github.com/en/rest) in this example, but you may substitute any service provider you choose (as long as it offers a 3-Legged OAuth option with a callback).
+## What to Do
 
-## Part 1: Allowing the User to Log In
+In this lab, you build a 3-legged OAuth receiver in Node.js and Express \[[^1]\]. The steps below use [GitHub](https://docs.github.com/en/rest), though you may use any OAuth provider that supports 3-legged OAuth with a callback URL.
 
-Direct the user to the github page at `https://github.com/login/oauth/authorize?client_id=<CLIENT ID>&redirect_uri=http://<YOUR REPL.IT PROJECT URL>/oauth/redirect&state=<RANDOM STRING>`
+### Part 1: Register Your App and Redirect to Login
 
-You can generate a Client ID and Client Secret for your application at the [Github Developer page](https://docs.github.com/en/developers/apps/creating-an-oauth-app).
+1. Create an OAuth app on the [GitHub Developer page](https://docs.github.com/en/developers/apps/creating-an-oauth-app) to get a **Client ID** and **Client Secret**. Store both in environment variables (`process.env`), never in committed files.
+2. Redirect the user to the provider's authorize URL with a fresh random `state` string:
+   `https://github.com/login/oauth/authorize?client_id=<CLIENT ID>&redirect_uri=http://<YOUR PROJECT URL>/oauth/redirect&state=<RANDOM STRING>`
 
-## Part 2: Intercepting the OAuth Callback Redirection
+### Part 2: Handle the `/oauth/redirect` Callback
 
-Deploy a repl.it project in node.js that uses `express` to capture a call to `/oauth/redirect` (which will be invoked automatically by OAuth redirection step above).
+1. Build an Express route at `/oauth/redirect` to receive the provider's callback.
+2. Read the `code` and `state` query parameters. Verify that `state` matches the random value you generated in Part 1; reject the request if it does not match.
+3. Exchange `code` for an access token by sending a `POST` request to:
+   `https://github.com/login/oauth/access_token?client_id=<CLIENT ID>&client_secret=<CLIENT SECRET>&code=<CODE>`
+   with header `accept: application/json`, and read `access_token` from the JSON response.
+4. Associate the `access_token` with a user ID in a data store (encrypted if possible). If a user has no token or their token expires, trigger the OAuth flow again automatically.
 
-The HTTP request will contain a query parameter called `code` that you can extract.  You will also receive the `state` string that you originally passed - this should equal your original string.  In the handler for this endpoint, use the code to make a POST request to:
+### Part 3: Fetch Authenticated User Info
 
-`https://github.com/login/oauth/access_token?client_id=<CLIENT ID>&client_secret=<CLIENT SECRET>&code=<CODE>`
-
-with a header: `accept: application/json`.
-
-The response to this request will contain a body parameter called `access_token`.  This is the user's access token to utilize the Github API on their behalf.
-
-You can pass a user ID back to the user, to which you associate the corresponding `access_token` in a secure data store.  Ideally, this would be encrypted.  If the token should fail at some point due to expiration (or if a token doesn't exist for this user), you could automatically trigger the OAuth process again.
-
-## Part 3: Accessing the Github User's Information
-
-Perform a GET request to `https://api.github.com/user` with header: `Authorization: token <ACCESS TOKEN>` to test that the OAuth protocol you implemented successfully authenticated the user.  You could use this account information as the basis of your own app authentication, avoiding the need to store a password for the user.
+Send a `GET` request to `https://api.github.com/user` with header `Authorization: token <ACCESS TOKEN>` and display the returned account information. In a real app, this verified identity lets you authenticate users without storing their passwords.
 
 [^1]: [https://www.sohamkamani.com/blog/javascript/2018-06-24-oauth-with-node-js/](https://www.sohamkamani.com/blog/javascript/2018-06-24-oauth-with-node-js/)
 
 ## What to Turn In
 
-Submit your work in your GitHub Classroom repository for this lab (the clone link is on this page), with the final work on the `main` branch. Put these files in the repository:
+Submit your work on the `main` branch of your GitHub Classroom repository (use the clone link at the top of this page):
 
-1. Your express code.
+1. Your Express receiver code.
 2. `package.json`.
-3. A screenshot or output showing the user information that was returned.
-4. A `README.md` that explains how to install and run your work, with your name at the top.
+3. A screenshot or output showing the authenticated user information returned (with any token redacted).
+4. `README.md` with your name at the top, which provider you used, how to set your Client ID and Client Secret via environment variables, and exact install and run commands.
 
-Use the file names this page gives; otherwise name files clearly and use the same convention throughout. Do not include `node_modules`, build output, IDE or operating system files (such as `.idea`, `.vscode` or `.DS_Store`), old copies of your work, or any keys, tokens or passwords. Add a `.gitignore` so these stay out of the repository. Never commit your Client ID or Client Secret; describe in the README how to set them.
+Never commit your Client ID, Client Secret, access tokens, `.env` files, or `node_modules`. Add a `.gitignore` so they stay out of the repo.
+
+## How It Is Graded
+
+The rubric below checks the authorize redirect, `/oauth/redirect` code capture, `state` verification, token exchange, user-tied token storage, fetching user info, secret hygiene, and clean submission on time. Matching the Proficient column in every row earns full credit.
+
+## Self-Check
+
+Before you push your final commit, verify:
+
+- [ ] Your app redirects with `client_id`, `redirect_uri`, and a random `state`.
+- [ ] `/oauth/redirect` rejects a mismatched `state` and exchanges `code` for `access_token`.
+- [ ] The token is tied to a user ID, and missing/expired tokens restart OAuth.
+- [ ] `GET https://api.github.com/user` succeeds with `Authorization: token <ACCESS TOKEN>`.
+- [ ] No Client Secret, access token, `.env`, or `node_modules` appears in the repo or logs.
+- [ ] `README.md` includes your name, env var setup, and exact install/run commands.
