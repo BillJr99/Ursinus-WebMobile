@@ -6,6 +6,7 @@ title: "CS471: Web and Mobile Development - RESTful Services"
 
 info:
   coursenum: CS471
+  purpose: "To design a clean CRUD RESTful service interface with a partner, implement it in Node.js with Express and Mongoose, and verify every operation with a client."
   githubclassroom:
     clonelink: https://classroom.github.com/a/8DnXHFfM
   points: 100
@@ -15,167 +16,187 @@ info:
     description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
     rubric:
       - description: "Design and endpoints"
-        one: "No design yet"
-        two: "Some endpoints are listed, but the data types or the verbs are missing"
-        three: "Endpoints, verbs and data types are written down, with the partner discussion noted"
+        one: "No design yet."
+        two: "Some endpoints are listed, but data types or HTTP verbs are missing."
+        three: "Endpoints, HTTP verbs, and data types are written down, with your partner discussion noted."
       - description: "Working start"
-        one: "Little or no code runs yet"
-        two: "The express service starts, or the model exists, but no route works"
-        three: "The service starts and at least one route stores or returns data"
+        one: "Little or no code runs yet."
+        two: "The Express service starts, or the model exists, but no route works."
+        three: "The service starts and at least one route stores or returns data."
       - description: "Questions for feedback"
-        one: "No questions or notes"
-        two: "A question or blocker is described, but not what you tried"
-        three: "Specific questions about what is hard, with what you already tried"
-      - description: "Submitted on time"
-        one: "Not submitted by the first-draft due date"
-        two: "Submitted after the due date but before the final due date"
-        three: "Submitted by the first-draft due date"
-      - description: "Documentation"
-        one: "No README and no comments"
-        two: "A short README or some comments, but no notes on how to run it or what is not done yet"
-        three: "A README that says how to run the draft and what is done and not done, with comments at the non-trivial points"
+        one: "No questions or notes."
+        two: "A question or blocker is described, but not what you tried."
+        three: "Specific questions about what is hard, along with what you already tried."
+      - description: "On time"
+        one: "Not submitted by the first-draft due date."
+        two: "Submitted after the first-draft due date but before the final due date."
+        three: "Submitted by the first-draft due date."
+      - description: "Documented"
+        one: "No README and no comments."
+        two: "A short README or some comments, without notes on how to run the draft or what remains."
+        three: "A README explaining how to run the draft and what is done or remaining, with comments at non-trivial points."
       - description: "Files and organization"
-        one: "Files are missing or dumped in one folder, or generated files are committed (for example node_modules)"
-        two: "The needed files are present, but the layout is unclear or one extra item is committed"
-        three: "The service code, the model and a README with the design, in a clear layout, with no dependency folders, build output or secrets"
-      - description: "Naming"
-        one: "Names are unclear, or ignore the names the assignment specifies"
-        two: "Some names are descriptive and consistent; others are not"
-        three: "Uses every name the assignment specifies; everything else follows a consistent convention of your choosing; commit messages say what changed"
+        one: "Files are missing or dumped together, or generated files (such as node_modules) are committed."
+        two: "Required files are present, but the layout is unclear or one extra file is committed."
+        three: "Service code, model, and README with design in a clear layout, with no dependency folders, build output, or secrets."
+      - description: "Properly named"
+        one: "Names are unclear or ignore names this page specifies."
+        two: "Some names are descriptive and consistent; others are not."
+        three: "Uses every name this page specifies, follows one consistent convention of your choosing elsewhere, and uses clear commit messages."
   rubric:
     - weight: 6
       description: "Stakeholder-based design discussion"
-      preemerging: "No discussion with a partner is documented"
-      beginning: "A partner is named, but the README does not say what was discussed"
-      progressing: "The README records the discussion and one design decision that came from it"
-      proficient: "The README records the partner, what was discussed, and the design decisions that came from it, including endpoints and data types"
+      preemerging: "No partner discussion is documented."
+      beginning: "A partner is named, without saying what was discussed."
+      progressing: "Records the discussion and one design decision that came from it."
+      proficient: "Records your partner, what you discussed, and the resulting design decisions (endpoints and data types) in the README."
     - weight: 8
       description: "Design document in the README"
-      preemerging: "No design in the README"
-      beginning: "The README lists some endpoints but not the data types or how to deploy"
-      progressing: "The README lists the endpoints and data types, but a reader could not deploy and use the service from it alone"
-      proficient: "A reader can deploy and use your service by reading the README alone: endpoints, verbs, data types, and example requests"
+      preemerging: "No design document in the README."
+      beginning: "Lists some endpoints, but omits data types or deployment steps."
+      progressing: "Lists endpoints and data types, but a reader cannot deploy and call the service from the README alone."
+      proficient: "A reader can deploy and call every endpoint from the README alone: routes, HTTP verbs, data types, and example requests."
     - weight: 8
-      description: "Data model with mongoose"
-      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
-      beginning: "Attempted, but the basic case does not work. What should happen: the model defines every field of the design with types, and saves to and reads from the database"
-      progressing: "Meets the basic case: the model defines every field of the design with types, and saves to and reads from the database. An edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Meets the basic case and the edge cases: the model defines every field of the design with types, and saves to and reads from the database. Bad input, empty results and error responses do not crash it"
+      description: "Data model with Mongoose"
+      preemerging: "Missing, or crashes before loading the model."
+      beginning: "Model exists, but misses fields or fails to read and write to the database."
+      progressing: "Defines all fields with types and reads/writes on normal input, but mishandles invalid input or errors."
+      proficient: "Defines every field of the design with types, reads and writes cleanly, and handles invalid input or database errors without crashing."
     - weight: 10
       description: "Express routes and service"
-      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
-      beginning: "Attempted, but the basic case does not work. What should happen: the express service starts and each route in the design responds with the right status and body"
-      progressing: "Meets the basic case: the express service starts and each route in the design responds with the right status and body. An edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Meets the basic case and the edge cases: the express service starts and each route in the design responds with the right status and body. Bad input, empty results and error responses do not crash it"
+      preemerging: "Missing, or the Express server fails to start."
+      beginning: "Server starts, but routes do not match the design or fail on normal requests."
+      progressing: "Routes work for normal requests with right status codes and bodies, but mishandle missing IDs or invalid input."
+      proficient: "Every designed route returns the right status code and body, and handles invalid input, missing items, and errors without crashing."
     - weight: 10
       description: "Service endpoint interface design"
-      preemerging: "Endpoints are improper or use verbs instead of a CRUD model"
-      beginning: "An arbitrary mapping of endpoints to HTTP verbs (for example only GET or POST are used)"
-      progressing: "Most endpoints are nouns mapped to the right verbs, but some are ambiguous or mapped improperly"
-      proficient: "Endpoints are thoroughly defined for the application, as nouns with create, read, update and delete mapped to the appropriate HTTP verbs"
+      preemerging: "Endpoints are poorly defined or use verbs instead of a CRUD resource model."
+      beginning: "Arbitrary mapping of endpoints to HTTP verbs (for example, only GET or POST)."
+      progressing: "Most endpoints are nouns mapped to proper HTTP verbs, with a few ambiguous or mis-mapped routes."
+      proficient: "Endpoints are well-defined resource nouns with create, read, update, and delete mapped cleanly to POST, GET, PUT/PATCH, and DELETE."
     - weight: 8
       description: "Service client invokes each operation"
-      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
-      beginning: "Attempted, but the basic case does not work. What should happen: the node.js or browser client calls every operation of the service and shows the result"
-      progressing: "Meets the basic case: the node.js or browser client calls every operation of the service and shows the result. An edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Meets the basic case and the edge cases: the node.js or browser client calls every operation of the service and shows the result. Bad input, empty results and error responses do not crash it"
+      preemerging: "Missing, or crashes before calling the service."
+      beginning: "Client calls only one or two operations."
+      progressing: "Node.js or browser client invokes every CRUD operation on normal input, but mishandles errors or empty results."
+      proficient: "Node.js or browser client invokes every CRUD operation, displays clear results, and handles errors or empty responses cleanly."
     - weight: 4
       description: "Screencast: demonstration"
-      preemerging: "No screencast link, or the link does not open"
-      beginning: "A screencast opens, but it shows only part of the program, or it has no narration"
-      progressing: "The screencast shows the program running on realistic input with narration, but skips one feature or does not say how to use it"
-      proficient: "The screencast shows the program running on realistic input, narrates every feature, and explains to a new developer how to use it"
+      preemerging: "No screencast link, or the link does not open."
+      beginning: "Opens, but shows only part of the program or has no narration."
+      progressing: "Shows the program running on realistic input with narration, but skips a feature or omits how to use it."
+      proficient: "Shows the service and client running on realistic input, narrates every feature, and explains how a new developer can use it."
     - weight: 4
       description: "Screencast: codebase review"
-      preemerging: "The screencast does not look at the code"
-      beginning: "The code appears on screen, but the screencast does not explain it"
-      progressing: "The screencast walks through most files and says what each does, but skips the key design decisions"
-      proficient: "The screencast gives a thorough tour of every file, explains the key design decisions, and is aimed at a new web service developer"
+      preemerging: "Does not walk through the code."
+      beginning: "Shows code on screen without explaining how it works."
+      progressing: "Walks through most files and what they do, but skips key design decisions."
+      proficient: "Gives a clear tour of every file and explains key design decisions for a new web-service developer."
     - weight: 6
-      description: "Code quality: structure and style guide"
-      preemerging: "The code is one tangled block, or it departs sharply from the course style guide throughout"
-      beginning: "The code runs, but long functions, repeated code or unclear structure make it hard to read, and the style guide is missed in several places"
-      progressing: "The code is split into sensible functions or modules and mostly follows the style guide, with a few slips (for example a long function or inconsistent indentation)"
-      proficient: "The code is split into short, single-purpose functions or modules, has no repeated blocks, and follows the style guide throughout"
+      description: "Code quality: structure and style"
+      preemerging: "One tangled block of code that ignores readability and formatting."
+      beginning: "Runs, but long functions, repeated code, or inconsistent formatting make it hard to read."
+      progressing: "Split into sensible functions or modules with mostly consistent formatting and a few minor slips."
+      proficient: "Split into short, single-purpose functions or modules with no duplicated blocks and consistent formatting throughout."
     - weight: 10
-      description: "Use of first-draft feedback"
-      preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
-      beginning: "The feedback is mentioned, but the revision changes little."
-      progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
-      proficient: "The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why."
+      description: "Revision from the first draft"
+      preemerging: "No sign that first-draft feedback was read, and the submission does not mention it."
+      beginning: "Mentions the feedback, but the final code changes little."
+      progressing: "Revises the code based on feedback and includes a short note on what changed."
+      proficient: "Responds to first-draft feedback throughout and includes a short reflection in the README on what changed, what did not, and why."
     - weight: 4
-      description: "Submitted on time"
-      preemerging: "Not submitted, or submitted after the deliverable closed (10 days after the due date, and never during finals week)"
-      beginning: "Submitted 6 to 10 days after the due date, so 60% to 100% of the late penalty applies"
-      progressing: "Submitted 1 to 5 days after the due date, with the 10% per day late penalty applied"
-      proficient: "Submitted by the due date, with the final commit and the submission both timestamped on or before it"
+      description: "On time"
+      preemerging: "Not submitted before the assignment locks (10 days after the due date, or the last day of class)."
+      beginning: "Submitted two or more days late, before the lock."
+      progressing: "Submitted up to one day late."
+      proficient: "Submitted by 11:59 PM Eastern on the due date, with final commit and submission both on time."
     - weight: 4
       description: "Submission logistics"
-      preemerging: "Nothing arrives in the required place, or the repository or link cannot be opened by the grader"
-      beginning: "Submitted, but with a logistics error such as the wrong repository, work left on a side branch, more than one competing submission, or a broken link in the README"
-      progressing: "Submitted correctly in your GitHub Classroom repository for this assignment (the assignment's clone link), with the final work on the main branch, with one small slip (for example one link that needs fixing)"
-      proficient: "Submitted once, correctly, in your GitHub Classroom repository for this assignment (the assignment's clone link), with the final work on the main branch; every required link opens without asking for a login, and nothing is left on a side branch"
+      preemerging: "Nothing arrives in GitHub Classroom, or the grader cannot open the repository."
+      beginning: "Wrong repository, work left on a side branch, or broken links in the README."
+      progressing: "Submitted on main in your GitHub Classroom repository, with one minor link or setup slip."
+      proficient: "Submitted once on main in your GitHub Classroom repository (from the clone link on this page), with all links opening without a login."
     - weight: 5
-      description: "Documentation"
-      preemerging: "No README and no comments"
-      beginning: "A README exists but is a template or a single line, and comments are missing or restate the code line by line"
-      progressing: "The README covers the design, the partner discussion, how to deploy the service and example requests, but leaves out how to install and run it; comments explain most non-trivial code"
-      proficient: "The README covers the design, the partner discussion, how to deploy the service and example requests, and gives the exact commands to install and run; comments and docstrings explain every non-trivial function and decision"
+      description: "Documented"
+      preemerging: "No README and no comments."
+      beginning: "Template or one-line README, with missing or unhelpful comments."
+      progressing: "README covers the design, partner discussion, deployment, and example requests, but omits exact install/run commands; most non-trivial code is commented."
+      proficient: "README has your name at the top, covers the design, partner discussion, example requests, exact install/run commands, and first-draft reflection; comments explain every non-trivial function."
     - weight: 4
       description: "All required files included"
-      preemerging: "Most required files are missing, or the submission does not open"
-      beginning: "Several required files are missing or will not open"
-      progressing: "One required file is missing or will not open"
-      proficient: "Every required file is present and opens: the service code, the model, the client, package.json, the README with the design document, and the screencast link"
+      preemerging: "Most required files are missing or will not open."
+      beginning: "Several required files are missing."
+      progressing: "One required file is missing."
+      proficient: "Service code, model, client, package.json, README.md (with design doc and screencast link) are all present and open cleanly."
     - weight: 3
       description: "Nothing extraneous"
-      preemerging: "The submission is full of generated or private material (dependency folders, build output, IDE or OS files, keys or passwords)"
-      beginning: "Several unneeded items are committed, such as a dependency folder, IDE or OS files, or old copies of the work"
-      progressing: "One unneeded item is committed (for example a stray file or a duplicate copy)"
-      proficient: "Only needed files are committed: no dependency folders (node_modules), no build output, no IDE or OS files, no old or duplicate copies, and no keys, tokens or passwords (including database dumps or a file with the database connection string)"
+      preemerging: "Repository contains node_modules, build output, IDE files, or secrets."
+      beginning: "Several unneeded files are committed (such as node_modules, database dumps, or connection strings)."
+      progressing: "One stray or duplicate file is committed."
+      proficient: "Only needed files are committed: no node_modules, build output, IDE or OS files, database dumps, or connection strings and secrets."
     - weight: 3
-      description: "Organization"
-      preemerging: "Files are dumped in one folder with no structure, or cannot be told apart"
-      beginning: "Some structure exists, but related files are scattered or formatting varies from file to file"
-      progressing: "A clear folder layout with one or two inconsistencies (for example models, routes and client in their own places)"
-      proficient: "A clear, logical folder layout, with source, documentation and supporting files in separate, predictable places, and consistent formatting throughout (for example models, routes and client in their own places)"
+      description: "Well organized"
+      preemerging: "Files are dumped together with no clear structure."
+      beginning: "Some structure exists, but related files are scattered or formatting varies."
+      progressing: "Clear layout with one or two inconsistencies (for example, models, routes, and client separated)."
+      proficient: "Logical folder layout (such as models, routes, and client in predictable folders) with consistent formatting throughout."
     - weight: 3
-      description: "Naming"
-      preemerging: "Names ignore what the assignment specifies and follow no consistent convention"
-      beginning: "Many files, functions or variables have unclear or inconsistent names (for example x, temp, final2), or names the assignment specifies are not used"
-      progressing: "Uses the names the assignment specifies, and a mostly consistent convention elsewhere; one or two names are unclear or inconsistent"
-      proficient: "Uses every name the assignment specifies; everything else follows a reasonable convention of your choosing, applied consistently, with names that say what each file, function and variable is for. No particular convention is required"
+      description: "Properly named"
+      preemerging: "Names ignore what this page specifies and follow no consistent convention."
+      beginning: "Several files, functions, or variables have unclear or inconsistent names (such as x, temp, final2)."
+      progressing: "Uses every name this page specifies and a mostly consistent convention elsewhere, with one or two unclear names."
+      proficient: "Uses every name this page specifies; everything else follows one consistent, descriptive convention of your choosing."
+
 tags:
   - restservice
-  
+
 ---
 
-In this assignment, you will design a RESTful service interface and implement it using node.js.  You will test your service with a client that you will implement in node.js or in a web browser using JavaScript.
+## What to Do
 
-## Part 1: Stakeholder-Based Design
+In this assignment, you design a RESTful web service with a partner, implement it in Node.js with Express and Mongoose, and test every operation from a client.
 
-Choose a partner with whom you will discuss your model interface.  Your RESTful endpoints and data types should be well-established here.  Please document the results of this discussion and your overall design in your README.  I should be able to deploy and use your service by just reading your design document in the README.
+### Part 1: Stakeholder-Based Design
 
-Prior to proceeding, notify the instructor of the general service that you plan to implement, and the design and interface you plan to utilize.
+1. Meet with a partner to discuss what your service will store and who will call it. Agree on your resource nouns, HTTP verbs (CRUD), and data types.
+2. Document your partner discussion and full API design in `README.md`. Write it so a reader can deploy and call every endpoint from the `README.md` alone (include routes, verbs, field types, and example requests).
+3. Notify me of your service idea and interface design before you begin coding.
 
-## Part 2: Service Implementation
-Craete your model, routes, and `express` service in node.js, according to the design you determined with your partner.
+### Part 2: Service Implementation
 
-## Part 3: Service Client
-Develop a service client in node.js or a browser webpage to invoke each operation of your service.
+1. Define your Mongoose data model with every field and type from your design.
+2. Implement your Express routes and service in Node.js so each endpoint follows REST conventions and handles invalid input, missing records, and database errors cleanly.
+3. Read your database connection string from an environment variable rather than committing credentials to the repository.
 
-## Part 4: Presentation
+### Part 3: Service Client
 
-Make a [Screencast](https://screencast-o-matic.com/) in which you demonstrate your program, and also review your codebase.  Imagine you are explaining how to use these API's to a new web service developer.  Give them a thorough tour!  I hope to solicit volunteers to demo their programs to the class!
+Build a client in Node.js or in a browser page that invokes every operation of your service (create, read, update, delete) and displays the responses clearly.
+
+### Part 4: Record Your Screencast
+
+Record a [Screencast](https://screencast-o-matic.com/) (or equivalent) demonstrating your running service and client and walking through your codebase for a new web-service developer. Volunteers may also demo in class (optional).
 
 ## What to Turn In
 
-Submit your work in your GitHub Classroom repository for this assignment (the clone link is on this page), with the final work on the `main` branch. Put these files in the repository:
+Submit your work on the `main` branch of your GitHub Classroom repository (use the clone link at the top of this page):
 
-1. Your service code, including the model, and your client.
-2. `package.json`, so the service can be installed with `npm install`.
-3. The design document, including the discussion with your partner, in your `README.md` (or linked from it).
-4. The link to your screencast, in your `README.md`.
-5. A `README.md` that explains how to install and run your work, with your name at the top.
+1. Your Express service code, Mongoose model, and client.
+2. `package.json` so dependencies install with `npm install`.
+3. `README.md` with your name at the top, your partner discussion and API design document, exact install and run commands, the link to your screencast, and (for the final draft) your first-draft revision note.
 
-Use the file names this page gives; otherwise name files clearly and use the same convention throughout. Do not include `node_modules`, build output, IDE or operating system files (such as `.idea`, `.vscode` or `.DS_Store`), old copies of your work, or any keys, tokens or passwords. Add a `.gitignore` so these stay out of the repository.
+Keep `node_modules`, build output, IDE or OS files (`.idea`, `.vscode`, `.DS_Store`), database dumps, and connection strings or secrets out of the repository with a `.gitignore`.
+
+## How It Is Graded
+
+Your first draft is graded on the 1-to-3 first-draft rubric below. Your final submission is graded on the 100-point rubric below, including how you revised your work from first-draft feedback. Matching the Proficient column in every row earns full credit.
+
+## Self-Check
+
+Before you push your final commit, verify:
+
+- [ ] You notified the instructor of your service design before coding.
+- [ ] `README.md` documents your partner discussion, every route and HTTP verb, field types, example requests, and install/run commands.
+- [ ] Every endpoint uses resource nouns mapped cleanly to CRUD verbs.
+- [ ] Your client exercises every operation without crashing on missing or invalid input.
+- [ ] No `node_modules`, database dumps, or credentials are committed.
+- [ ] Your screencast link opens without a login and covers both demo and code walkthrough.
