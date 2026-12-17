@@ -142,10 +142,10 @@ info:
       proficient: "A clear, logical folder layout, with source, documentation and supporting files in separate, predictable places, and consistent formatting throughout (for example server, client, tests and documentation in separate folders)"
     - weight: 3
       description: "Naming"
-      preemerging: "Names do not follow the assignment or the style guide anywhere"
-      beginning: "Many files, functions or variables have unclear or inconsistent names (for example x, temp, final2), or the names the assignment asks for are not used"
-      progressing: "Names are mostly descriptive and consistent; one or two do not match the assignment or style guide"
-      proficient: "Files, functions and variables use the names the assignment gives and the style guide's conventions (for example endpoints named for the nouns they manage, and test files named for what they test); commit messages say what changed"
+      preemerging: "Names ignore what the assignment specifies and follow no consistent convention"
+      beginning: "Many files, functions or variables have unclear or inconsistent names (for example x, temp, final2), or names the assignment specifies are not used"
+      progressing: "Uses the names the assignment specifies, and a mostly consistent convention elsewhere; one or two names are unclear or inconsistent"
+      proficient: "Uses every name the assignment specifies; everything else follows a reasonable convention of your choosing, applied consistently, with names that say what each file, function and variable is for; no particular convention is required"
 tags:
   - project
   
@@ -176,4 +176,4 @@ Each team submits once, in the team's GitHub Classroom repository for this proje
 5. A `README.md` that lists every team member, gives the project proposal and your interface definition, explains how to install, configure authentication, run the tests and run the project, and says whether the repository is public (for the extra credit).
 6. The link to your team's presentation screencast, in your `README.md`.
 
-Name files as the course style guide describes. Do not include `node_modules`, build output, IDE or operating system files, old copies of your work, or any keys, tokens or passwords, and add a `.gitignore` so these stay out of the repository.
+Use the file names this page gives; otherwise name files clearly and use the same convention throughout. Do not include `node_modules`, build output, IDE or operating system files, old copies of your work, or any keys, tokens or passwords, and add a `.gitignore` so these stay out of the repository.

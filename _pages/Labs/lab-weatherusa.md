@@ -86,10 +86,10 @@ info:
       proficient: "A clear, logical folder layout, with source, documentation and supporting files in separate, predictable places, and consistent formatting throughout"
     - weight: 3
       description: "Naming"
-      preemerging: "Names do not follow the assignment or the style guide anywhere"
-      beginning: "Many files, functions or variables have unclear or inconsistent names (for example x, temp, final2), or the names the assignment asks for are not used"
-      progressing: "Names are mostly descriptive and consistent; one or two do not match the assignment or style guide"
-      proficient: "Files, functions and variables use the names the assignment gives and the style guide's conventions (for example variables like lat, long and stationId); commit messages say what changed"
+      preemerging: "Names ignore what the assignment specifies and follow no consistent convention"
+      beginning: "Many files, functions or variables have unclear or inconsistent names (for example x, temp, final2), or names the assignment specifies are not used"
+      progressing: "Uses the names the assignment specifies, and a mostly consistent convention elsewhere; one or two names are unclear or inconsistent"
+      proficient: "Uses every name the assignment specifies; everything else follows a reasonable convention of your choosing, applied consistently, with names that say what each file, function and variable is for; no particular convention is required"
 
 tags:
   - restclient
@@ -115,4 +115,4 @@ Submit your work in your GitHub Classroom repository for this lab (the clone lin
 2. `package.json`.
 3. A `README.md` that explains how to install and run your work, with your name at the top.
 
-Name files as the lab asks and as the course style guide describes; where it names none, use short descriptive names such as `<assignment>-<lastname>` for any extra document you add. Do not include `node_modules`, build output, IDE or operating system files (such as `.idea`, `.vscode` or `.DS_Store`), old copies of your work, or any keys, tokens or passwords. Add a `.gitignore` so these stay out of the repository.
+Use the file names this page gives; otherwise name files clearly and use the same convention throughout. Do not include `node_modules`, build output, IDE or operating system files (such as `.idea`, `.vscode` or `.DS_Store`), old copies of your work, or any keys, tokens or passwords. Add a `.gitignore` so these stay out of the repository.
