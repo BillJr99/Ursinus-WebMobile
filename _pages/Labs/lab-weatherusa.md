@@ -6,6 +6,7 @@ title: "Web and Mobile Development: WeatherUSA Client"
 
 info:
   coursenum: CS471
+  purpose: "To chain three REST API calls in Node.js by turning a place name into coordinates, finding the closest weather station, and printing its current conditions."
   githubclassroom:
     clonelink: https://classroom.github.com/a/En0_7Wun
   points: 100
@@ -14,105 +15,125 @@ info:
   rubric:
     - weight: 14
       description: "Step 1: place query returns coordinates"
-      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
-      beginning: "Attempted, but the basic case does not work. What should happen: the program queries the place feed type with a town, zip code or airport code and extracts lat and long from the result (the first element if an array)"
-      progressing: "Meets the basic case: the program queries the place feed type with a town, zip code or airport code and extracts lat and long from the result (the first element if an array). An edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Meets the basic case and the edge cases: the program queries the place feed type with a town, zip code or airport code and extracts lat and long from the result (the first element if an array). Bad input, empty results and error responses do not crash it"
+      preemerging: "Missing, or crashes before querying the place feed."
+      beginning: "Calls the place feed, but does not extract lat and long from the response."
+      progressing: "Queries the place feed with a town, zip code, or airport code and extracts lat and long (taking the first element if an array), but mishandles errors or empty results."
+      proficient: "Queries the place feed, extracts lat and long cleanly (handling array or single-object results), and handles bad input or errors without crashing."
     - weight: 14
       description: "Step 2: station list query"
-      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
-      beginning: "Attempted, but the basic case does not work. What should happen: the program queries the stationlist feed type with that latitude and longitude"
-      progressing: "Meets the basic case: the program queries the stationlist feed type with that latitude and longitude. An edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Meets the basic case and the edge cases: the program queries the stationlist feed type with that latitude and longitude. Bad input, empty results and error responses do not crash it"
+      preemerging: "Missing, or does not call stationlist."
+      beginning: "Calls stationlist with hardcoded coordinates instead of Step 1's lat and long."
+      progressing: "Queries stationlist using Step 1's coordinates on normal input, but mishandles errors or empty lists."
+      proficient: "Queries stationlist using Step 1's coordinates and handles empty lists or API errors cleanly."
     - weight: 14
       description: "Step 2: nearest station chosen"
-      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
-      beginning: "Attempted, but the basic case does not work. What should happen: the program picks the station with the minimum distance value and reads its station_id"
-      progressing: "Meets the basic case: the program picks the station with the minimum distance value and reads its station_id. An edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Meets the basic case and the edge cases: the program picks the station with the minimum distance value and reads its station_id. Bad input, empty results and error responses do not crash it"
+      preemerging: "Missing, or picks an arbitrary station."
+      beginning: "Reads a station_id, but does not compare distance values."
+      progressing: "Finds the station with the minimum distance value and reads its station_id, with minor edge-case slips."
+      proficient: "Finds the station with the minimum distance value, extracts its station_id, and handles missing distance values cleanly."
     - weight: 12
       description: "Step 3: current observations"
-      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
-      beginning: "Attempted, but the basic case does not work. What should happen: the program queries the obs feed type using the station_id"
-      progressing: "Meets the basic case: the program queries the obs feed type using the station_id. An edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Meets the basic case and the edge cases: the program queries the obs feed type using the station_id. Bad input, empty results and error responses do not crash it"
+      preemerging: "Missing, or does not call the obs feed."
+      beginning: "Calls obs with a hardcoded station_id or fails to parse the response."
+      progressing: "Queries the obs feed with the nearest station_id on normal input, but mishandles errors."
+      proficient: "Queries the obs feed with the nearest station_id, parses the observations, and handles errors cleanly."
     - weight: 12
       description: "Output of at least 4 labeled fields"
-      preemerging: "Nothing is printed"
-      beginning: "Fewer than 4 fields are printed, or they have no labels"
-      progressing: "Four or more fields are printed, but some labels are unclear or a value is wrong"
-      proficient: "Four or more fields are printed, each with a clear label, and the values match the weather feed"
+      preemerging: "Nothing is printed."
+      beginning: "Prints fewer than 4 fields, or prints raw values without labels."
+      progressing: "Prints 4 or more fields, with unclear labels or a mismatched value."
+      proficient: "Prints at least 4 weather fields with clear labels matching the observation feed."
     - weight: 8
-      description: "Code quality: structure and style guide"
-      preemerging: "The code is one tangled block, or it departs sharply from the course style guide throughout"
-      beginning: "The code runs, but long functions, repeated code or unclear structure make it hard to read, and the style guide is missed in several places"
-      progressing: "The code is split into sensible functions or modules and mostly follows the style guide, with a few slips (for example a long function or inconsistent indentation)"
-      proficient: "The code is split into short, single-purpose functions or modules, has no repeated blocks, and follows the style guide throughout"
+      description: "Code quality: structure and style"
+      preemerging: "One tangled block of code that ignores readability and formatting."
+      beginning: "Runs, but long functions, repeated code, or inconsistent formatting make it hard to read."
+      progressing: "Split into sensible functions or modules with mostly consistent formatting and a few minor slips."
+      proficient: "Split into short, single-purpose functions or modules with no duplicated blocks and consistent formatting throughout."
     - weight: 4
-      description: "Submitted on time"
-      preemerging: "Not submitted, or submitted after the deliverable closed (10 days after the due date, and never during finals week)"
-      beginning: "Submitted 6 to 10 days after the due date, so 60% to 100% of the late penalty applies"
-      progressing: "Submitted 1 to 5 days after the due date, with the 10% per day late penalty applied"
-      proficient: "Submitted by the due date, with the final commit and the submission both timestamped on or before it"
+      description: "On time"
+      preemerging: "Not submitted before the lab locks (10 days after the due date, or the last day of class)."
+      beginning: "Submitted two or more days late, before the lock."
+      progressing: "Submitted up to one day late."
+      proficient: "Submitted by 11:59 PM Eastern on the due date, with final commit and submission both on time."
     - weight: 4
       description: "Submission logistics"
-      preemerging: "Nothing arrives in the required place, or the repository or link cannot be opened by the grader"
-      beginning: "Submitted, but with a logistics error such as the wrong repository, work left on a side branch, or a broken link in the README"
-      progressing: "Submitted correctly in your GitHub Classroom repository for this lab (the lab's clone link), with the final work on the main branch, with one small slip (for example one link that needs fixing)"
-      proficient: "Submitted once, correctly, in your GitHub Classroom repository for this lab (the lab's clone link), with the final work on the main branch; every required link opens without asking for a login, and nothing is left on a side branch"
+      preemerging: "Nothing arrives in GitHub Classroom, or the grader cannot open the repository."
+      beginning: "Wrong repository, work left on a side branch, or broken links in the README."
+      progressing: "Submitted on main in your GitHub Classroom repository, with one minor link or setup slip."
+      proficient: "Submitted once on main in your GitHub Classroom repository (from the clone link on this page), with all links opening without a login."
     - weight: 5
-      description: "Documentation"
-      preemerging: "No README and no comments"
-      beginning: "A README exists but is a template or a single line, and comments are missing or restate the code line by line"
-      progressing: "The README covers what the program does, which place you chose and how to run it and set the API access, but leaves out how to install and run it; comments explain most non-trivial code"
-      proficient: "The README covers what the program does, which place you chose and how to run it and set the API access, and gives the exact commands to install and run; comments and docstrings explain every non-trivial function and decision"
+      description: "Documented"
+      preemerging: "No README and no comments."
+      beginning: "Template or one-line README, with missing or unhelpful comments."
+      progressing: "README describes what the program does, the place chosen, and API setup, but omits exact install/run commands; most non-trivial code is commented."
+      proficient: "README has your name at the top, explains what the program does, names the place chosen, documents any API key env vars, and gives exact install/run commands; comments explain every non-trivial function."
     - weight: 4
       description: "All required files included"
-      preemerging: "Most required files are missing, or the submission does not open"
-      beginning: "Several required files are missing or will not open"
-      progressing: "One required file is missing or will not open"
-      proficient: "Every required file is present and opens: the node.js source, package.json, and the README"
+      preemerging: "Most required files are missing or will not open."
+      beginning: "Several required files are missing."
+      progressing: "One required file is missing."
+      proficient: "Node.js source code, package.json, and README.md are all present and open cleanly."
     - weight: 3
       description: "Nothing extraneous"
-      preemerging: "The submission is full of generated or private material (dependency folders, build output, IDE or OS files, keys or passwords)"
-      beginning: "Several unneeded items are committed, such as a dependency folder, IDE or OS files, or old copies of the work"
-      progressing: "One unneeded item is committed (for example a stray file or a duplicate copy)"
-      proficient: "Only needed files are committed: no dependency folders (node_modules), no build output, no IDE or OS files, no old or duplicate copies, and no keys, tokens or passwords (including saved API responses)"
+      preemerging: "Repository contains node_modules, build output, IDE files, or secrets."
+      beginning: "Several unneeded files are committed (such as node_modules or saved API responses)."
+      progressing: "One stray or duplicate file is committed."
+      proficient: "Only needed files are committed: no node_modules, build output, IDE or OS files, saved API responses, or keys and tokens."
     - weight: 3
-      description: "Organization"
-      preemerging: "Files are dumped in one folder with no structure, or cannot be told apart"
-      beginning: "Some structure exists, but related files are scattered or formatting varies from file to file"
-      progressing: "A clear folder layout with one or two inconsistencies"
-      proficient: "A clear, logical folder layout, with source, documentation and supporting files in separate, predictable places, and consistent formatting throughout"
+      description: "Well organized"
+      preemerging: "Files are dumped together with no clear structure."
+      beginning: "Some structure exists, but related files are scattered or formatting varies."
+      progressing: "Clear layout with one or two inconsistencies."
+      proficient: "Logical folder layout with source, documentation, and supporting files in predictable places and consistent formatting."
     - weight: 3
-      description: "Naming"
-      preemerging: "Names ignore what the assignment specifies and follow no consistent convention"
-      beginning: "Many files, functions or variables have unclear or inconsistent names (for example x, temp, final2), or names the assignment specifies are not used"
-      progressing: "Uses the names the assignment specifies, and a mostly consistent convention elsewhere; one or two names are unclear or inconsistent"
-      proficient: "Uses every name the assignment specifies; everything else follows a reasonable convention of your choosing, applied consistently, with names that say what each file, function and variable is for. No particular convention is required"
+      description: "Properly named"
+      preemerging: "Names ignore what this page specifies and follow no consistent convention."
+      beginning: "Several files, functions, or variables have unclear or inconsistent names (such as x, temp, final2)."
+      progressing: "Uses every name this page specifies and a mostly consistent convention elsewhere, with one or two unclear names."
+      proficient: "Uses every name this page specifies; everything else follows one consistent, descriptive convention of your choosing."
 
 tags:
   - restclient
-  
+
 ---
 
-In this lab, you will use the [WeatherUSA API](https://www.weatherusa.net/services/weather-api/docs) to access a weather report from a nearby weather station.
+## What to Do
 
-## Step 1: Obtaining your FIPS Code
-First, we must obtain the latitude and longitude coordinates that correspond to your location.  The `place` Feed Type will allow you to do this.  The query string is a place of your choosing: you can use a town, a zip code, or an airport code.  You can use `19426`, which is the zip code for Collegeville, or any valid query you'd like.  Obtain the `lat` and `long` values from this result.  If you obtain an array as the result, you may choose the coordinates from the first element of the array (or any that you please).
+In this lab, you call the [WeatherUSA API](https://www.weatherusa.net/services/weather-api/docs) from Node.js in three chained steps to fetch current weather conditions near a location you pick.
 
-## Step 2: Finding Weather Stations Near You
-Use the latitude and longitude to query the `stationlist` Feed Type.  Choose the station from the array with the minimum `distance` field value, and obtain its `station_id` field.
-
-## Step 3: Getting the Current Weather Conditions
-Now, use the `obs` Feed Type to obtain the current weather conditions.  You can use the `station_id` that you just obtained as the query parameter here.  Print out at least 4 fields to the console, with appropriate labels so that you can read it.
+1. **Look up coordinates (`place` feed):**
+   - Query the `place` feed type with a town, zip code (such as `19426` for Collegeville), or airport code.
+   - Parse the JSON and extract `lat` and `long`. If the response is an array, use the first element (or whichever matching entry you prefer).
+2. **Find the nearest weather station (`stationlist` feed):**
+   - Pass those `lat` and `long` values to the `stationlist` feed type.
+   - Scan the returned station array to find the station with the smallest `distance` value, and save its `station_id`.
+3. **Fetch current observations (`obs` feed):**
+   - Query the `obs` feed type using that `station_id`.
+   - Print at least **4 weather fields** to the console with clear labels (for example, station name, temperature, wind, and sky conditions).
+4. **Handle errors cleanly:**
+   - Check HTTP status codes and guard against empty results or missing fields so the program prints a helpful message instead of crashing.
+   - If your API setup uses a key, read it from an environment variable and never commit it to Git.
 
 ## What to Turn In
 
-Submit your work in your GitHub Classroom repository for this lab (the clone link is on this page), with the final work on the `main` branch. Put these files in the repository:
+Submit your work on the `main` branch of your GitHub Classroom repository (use the clone link at the top of this page):
 
-1. Your node.js source code.
+1. Your Node.js source code.
 2. `package.json`.
-3. A `README.md` that explains how to install and run your work, with your name at the top.
+3. `README.md` with your name at the top, the location you tested, any API setup notes (no keys), and exact commands to install and run your program.
 
-Use the file names this page gives; otherwise name files clearly and use the same convention throughout. Do not include `node_modules`, build output, IDE or operating system files (such as `.idea`, `.vscode` or `.DS_Store`), old copies of your work, or any keys, tokens or passwords. Add a `.gitignore` so these stay out of the repository.
+Keep `node_modules`, build output, IDE or OS files (`.idea`, `.vscode`, `.DS_Store`), saved API responses, and API keys out of the repository with a `.gitignore`.
+
+## How It Is Graded
+
+The rubric below checks each of the three API steps, your four labeled output fields, error handling, code structure, and clean submission on time. Matching the Proficient column in every row earns full credit.
+
+## Self-Check
+
+Before you push your final commit, verify:
+
+- [ ] Step 1 reads `lat` and `long` from the `place` feed (handling an array response).
+- [ ] Step 2 passes those coordinates to `stationlist` and selects the station with the minimum `distance`.
+- [ ] Step 3 fetches `obs` for that `station_id` and prints at least 4 clearly labeled fields.
+- [ ] No `node_modules`, saved API responses, or keys are committed.
+- [ ] `README.md` includes your name and exact `npm install` / `node ...` run commands.
