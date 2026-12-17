@@ -6,6 +6,7 @@ title: "CS471: Web and Mobile Development - Clients and Servers"
 
 info:
   coursenum: CS471
+  purpose: "To see how HTTP works on the wire by building both a minimal HTTP client and a minimal HTTP server over raw TCP sockets in Python."
   githubclassroom:
     clonelink: "https://classroom.github.com/a/9dtX1zXH"
   points: 100
@@ -15,238 +16,264 @@ info:
     description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
     rubric:
       - description: "Client plan and start"
-        one: "No plan and no client code"
-        two: "A plan or part of the client (for example the socket connects) but no request is sent"
-        three: "The client connects and sends the GET request, with a plan for reading and printing the response"
+        one: "No plan and no client code."
+        two: "A plan or partial client (for example, the socket connects), but no request is sent."
+        three: "The client connects and sends a GET request, with a plan for reading and printing the response."
       - description: "Server plan and start"
-        one: "No plan and no server code"
-        two: "A plan, or a server that binds a port but does not answer"
-        three: "The server listens and accepts a connection, with a plan for parsing the request and sending the file"
+        one: "No plan and no server code."
+        two: "A plan, or a server that binds a port but does not answer."
+        three: "The server listens and accepts a connection, with a plan for parsing the request and sending the file."
       - description: "Questions for feedback"
-        one: "No questions or notes"
-        two: "A question or blocker is described, but not what you tried"
-        three: "Specific questions about what is hard, with what you already tried"
-      - description: "Submitted on time"
-        one: "Not submitted by the first-draft due date"
-        two: "Submitted after the due date but before the final due date"
-        three: "Submitted by the first-draft due date"
-      - description: "Documentation"
-        one: "No README and no comments"
-        two: "A short README or some comments, but no notes on how to run it or what is not done yet"
-        three: "A README that says how to run the draft and what is done and not done, with comments at the non-trivial points"
+        one: "No questions or notes."
+        two: "A question or blocker is described, but not what you tried."
+        three: "Specific questions about what is hard, along with what you already tried."
+      - description: "On time"
+        one: "Not submitted by the first-draft due date."
+        two: "Submitted after the first-draft due date but before the final due date."
+        three: "Submitted by the first-draft due date."
+      - description: "Documented"
+        one: "No README and no comments."
+        two: "A short README or some comments, without notes on how to run the draft or what remains."
+        three: "A README explaining how to run the draft and what is done or remaining, with comments at non-trivial points."
       - description: "Files and organization"
-        one: "Files are missing or dumped in one folder, or generated files are committed (for example node_modules)"
-        two: "The needed files are present, but the layout is unclear or one extra item is committed"
-        three: "The client file, the server file and a README, in a clear layout, with no dependency folders, build output or secrets"
-      - description: "Naming"
-        one: "Names are unclear, or ignore the names the assignment specifies"
-        two: "Some names are descriptive and consistent; others are not"
-        three: "Uses every name the assignment specifies; everything else follows a consistent convention of your choosing; commit messages say what changed"
+        one: "Files are missing or dumped together, or generated files are committed."
+        two: "Required files are present, but the layout is unclear or one extra file is committed."
+        three: "Client file, server file, and README in a clear layout, with no generated files, build output, or secrets."
+      - description: "Properly named"
+        one: "Names are unclear or ignore names this page specifies."
+        two: "Some names are descriptive and consistent; others are not."
+        three: "Uses every name this page specifies, follows one consistent convention of your choosing elsewhere, and uses clear commit messages."
   rubric:
     - weight: 8
       description: "HTTP client: sends a well-formed GET request"
-      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
-      beginning: "Attempted, but the basic case does not work. What should happen: the client sends the request line (GET path HTTP/1.1), a Host header and a blank line to the server named on the command line, on port 80 or a port you pass"
-      progressing: "Meets the basic case: the client sends the request line (GET path HTTP/1.1), a Host header and a blank line to the server named on the command line, on port 80 or a port you pass. An edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Meets the basic case and the edge cases: the client sends the request line (GET path HTTP/1.1), a Host header and a blank line to the server named on the command line, on port 80 or a port you pass. Bad input, empty results and error responses do not crash it"
+      preemerging: "Missing, or the client crashes before sending a request."
+      beginning: "Connects to a socket, but the request line, Host header, or trailing blank line is malformed."
+      progressing: "Sends GET path HTTP/1.1, Host header, and blank line to the host on the command line (port 80 or optional port), but mishandles missing or bad arguments."
+      proficient: "Sends GET path HTTP/1.1, Host header, and blank line to the command-line host (port 80 by default, optional custom port) and handles bad arguments cleanly."
     - weight: 6
       description: "HTTP client: reads the entire response"
-      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
-      beginning: "Attempted, but the basic case does not work. What should happen: the client reads from the socket until the server closes it and holds the whole response"
-      progressing: "Meets the basic case: the client reads from the socket until the server closes it and holds the whole response. An edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Meets the basic case and the edge cases: the client reads from the socket until the server closes it and holds the whole response. Bad input, empty results and error responses do not crash it"
+      preemerging: "Missing, or crashes while reading from the socket."
+      beginning: "Reads only one chunk or stops before the server closes the connection."
+      progressing: "Reads until the server closes the connection, but mishandles empty responses or decoding errors."
+      proficient: "Reads all chunks until the server closes the connection and handles empty or error responses without crashing."
     - weight: 8
       description: "HTTP client: prints headers and body"
-      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
-      beginning: "Attempted, but the basic case does not work. What should happen: the client prints each header and its value separately, then the body after the first blank line"
-      progressing: "Meets the basic case: the client prints each header and its value separately, then the body after the first blank line. An edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Meets the basic case and the edge cases: the client prints each header and its value separately, then the body after the first blank line. Bad input, empty results and error responses do not crash it"
+      preemerging: "Missing, or prints nothing."
+      beginning: "Prints raw text without separating headers from the body."
+      progressing: "Separates headers from the body at the first blank line, but misparses header values containing colons or skips the status line."
+      proficient: "Prints each header key and value clearly, then prints the full body after the first blank line, including error responses."
     - weight: 8
       description: "HTTP server: listens and accepts connections"
-      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
-      beginning: "Attempted, but the basic case does not work. What should happen: the server binds to a port above 1023 and accepts one connection after another"
-      progressing: "Meets the basic case: the server binds to a port above 1023 and accepts one connection after another. An edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Meets the basic case and the edge cases: the server binds to a port above 1023 and accepts one connection after another. Bad input, empty results and error responses do not crash it"
+      preemerging: "Missing, or fails to bind and listen."
+      beginning: "Binds a port above 1023, but exits after one request or fails to accept connections."
+      progressing: "Listens on a port above 1023 and serves sequential requests, but crashes on unexpected disconnects."
+      proficient: "Listens on a port above 1023, serves connections one after another, and recovers cleanly from client disconnects."
     - weight: 6
       description: "HTTP server: parses the request"
-      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
-      beginning: "Attempted, but the basic case does not work. What should happen: the server reads the request headers and takes the second token of the first line as the file path"
-      progressing: "Meets the basic case: the server reads the request headers and takes the second token of the first line as the file path. An edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Meets the basic case and the edge cases: the server reads the request headers and takes the second token of the first line as the file path. Bad input, empty results and error responses do not crash it"
+      preemerging: "Missing, or does not read the incoming request."
+      beginning: "Reads bytes from the client, but does not extract the requested path from the request line."
+      progressing: "Extracts the second token of the request line as the file path, but crashes on empty or malformed requests."
+      proficient: "Reads the request headers, extracts the path from the request line, and handles empty or malformed requests without crashing."
     - weight: 10
       description: "HTTP server: sends a proper response"
-      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
-      beginning: "Attempted, but the basic case does not work. What should happen: the server opens the requested file and returns HTTP/1.1 200 OK, a correct Content-Length header, a blank line and the file data"
-      progressing: "Meets the basic case: the server opens the requested file and returns HTTP/1.1 200 OK, a correct Content-Length header, a blank line and the file data. An edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Meets the basic case and the edge cases: the server opens the requested file and returns HTTP/1.1 200 OK, a correct Content-Length header, a blank line and the file data. Bad input, empty results and error responses do not crash it"
+      preemerging: "Missing, or never sends an HTTP response."
+      beginning: "Sends file data or headers, but omits HTTP/1.1 200 OK, Content-Length, or the blank line."
+      progressing: "Returns HTTP/1.1 200 OK, Content-Length, a blank line, and the file bytes for an existing file, but crashes when a file is missing."
+      proficient: "Returns HTTP/1.1 200 OK, an accurate Content-Length header, a blank line, and the file bytes, and returns a clean error response (such as 404) when a file is missing."
     - weight: 6
-      description: "Testing: client against browser and against your server"
-      preemerging: "Missing, or the program crashes or does not start before reaching this requirement"
-      beginning: "Attempted, but the basic case does not work. What should happen: the client works against a known web server and your server, and a browser loads your server at localhost"
-      progressing: "Meets the basic case: the client works against a known web server and your server, and a browser loads your server at localhost. An edge case (bad input, an empty result or an error response) is mishandled or untested"
-      proficient: "Meets the basic case and the edge cases: the client works against a known web server and your server, and a browser loads your server at localhost. Bad input, empty results and error responses do not crash it"
+      description: "Testing: client against a real server and your server"
+      preemerging: "No evidence of testing."
+      beginning: "Tested against only one target (only a public server or only localhost)."
+      progressing: "Tested against both a known server and your own server, but browser testing or commands are missing from the README."
+      proficient: "Client works against both a known web server and your own server, a browser loads your server at localhost, and the README shows how to run each test."
     - weight: 6
       description: "Written answer: securing the server"
-      preemerging: "No answer to the bolded question about preventing the server from reading any path"
-      beginning: "An answer is given, but it does not name a concrete risk or fix"
-      progressing: "The answer names the risk (any file on the computer can be read) and one fix, without saying how it would be done"
-      proficient: "The answer names the risk and a concrete fix (for example restrict requests to one folder and reject paths with ..), and says how you would test it"
+      preemerging: "No answer to the security question in the README."
+      beginning: "Answers the question, but does not name a concrete risk or fix."
+      progressing: "Names the risk (any readable file on the machine can be served) and one fix, without explaining how to implement or test it."
+      proficient: "Names the path-traversal risk, gives a concrete fix (for example, confining paths to one folder and rejecting ..), and explains how to test it."
     - weight: 6
-      description: "Code quality: structure and style guide"
-      preemerging: "The code is one tangled block, or it departs sharply from the course style guide throughout"
-      beginning: "The code runs, but long functions, repeated code or unclear structure make it hard to read, and the style guide is missed in several places"
-      progressing: "The code is split into sensible functions or modules and mostly follows the style guide, with a few slips (for example a long function or inconsistent indentation)"
-      proficient: "The code is split into short, single-purpose functions or modules, has no repeated blocks, and follows the style guide throughout"
+      description: "Code quality: structure and style"
+      preemerging: "One tangled block of code that ignores readability and formatting."
+      beginning: "Runs, but long functions, repeated code, or inconsistent formatting make it hard to read."
+      progressing: "Split into sensible functions with mostly consistent formatting and a few minor slips."
+      proficient: "Split into short, single-purpose functions with no duplicated blocks and consistent formatting throughout."
     - weight: 10
-      description: "Use of first-draft feedback"
-      preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
-      beginning: "The feedback is mentioned, but the revision changes little."
-      progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
-      proficient: "The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why."
+      description: "Revision from the first draft"
+      preemerging: "No sign that first-draft feedback was read, and the submission does not mention it."
+      beginning: "Mentions the feedback, but the final code changes little."
+      progressing: "Revises the code based on feedback and includes a short note on what changed."
+      proficient: "Responds to first-draft feedback throughout and includes a short reflection in the README on what changed, what did not, and why."
     - weight: 4
-      description: "Submitted on time"
-      preemerging: "Not submitted, or submitted after the deliverable closed (10 days after the due date, and never during finals week)"
-      beginning: "Submitted 6 to 10 days after the due date, so 60% to 100% of the late penalty applies"
-      progressing: "Submitted 1 to 5 days after the due date, with the 10% per day late penalty applied"
-      proficient: "Submitted by the due date, with the final commit and the submission both timestamped on or before it"
+      description: "On time"
+      preemerging: "Not submitted before the assignment locks (10 days after the due date, or the last day of class)."
+      beginning: "Submitted two or more days late, before the lock."
+      progressing: "Submitted up to one day late."
+      proficient: "Submitted by 11:59 PM Eastern on the due date, with final commit and submission both on time."
     - weight: 4
       description: "Submission logistics"
-      preemerging: "Nothing arrives in the required place, or the repository or link cannot be opened by the grader"
-      beginning: "Submitted, but with a logistics error such as the wrong repository, work left on a side branch, more than one competing submission, or a broken link in the README"
-      progressing: "Submitted correctly in your GitHub Classroom repository for this assignment (the assignment's clone link), with the final work on the main branch, with one small slip (for example one link that needs fixing)"
-      proficient: "Submitted once, correctly, in your GitHub Classroom repository for this assignment (the assignment's clone link), with the final work on the main branch; every required link opens without asking for a login, and nothing is left on a side branch"
+      preemerging: "Nothing arrives in GitHub Classroom, or the grader cannot open the repository."
+      beginning: "Wrong repository, work left on a side branch, or broken links in the README."
+      progressing: "Submitted on main in your GitHub Classroom repository, with one minor link or setup slip."
+      proficient: "Submitted once on main in your GitHub Classroom repository (from the clone link on this page), with all links working."
     - weight: 5
-      description: "Documentation"
-      preemerging: "No README and no comments"
-      beginning: "A README exists but is a template or a single line, and comments are missing or restate the code line by line"
-      progressing: "The README covers what the client and server do, the answer to the bolded question and the commands to run each, but leaves out how to install and run it; comments explain most non-trivial code"
-      proficient: "The README covers what the client and server do, the answer to the bolded question and the commands to run each, and gives the exact commands to install and run; comments and docstrings explain every non-trivial function and decision"
+      description: "Documented"
+      preemerging: "No README and no comments."
+      beginning: "Template or one-line README, with missing or unhelpful comments."
+      progressing: "README explains what the client and server do and answers the security question, but omits exact run commands; most non-trivial code is commented."
+      proficient: "README has your name at the top, explains how to run both programs, answers the security question, and includes your first-draft reflection; comments explain every non-trivial function."
     - weight: 4
       description: "All required files included"
-      preemerging: "Most required files are missing, or the submission does not open"
-      beginning: "Several required files are missing or will not open"
-      progressing: "One required file is missing or will not open"
-      proficient: "Every required file is present and opens: the client program, the server program, and the README with its answers"
+      preemerging: "Most required files are missing or will not open."
+      beginning: "Several required files are missing."
+      progressing: "One required file is missing."
+      proficient: "Client program, server program, and README.md are all present and open cleanly."
     - weight: 3
       description: "Nothing extraneous"
-      preemerging: "The submission is full of generated or private material (dependency folders, build output, IDE or OS files, keys or passwords)"
-      beginning: "Several unneeded items are committed, such as a dependency folder, IDE or OS files, or old copies of the work"
-      progressing: "One unneeded item is committed (for example a stray file or a duplicate copy)"
-      proficient: "Only needed files are committed: no dependency folders (node_modules), no build output, no IDE or OS files, no old or duplicate copies, and no keys, tokens or passwords (including saved server output)"
+      preemerging: "Repository contains generated folders, IDE files, or secrets."
+      beginning: "Several unneeded files are committed (such as IDE configs, OS files, or old copies)."
+      progressing: "One stray or duplicate file is committed."
+      proficient: "Only needed files are committed: no build output, IDE or OS files, duplicate copies, saved server output, or secrets."
     - weight: 3
-      description: "Organization"
-      preemerging: "Files are dumped in one folder with no structure, or cannot be told apart"
-      beginning: "Some structure exists, but related files are scattered or formatting varies from file to file"
-      progressing: "A clear folder layout with one or two inconsistencies"
-      proficient: "A clear, logical folder layout, with source, documentation and supporting files in separate, predictable places, and consistent formatting throughout"
+      description: "Well organized"
+      preemerging: "Files are dumped together with no clear structure."
+      beginning: "Some structure exists, but related files are scattered or formatting varies."
+      progressing: "Clear layout with one or two inconsistencies."
+      proficient: "Logical folder layout with source, documentation, and test files in predictable places and consistent formatting."
     - weight: 3
-      description: "Naming"
-      preemerging: "Names ignore what the assignment specifies and follow no consistent convention"
-      beginning: "Many files, functions or variables have unclear or inconsistent names (for example x, temp, final2), or names the assignment specifies are not used"
-      progressing: "Uses the names the assignment specifies, and a mostly consistent convention elsewhere; one or two names are unclear or inconsistent"
-      proficient: "Uses every name the assignment specifies; everything else follows a reasonable convention of your choosing, applied consistently, with names that say what each file, function and variable is for. No particular convention is required"
+      description: "Properly named"
+      preemerging: "Names ignore what this page specifies and follow no consistent convention."
+      beginning: "Several files, functions, or variables have unclear or inconsistent names (such as x, temp, final2)."
+      progressing: "Uses every name this page specifies and a mostly consistent convention elsewhere, with one or two unclear names."
+      proficient: "Uses every name this page specifies; everything else follows one consistent, descriptive convention of your choosing."
+
 tags:
   - http
-  
+
 ---
 
-In this assignment, you will write an HTTP client and a server.
+## What to Do
 
-## Part 1: HTTP Client
-Using network sockets, write a program that accepts a command-line argument representing the web server to connect to. You can send an HTTP request to a given server over port 80 (you may use another command line argument for the port, if custom ports are desired).  You should send the following over your socket:
+Every web browser and web server speaks HTTP over a TCP socket. In this assignment, you build both sides in Python so you can see every byte of an HTTP exchange.
 
-```
-GET /index.html HTTP/1.1\r\n
-Host: www.google.com\r\n
-\r\n
-```
+Because this is our first programming assignment, the starter snippets below walk you through the socket setup. You will submit a **first draft** first (client connecting and sending GET, server binding and accepting, plus your questions in the README), then revise for the final submission.
 
-The following python program will get you started:
+### Part 1: HTTP Client
 
-```python
-import socket
+1. Accept the target host as a command-line argument (and optionally a port, defaulting to `80`, and a URL path, defaulting to `/`).
+2. Open a TCP socket and send a well-formed HTTP/1.1 GET request ending with a blank line (`\r\n\r\n`):
 
-def connect(host, port, url):
-    conn = socket.socket(socket.AF_INET, socket.SOCK_STREAM) # SOCK_STREAM is a TCP connection over AF_INET, which is IP: TCP/IP
-    conn.connect((host, port))
-    connstr = "GET " + url + " HTTP/1.1\r\n"
-    conn.send(connstr.encode())
-    hoststr = "Host: " + host + "\r\n"
-    conn.send(hoststr.encode())
-    conn.send("\r\n".encode()) # blank line
-    
-    return conn # so we can read the response later
-```
+   ```text
+   GET /index.html HTTP/1.1\r\n
+   Host: www.example.com\r\n
+   \r\n
+   ```
 
-Then, read the entire result and display it on the screen.  To do this, you can read the result from the `conn` object as follows:
+   Use this starter function to connect and send the request:
 
-```python
-def read_response(conn):
-    data = ""
-    while True:
-        chunk = conn.recv(1024)
-        if not chunk: 
-            break
-        data += chunk.decode("utf-8")
-        
-    return data
-```
+   ```python
+   import socket
 
-Test your client by connecting to a known webserver and verify that you receive a response.  Print out each header and value via `data.split()`, which returns an array of lines of text in the response.  If `len(line.strip()) == 0`, you know you've reached a blank line.  Until then, you can split the line on the `:` character to separate the key from the value of each line of the header.  Print those separately, and then print the entire body when you have run out of header lines (in other words, after reaching the first blank line!).
+   def connect(host, port, url):
+       conn = socket.socket(socket.AF_INET, socket.SOCK_STREAM)  # TCP over IPv4
+       conn.connect((host, port))
+       connstr = "GET " + url + " HTTP/1.1\r\n"
+       conn.send(connstr.encode())
+       hoststr = "Host: " + host + "\r\n"
+       conn.send(hoststr.encode())
+       conn.send("Connection: close\r\n".encode())
+       conn.send("\r\n".encode())  # blank line ends headers
 
-## Part 2: HTTP Server
-Similarly, write an HTTP server that listens on a port (non-administrators can't listen on ports below 1024, so you might try port 8080 or something similar).  
+       return conn  # caller reads the response
+   ```
 
-To do this, you will first listen on a web port, as follows:
+3. Read the entire response until the server closes the connection:
 
-```python
-def server(port):
-    host = "0.0.0.0" # ourselves
-    sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    sock.bind((host, port))
-    sock.listen()
-    
-    while True: # accept one connection after another; do new requests have to wait while we process each one?
-        conn, addr = sock.accept()
-        data = ""
-        while True:
-            chunk = conn.recv(1024)
-            if not chunk:
-                break
-            data += chunk.decode("utf-8")
-            
-        # Process the request here
-```
+   ```python
+   def read_response(conn):
+       data = ""
+       while True:
+           chunk = conn.recv(1024)
+           if not chunk:
+               break
+           data += chunk.decode("utf-8", errors="replace")
 
-When you get a request, again read the headers.  You can split the first line of the request by space, and you know that the second token will be the URL (see our HTTP request format above!).  That's going to be a file path on your computer.  You can open that file, read it, and send back the response as a properly formatted HTTP response message.
+       return data
+   ```
 
-To read a file in python, you can do the following:
+4. Parse and print the response:
+   - Split the response into lines (for example with `data.splitlines()`).
+   - Print the status line, then each header line split on the first `:` (`line.split(":", 1)`) so the header name and value print separately.
+   - When `len(line.strip()) == 0`, you have reached the blank line separating headers from the body. Print everything after that line as the response body.
+5. Test your client against a public HTTP server (such as `example.com` on port `80`) and verify you see both headers and body.
 
-```python
-f = open(filename, "r")
-for line in f:
-  print(line)
-```  
+### Part 2: HTTP Server
 
-To send an HTTP response header `HTTP/1.1 200 OK` followed by a `Content-Length` header indicating the number of bytes in the file we read, followed by the file data itself, over a TCP connection, you can do this:
+1. Bind a TCP socket on a port above `1023` (such as `8080` - non-administrators cannot bind ports below `1024`) and accept connections in a loop:
 
-```python
-headers = "HTTP/1.1 200 OK\r\nContent-Length: " + str(len(response_data)) + "\r\n\r\n"
-conn.sendall(headers)
-conn.sendall(response_data)
-conn.sendall("\r\n")
-```
+   ```python
+   def server(port):
+       host = "0.0.0.0"
+       sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+       sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+       sock.bind((host, port))
+       sock.listen()
 
-Test your server by running a web browser and accessing `http://localhost:<your port number>`.  In addition, test your client against your server (run the server first, then run the client!).
+       while True:  # accept one connection after another; do new requests have to wait while we process each one?
+           conn, addr = sock.accept()
+           data = conn.recv(4096).decode("utf-8", errors="replace")
+           # Process the request and send a response here
+           conn.close()
+   ```
 
-Note: please terminate the server as soon as you are finished with it.  We did not take action to secure this server and so it should not run on a computer that is connected to the Internet without a firewall blocking incoming connections!  For example, it will happily read any file path on your computer given as the HTTP request URL.  What might we do to prevent this?
+2. Parse the incoming request:
+   - Split the first line by spaces. The second token is the requested path (for example `/index.html`).
+   - Map that path to a local file, open it, and read its contents:
+
+   ```python
+   with open(filename, "r", encoding="utf-8") as f:
+       response_data = f.read()
+   ```
+
+3. Send a valid HTTP/1.1 response with `HTTP/1.1 200 OK`, a `Content-Length` header giving the byte length of the body, a blank line, and the body itself (return a clean `404 Not Found` if the file does not exist):
+
+   ```python
+   body_bytes = response_data.encode("utf-8")
+   headers = "HTTP/1.1 200 OK\r\nContent-Length: " + str(len(body_bytes)) + "\r\n\r\n"
+   conn.sendall(headers.encode("utf-8"))
+   conn.sendall(body_bytes)
+   ```
+
+4. Test your server two ways:
+   - Open `http://localhost:<your-port>/<your-file>` in a web browser.
+   - Run your Part 1 HTTP client against `localhost` and `<your-port>` (start the server first, then run the client in a second terminal).
+
+### Part 3: Security Question
+
+Stop your server as soon as you finish testing. We did not secure it, so it should never run on a machine reachable from the Internet without a firewall. Right now, it will happily read any file path on your computer given in the request URL.
+
+In your `README.md`, answer this question: **What might we do to prevent this?** Name the risk, describe a concrete fix, and explain how you would test that your fix works.
 
 ## What to Turn In
 
-Submit your work in your GitHub Classroom repository for this assignment (the clone link is on this page), with the final work on the `main` branch. Put these files in the repository:
+Submit your work on the `main` branch of your GitHub Classroom repository (use the clone link at the top of this page):
 
 1. Your HTTP client program (Python).
 2. Your HTTP server program (Python).
-3. A `README.md` that explains how to install and run your work, with your name at the top.
+3. A `README.md` with your name at the top, exact commands to run both programs, your answer to the Part 3 security question, and (for the final draft) a short note on how you used your first-draft feedback.
 
-Use the file names this page gives; otherwise name files clearly and use the same convention throughout. Do not include `node_modules`, build output, IDE or operating system files (such as `.idea`, `.vscode` or `.DS_Store`), old copies of your work, or any keys, tokens or passwords. Add a `.gitignore` so these stay out of the repository.
+Use clear, consistent filenames of your choosing. Do not commit build output, IDE or OS files (`.idea`, `.vscode`, `.DS_Store`), saved server output, or secrets. Add a `.gitignore` so those stay out of the repo.
+
+## How It Is Graded
+
+Your first draft is graded on the 1-to-3 first-draft rubric below. Your final submission is graded on the 100-point rubric below, including how you revised your work from first-draft feedback. Matching the Proficient column in every row earns full credit.
+
+## Self-Check
+
+Before you push your final commit, verify:
+
+- [ ] Your client fetches a page from a known web server and prints headers separately from the body.
+- [ ] Your server serves a local file to both a browser (`http://localhost:<port>/...`) and your own client.
+- [ ] Requesting a missing file returns a clean error response instead of crashing the server.
+- [ ] `README.md` has your name, run commands, your answer to the security question, and your first-draft revision note.
+- [ ] `git status` is clean and no IDE, OS, or stray output files are committed.
