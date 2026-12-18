@@ -47,7 +47,7 @@ Read through this callback-based MySQL example:
 
 <details><summary>Speaker notes</summary>
 
-Let teams predict what happens with process.exit() at the bottom before telling them: the main script finishes registering callbacks and calls process.exit() before the database even replies. That is the core mental shift of Node.js.
+Let teams predict the result before running anything, then run it. Ask them to describe in words what the program had finished doing when each callback ran.
 
 </details>
 
@@ -70,7 +70,7 @@ Now compare the same workflow rewritten with Promises:
 
 <details><summary>Speaker notes</summary>
 
-Returning a Promise inside a .then() callback passes that Promise to the next .then() in the chain, flattening the pyramid of doom into a vertical pipeline with one shared error handler at the end.
+Ask what the next step in the chain receives from this line. Follow-up: where does an error from any step end up?
 
 </details>
 
@@ -93,6 +93,6 @@ Finally, compare the same task written with `async`/`await`:
 
 <details><summary>Speaker notes</summary>
 
-Async/await reads top-to-bottom like synchronous code and works with standard try/catch, which makes it much easier to read. The catch is that awaiting independent calls one by one serializes them unless you pair them with Promise.all, and you can only use await inside an async function.
+Ask teams to list one advantage and one disadvantage each, then compare. Follow-up: what happens when two awaited calls do not depend on each other?
 
 </details>
