@@ -50,7 +50,7 @@ Inspect the files in this static PWA example:
 
 <details><summary>Speaker notes</summary>
 
-Point students to document.querySelector / innerHTML for dynamic DOM updates, CSS grid (repeat(auto-fit, ...)) for responsive cards, and self.addEventListener('fetch', ...) inside the service worker.
+Let students find the answers in the example files. If a team is stuck, ask which file they would open to see how a card is built, and which file registers the service worker.
 
 </details>
 
@@ -86,6 +86,6 @@ Now compare the static version with a dynamic PWA client and its backend server:
 
 <details><summary>Speaker notes</summary>
 
-The courses array moved from hardcoded client JS onto the Express server. Question 3 sets up our Caches activity: cache-first is fast and offline-friendly but serves stale data; network-first stays fresh when online and falls back to the cache offline.
+Ask teams where the data comes from now, and what the service worker does when the network is unavailable. Question 3 sets up our Caches activity.
 
 </details>
