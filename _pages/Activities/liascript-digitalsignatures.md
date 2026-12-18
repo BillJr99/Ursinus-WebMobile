@@ -27,7 +27,7 @@ Materials are adapted from CS Unplugged (https://classic.csunplugged.org/public-
 
 ## Model 1: Public-Key Cryptography
 
-![Public Key Map from CSUnplugged](https://raw.githubusercontent.com/BillJr99/Ursinus-WebMobile/gh-pages/_pages/images/activity-digitalsignatures/csunplugged-public-map.png)
+![Public Key Map from CSUnplugged](https://raw.githubusercontent.com/BillJr99/Ursinus-WebMobile/gh-pages/images/activity-digitalsignatures/csunplugged-public-map.png)
 
 **Do:** Work in pairs:
 
@@ -35,7 +35,7 @@ Materials are adapted from CS Unplugged (https://classic.csunplugged.org/public-
 2. Fill the nodes of the public map with integers that add up to your secret value.
 3. Replace each node's number with the sum of itself plus the original values of all adjacent neighbor nodes.
 4. Hand the resulting graph to your partner.
-5. Your partner (and only your partner) opens [Private Map 1](https://raw.githubusercontent.com/BillJr99/Ursinus-WebMobile/gh-pages/_pages/images/activity-digitalsignatures/csunplugged-private-map.png), which highlights the dominating set of nodes whose values add directly back to your secret!
+5. Your partner (and only your partner) opens [Private Map 1](https://raw.githubusercontent.com/BillJr99/Ursinus-WebMobile/gh-pages/images/activity-digitalsignatures/csunplugged-private-map.png), which highlights the dominating set of nodes whose values add directly back to your secret!
 
 **Discuss:**
 
@@ -51,9 +51,9 @@ The private map is a perfect dominating set: every node in the graph is either i
 
 ## Model 2: Digital Signatures
 
-![Public Key Map 2 from CSUnplugged](https://raw.githubusercontent.com/BillJr99/Ursinus-WebMobile/gh-pages/_pages/images/activity-digitalsignatures/csunplugged-public-map2.png)
+![Public Key Map 2 from CSUnplugged](https://raw.githubusercontent.com/BillJr99/Ursinus-WebMobile/gh-pages/images/activity-digitalsignatures/csunplugged-public-map2.png)
 
-([Private Map 2](https://raw.githubusercontent.com/BillJr99/Ursinus-WebMobile/gh-pages/_pages/images/activity-digitalsignatures/csunplugged-private-map2.png))
+([Private Map 2](https://raw.githubusercontent.com/BillJr99/Ursinus-WebMobile/gh-pages/images/activity-digitalsignatures/csunplugged-private-map2.png))
 
 **Discuss:**
 

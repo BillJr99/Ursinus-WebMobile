@@ -52,7 +52,7 @@ Give teams three to four minutes to dissect the URL. Point out that a browser ad
 
 ## Model 2: RESTful Exchanges
 
-![A RESTful Exchange Diagram](https://raw.githubusercontent.com/BillJr99/Ursinus-WebMobile/gh-pages/_pages/images/restfulexchange.png)
+![A RESTful Exchange Diagram](https://raw.githubusercontent.com/BillJr99/Ursinus-WebMobile/gh-pages/images/restfulexchange.png)
 
 A client sends an HTTP request to a service endpoint, receives a JSON payload, and extracts the fields it needs.
 

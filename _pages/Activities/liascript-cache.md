@@ -27,7 +27,7 @@ This ties directly back to our PWA activity question: what happens when server d
 
 ## Model 1: Checking Modification Dates with HTTP `HEAD`
 
-![HTTP HEAD Example](https://raw.githubusercontent.com/BillJr99/Ursinus-WebMobile/gh-pages/_pages/images/activity-cache/httphead.png)
+![HTTP HEAD Example](https://raw.githubusercontent.com/BillJr99/Ursinus-WebMobile/gh-pages/images/activity-cache/httphead.png)
 
 An HTTP `HEAD` request asks the server for the response headers only - no response body.
 

@@ -152,12 +152,12 @@ Square brackets mean you must index into the array (for example [0]) before acce
 
 Look at how Postman, MongoDB, and `curl` interact with an Express + Mongoose RESTful service:
 
-![Posting with form parameters](https://raw.githubusercontent.com/BillJr99/Ursinus-WebMobile/gh-pages/_pages/images/examples/restfulserviceexample/postman-restserviceexample.png)
-![Posting with application/json Content-Type](https://raw.githubusercontent.com/BillJr99/Ursinus-WebMobile/gh-pages/_pages/images/examples/restfulserviceexample/postman-restserviceexample-contenttype-applicationjson.png)
-![A GET request](https://raw.githubusercontent.com/BillJr99/Ursinus-WebMobile/gh-pages/_pages/images/examples/restfulserviceexample/postman-restserviceexample-get.png)
-![The data store after posting data](https://raw.githubusercontent.com/BillJr99/Ursinus-WebMobile/gh-pages/_pages/images/examples/restfulserviceexample/mongodb-restserviceexample.png)
-![Posting with cURL from the console](https://raw.githubusercontent.com/BillJr99/Ursinus-WebMobile/gh-pages/_pages/images/examples/restfulserviceexample/curl-restserviceexample.png)
-![Performing an update with cURL](https://raw.githubusercontent.com/BillJr99/Ursinus-WebMobile/gh-pages/_pages/images/examples/restfulserviceexample/curl-restserviceexample-postputget.png)
+![Posting with form parameters](https://raw.githubusercontent.com/BillJr99/Ursinus-WebMobile/gh-pages/images/examples/restfulserviceexample/postman-restserviceexample.png)
+![Posting with application/json Content-Type](https://raw.githubusercontent.com/BillJr99/Ursinus-WebMobile/gh-pages/images/examples/restfulserviceexample/postman-restserviceexample-contenttype-applicationjson.png)
+![A GET request](https://raw.githubusercontent.com/BillJr99/Ursinus-WebMobile/gh-pages/images/examples/restfulserviceexample/postman-restserviceexample-get.png)
+![The data store after posting data](https://raw.githubusercontent.com/BillJr99/Ursinus-WebMobile/gh-pages/images/examples/restfulserviceexample/mongodb-restserviceexample.png)
+![Posting with cURL from the console](https://raw.githubusercontent.com/BillJr99/Ursinus-WebMobile/gh-pages/images/examples/restfulserviceexample/curl-restserviceexample.png)
+![Performing an update with cURL](https://raw.githubusercontent.com/BillJr99/Ursinus-WebMobile/gh-pages/images/examples/restfulserviceexample/curl-restserviceexample-postputget.png)
 
 <iframe src="https://www.billmongan.com/Ursinus-WebMobile/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-WebMobile%2Fgh-pages%2Ffiles%2Freplit%2FRESTfulServiceExample.zip&title=RESTfulServiceExample"
   height="600px"

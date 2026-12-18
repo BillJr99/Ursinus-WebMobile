@@ -27,7 +27,7 @@ This short activity prepares students for the GraphQL lab. Adapted from the Digi
 
 ## Model 1: Running a GraphQL Query
 
-![GraphQL Query Window](https://raw.githubusercontent.com/BillJr99/Ursinus-WebMobile/gh-pages/_pages/images/activity-graphql/graphql.png)
+![GraphQL Query Window](https://raw.githubusercontent.com/BillJr99/Ursinus-WebMobile/gh-pages/images/activity-graphql/graphql.png)
 
 Here is a query asking only for each user's `age` and `name`:
 
