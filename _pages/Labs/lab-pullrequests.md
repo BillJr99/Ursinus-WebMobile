@@ -122,7 +122,7 @@ Keep `node_modules`, build output, IDE or OS files (`.idea`, `.vscode`, `.DS_Sto
 
 ## How It Is Graded
 
-The rubric below checks creating and sharing the repository, branching and committing changes, opening a well-described pull request, reviewing and merging, reversing roles with your partner, and documenting both links on time. Matching the Proficient column in every row earns full credit.
+The rubric below lists every item I check. Matching the Proficient column in every row earns full credit.
 
 ## Self-Check
 
