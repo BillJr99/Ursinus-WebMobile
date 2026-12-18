@@ -21,7 +21,7 @@ Relational databases split data across normalized tables linked by primary and f
 
 <details><summary>Speaker notes</summary>
 
-Before diving into SQL syntax, remind students that we already covered Node.js callbacks, Promises, and async/await for MySQL in the Node.js and Promises deck. Today focuses on relational modeling, JOINs, and query safety.
+Today focuses on relational modeling, JOINs, and query safety. The callback, Promise, and async/await versions of the MySQL program are in the Node.js and Promises deck.
 
 </details>
 
@@ -50,7 +50,7 @@ Look at the `People` table below and the Node.js MySQL client that queries it:
 
 <details><summary>Speaker notes</summary>
 
-Keep this quick since students saw MySQLExample in Week 3. Have them sketch the call graph so they see where SQL statements are issued and where results return.
+Give teams a few minutes. Ask each team to point to where a SQL statement is issued and where its result comes back.
 
 </details>
 
@@ -99,7 +99,7 @@ SELECT * FROM Enrollments
 
 <details><summary>Speaker notes</summary>
 
-Students should produce 4 rows (one per row in Enrollments) combining the matching Course and Person columns. For question 3, ask what happens if a course title changes or a student updates their name in a single flat table: you have to update every copy or risk inconsistent data.
+Walk the room while teams write the result table, and ask them to count rows and check each against the Enrollments table. For question 3, ask what they would have to change if one course title were corrected.
 
 </details>
 
@@ -116,7 +116,7 @@ Students should produce 4 rows (one per row in Enrollments) combining the matchi
 
 <details><summary>Speaker notes</summary>
 
-Never build SQL by concatenating user input strings. Parameterized queries (prepared statements) send the SQL template and the user values separately so the database treats input strictly as data, never executable SQL.
+Ask teams to read the comic aloud, then to say which part of the text is data and which part the database runs. Follow-up: what would have to be true for the database to treat the whole name as data?
 
 </details>
 
@@ -139,6 +139,6 @@ Inspect this Express + MySQL web service example:
 
 <details><summary>Speaker notes</summary>
 
-Point out how the Express route handler waits for the MySQL query result before calling res.json(...), and remind students to read database credentials from environment variables in their own Databases assignment.
+Follow-up questions: where does this service get its database password, and what should it do if it is missing?
 
 </details>
