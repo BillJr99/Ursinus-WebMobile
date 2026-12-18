@@ -21,7 +21,7 @@ Every web API exposes resources at URLs and operates on them with standard HTTP 
 
 <details><summary>Speaker notes</summary>
 
-Before we write our own services, let's read how existing ones are shaped. Today we start from a single public URL and a weather client example, and work out how nouns, HTTP verbs, and JSON fit together.
+Before we write our own services, we read how existing ones are shaped. We start from a single public URL and a weather client example, and work out how nouns, HTTP verbs, and JSON fit together.
 
 </details>
 
@@ -46,7 +46,7 @@ A RESTful URL names a **resource** (a noun) rather than an action (a verb). The 
 
 <details><summary>Speaker notes</summary>
 
-Give teams three to four minutes to dissect the URL. Point out that a browser address bar always issues a GET, and that REST treats the URL path as a hierarchy of nouns (user, then status, then ID) rather than something like /getTweet?id=.... Ask what would change if we wanted a different user's tweet versus a different tweet from the same user.
+Give teams three to four minutes to dissect the URL. Ask what a browser address bar always does when you press Enter. Follow-up: what would you change in the URL to read a different user's tweet?
 
 </details>
 
@@ -71,6 +71,6 @@ A client sends an HTTP request to a service endpoint, receives a JSON payload, a
 
 <details><summary>Speaker notes</summary>
 
-Walk through how the client fetches JSON and indexes into nested fields. Unix epoch seconds avoid time-zone ambiguity and make subtraction trivial: subtract sunrise from sunset to get total seconds of daylight, then divide by 3600 for hours, remainder by 60 for minutes, and remainder for seconds.
+Ask teams to sketch the arithmetic they need before they write code. Follow-up: what units do the two timestamps use?
 
 </details>
