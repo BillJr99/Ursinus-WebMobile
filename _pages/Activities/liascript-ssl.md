@@ -21,7 +21,7 @@ Plain HTTP sends every header, cookie, and password in clear text. SSL/TLS combi
 
 <details><summary>Speaker notes</summary>
 
-This builds directly on Digital Signatures. Students generate a self-signed cert in class, wire it to Express, and see firsthand why the browser warns them when no trusted CA signed the certificate.
+This builds directly on Digital Signatures. Remind students never to commit private_key.pem to Git. For question 3, ask what the browser would need to have in order to stay quiet.
 
 </details>
 
@@ -106,7 +106,7 @@ Image: Giaros ([CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/)).
 
 <details><summary>Speaker notes</summary>
 
-Anyone on the network could self-sign a certificate claiming to be your bank. A CA checks domain control (or organization identity) before signing, and browsers ship with a curated list of trusted root CAs to verify that signature chain.
+Ask who the browser trusts by default, and how it decides. Follow-up: what could a self-signed certificate claim about you?
 
 </details>
 
@@ -120,6 +120,6 @@ Read [SSL Certificates HOWTO: How It Works](https://tldp.org/HOWTO/SSL-Certifica
 
 <details><summary>Speaker notes</summary>
 
-Public-key crypto is computationally expensive, so TLS uses it only during the handshake to authenticate the server and establish a shared symmetric session key (such as AES-GCM), which then encrypts the actual HTTP traffic quickly.
+Ask teams to label which phase uses which kind of key, and to say why that split might be useful.
 
 </details>
