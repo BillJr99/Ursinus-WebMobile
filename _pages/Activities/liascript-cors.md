@@ -81,6 +81,6 @@ app.listen(80, function () {
 
 <details><summary>Speaker notes</summary>
 
-Highlight that CORS is enforced by the browser, not curl or Postman. That is why an API often works in curl and then fails in a browser page until CORS headers are added. Also point out next() in Express middleware: forgetting next() leaves the request hanging.
+Ask where the error appears: in the browser, or in the server log? Follow-up: if the same request works from a terminal tool, what does that tell you about who enforces CORS? Ask what you would expect to happen if a middleware function never continues to the next handler.
 
 </details>
