@@ -21,7 +21,7 @@ How can two people who do not trust each other flip a fair coin over the phone -
 
 <details><summary>Speaker notes</summary>
 
-Before we talk about OAuth, TLS, and digital signatures, let's feel the core problem of network security: establishing trust between parties who cannot see what the other side is doing.
+This activity introduces the core problem of network security before we reach OAuth, TLS, and digital signatures: establishing trust between parties who cannot see what the other side is doing.
 
 </details>
 
@@ -47,6 +47,6 @@ Imagine you flip the coin at your desk, and your partner calls "heads" or "tails
 
 <details><summary>Speaker notes</summary>
 
-Give pairs five minutes before hinting at the phone book's one-way lookup property: finding a phone number from a name is fast, while finding a name from a phone number (or last digit) is hard. One person picks a name with an even or odd phone number and announces only the phone number (or last digits); the partner guesses even or odd; then the first person reveals the name so the partner can verify it in the book. That is a physical hash commitment!
+Give pairs five minutes before offering any hint. Listen for whether their protocol stops the flipper from changing the answer after hearing the guess. Follow-up: what must the other person be able to check afterward, and how do they check it?
 
 </details>
