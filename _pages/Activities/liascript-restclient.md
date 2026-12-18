@@ -47,6 +47,6 @@ Read the walkthrough in [GitHub OAuth Login with Node.js](http://thecodebarbaria
 
 <details><summary>Speaker notes</summary>
 
-Focus discussion on question 2: a raw access token rotates every login, so it is not a permanent user ID. Instead, once you exchange the code for an access token, call GitHub's /user endpoint to read a stable provider user ID (such as id or login), map that stable ID to your own user record, and verify the token server-side rather than trusting a client-supplied username.
+Focus discussion on question 2. Ask whether the token itself could serve as a user ID, and what changes each time the same person logs in. Follow-up: what does your service need to check before trusting a username a client sends?
 
 </details>
