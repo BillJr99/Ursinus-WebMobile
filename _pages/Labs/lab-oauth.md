@@ -147,7 +147,7 @@ Never commit your Client ID, Client Secret, access tokens, `.env` files, or `nod
 
 ## How It Is Graded
 
-The rubric below checks the authorize redirect, `/oauth/redirect` code capture, `state` verification, token exchange, user-tied token storage, fetching user info, secret hygiene, and clean submission on time. Matching the Proficient column in every row earns full credit.
+The rubric below lists every item I check. Matching the Proficient column in every row earns full credit.
 
 ## Self-Check
 
