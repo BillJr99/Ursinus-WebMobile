@@ -170,7 +170,7 @@ No code files or extra documentation are required.
 
 ## How It Is Graded
 
-The rubric below lists every item I check: your survey answers, headshot, forum introduction, pseudonym choice, syllabus questions, Syllabus Quiz, and turning everything in cleanly and on time. Matching the Proficient column in every row earns full credit.
+The rubric below lists every item I check. Matching the Proficient column in every row earns full credit.
 
 ## Self-Check
 
