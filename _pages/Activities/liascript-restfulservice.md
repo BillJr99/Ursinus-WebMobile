@@ -56,7 +56,7 @@ jsonobj.forEach(function(obj) {
 
 <details><summary>Speaker notes</summary>
 
-Have students pretty-print the JSON before touching any code. Once they see that curly braces hold key-value objects and square brackets hold ordered arrays, the forEach loop makes immediate sense.
+Have students pretty-print the JSON before touching any code. Ask them to point to one object and one array in the output.
 
 </details>
 
@@ -109,7 +109,7 @@ Read this sample weather JSON payload:
 
 <details><summary>Speaker notes</summary>
 
-Students often miss that longitude appears under both display_location and observation_location. Highlight that the path starts at the root and steps through each enclosing key.
+Ask teams to compare answers: do any two groups disagree? Follow-up: what does every path start from?
 
 </details>
 
@@ -144,7 +144,7 @@ Now look at an array inside a JSON object:
 
 <details><summary>Speaker notes</summary>
 
-Square brackets mean you must index into the array (for example [0]) before accessing fields of the element object.
+Ask what the brackets in the data tell you about how many items there are, and what you must say to pick one.
 
 </details>
 
@@ -183,6 +183,6 @@ Look at how Postman, MongoDB, and `curl` interact with an Express + Mongoose RES
 
 <details><summary>Speaker notes</summary>
 
-Remind students never to commit a real MongoDB password to Git. For question 2, steer the discussion toward idempotency: repeating a PUT leaves the resource in the same state, whereas repeating a POST may create duplicate records. For question 3, nudge them toward modeling sale status as a property on the item (updated with PUT/PATCH) or a Sale resource.
+Remind students never to commit a real MongoDB password to Git. For question 2, ask what happens if you send the same request twice, for each verb. For question 3, ask what the resource is, and whether a sale is a thing or an action.
 
 </details>
