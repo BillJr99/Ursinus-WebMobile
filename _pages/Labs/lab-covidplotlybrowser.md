@@ -244,7 +244,7 @@ Keep `node_modules`, build output, IDE or OS files (`.idea`, `.vscode`, `.DS_Sto
 
 ## How It Is Graded
 
-The rubric below checks your Step 1 answers and extra animal, fetching and parsing the COVID JSON, building `xarr` and `yarr` with `yyyy-mm-dd` dates, rendering the plot in `plotly-div` with accurate labels, and clean submission on time. Extra credit items are optional. Matching the Proficient column in every row earns full credit.
+The rubric below lists every item I check. Extra credit items are optional. Matching the Proficient column in every row earns full credit.
 
 ## Self-Check
 
