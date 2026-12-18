@@ -21,7 +21,7 @@ Relational databases require fixed tables and schemas ahead of time. Document st
 
 <details><summary>Speaker notes</summary>
 
-This activity sets up the NoSQL assignment. Remind students that MongoDB stores BSON (binary JSON) documents, so records in the same collection do not have to share identical columns - which gives flexibility at the cost of less built-in relational enforcement.
+This activity sets up the NoSQL assignment. Remind students to read the connection string and password from environment variables, never from the code.
 
 </details>
 
