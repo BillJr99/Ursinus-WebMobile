@@ -127,7 +127,7 @@ Keep `node_modules`, build output, IDE or OS files (`.idea`, `.vscode`, `.DS_Sto
 
 ## How It Is Graded
 
-The rubric below checks your before/after WAVE audits, deficiency listing and fixes, both discussion questions, and clean submission on time. Matching the Proficient column in every row earns full credit.
+The rubric below lists every item I check. Matching the Proficient column in every row earns full credit.
 
 ## Self-Check
 
