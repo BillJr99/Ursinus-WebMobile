@@ -161,7 +161,7 @@ Keep `node_modules`, build output, IDE or OS files (`.idea`, `.vscode`, `.DS_Sto
 
 ## How It Is Graded
 
-The rubric below checks `/api/doc` serving, complete endpoint/schema/parameter/status documentation, authentication documentation where applicable, CORS for Try it out, your screenshot, and clean submission on time. Matching the Proficient column in every row earns full credit.
+The rubric below lists every item I check. Matching the Proficient column in every row earns full credit.
 
 ## Self-Check
 
