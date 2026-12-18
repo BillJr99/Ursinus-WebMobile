@@ -113,19 +113,29 @@ tags:
 
 Pick one of your earlier Node.js web service assignments or labs and add interactive [Swagger](https://swagger.io/docs/specification/2-0/basic-structure/) documentation served at `/api/doc`.
 
-1. Install and import `swagger-ui-express`, load your Swagger JSON document, and mount it at `/api/doc`:
+1. **Add the Swagger renderer.** Install `swagger-ui-express` with `npm install swagger-ui-express`, then import it in your server:
 
    ```javascript
    const swaggerUi = require("swagger-ui-express");
-   const swaggerDocument = require("./swagger.json");
+   ```
 
+2. **Describe your service in a JSON document.** Swagger reads a JSON structure that lists your paths and data schemas. Create `swagger.json` and load it:
+
+   ```javascript
+   const swaggerDocument = <JSON HERE>
+   ```
+
+   Replace `<JSON HERE>` with your document, for example `require("./swagger.json")`. To get an example structure, open [editor.swagger.io](https://editor.swagger.io/) and export it as JSON (**File -> Convert and save as JSON**), then edit it to match your service. You can also document authentication paths such as OAuth: see [this Node.js Swagger guide](https://levelup.gitconnected.com/the-simplest-way-to-add-swagger-to-a-node-js-project-c2a4aa895a3c).
+
+3. **Mount the documentation.** This line serves the Swagger page at your usual URL with `/api/doc` added to the end:
+
+   ```javascript
    app.use('/api/doc', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
    ```
 
-   You can start from an example schema at [editor.swagger.io](https://editor.swagger.io/) (**File -> Convert and save as JSON**), or see [this Node.js Swagger guide](https://levelup.gitconnected.com/the-simplest-way-to-add-swagger-to-a-node-js-project-c2a4aa895a3c) for documenting authentication (such as OAuth).
-2. Document **every endpoint** of your chosen project: paths, HTTP verbs, parameters, request/response schemas, status codes, and authentication (if the service uses any).
-3. Enable CORS on your Express app so Swagger's **Try it out** button can call your endpoints directly.
-4. Start your server, test endpoints via `/api/doc`, and save a full screenshot of `/api/doc`.
+4. Document **every endpoint** of your chosen project: paths, HTTP verbs, parameters, request/response schemas, status codes, and authentication (if the service uses any).
+5. Enable CORS on your Express app so Swagger's **Try it out** button can call your endpoints directly.
+6. Start your server, test endpoints via `/api/doc`, and save a full screenshot of `/api/doc`.
 
 Here is a minimal working example for reference:
 
