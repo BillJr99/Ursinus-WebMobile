@@ -185,78 +185,129 @@ Start from this minimal working example, which plots Ursinus College and your br
 
 How the starter page fits together:
 
-1. Create a `#map` container with a height and width:
+1. **Add an element to hold the map.** Start a web page with a `div` whose id is `map`:
 
-   ```html
+   ```javascript
    <!DOCTYPE html>
    <html>
-   <head>
-     <style>
-       #map {
-         height: 400px;
-         width: 100%;
-       }
-     </style>
-   </head>
    <body>
-     <div id="map"></div>
-     <script defer
-       src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY_HERE&callback=initMap">
-     </script>
+   <div id="map"></div>
    </body>
    </html>
    ```
 
-2. Initialize the map in `initMap()` (assigning `map` without `var` keeps it global for later callbacks), then request geolocation with `getLocation()` (open the app URL in a full browser tab, since embedded mini-browsers like repl.it often block geolocation):
+2. **Size the map.** Add CSS so the `div` has a height and width. Without a height the map is invisible:
 
    ```javascript
-   function initMap() {
-     // The location of Ursinus College
-     var ursinus = {lat: 40.1915, lng: -75.4559};
-     // The map, centered at Ursinus
-     map = new google.maps.Map(
-         document.getElementById('map'), {zoom: 4, center: ursinus}); // no var == global scope
-     // The marker, positioned at Ursinus College
-     var marker = new google.maps.Marker({position: ursinus, map: map});
-     getLocation();
-   }
-
-   function getLocation() {
-     // https://www.w3schools.com/html/html5_geolocation.asp
-     if (navigator.geolocation) {
-       navigator.geolocation.getCurrentPosition(showPosition); // callback
-     }
-   }
-
-   function showPosition(position) {
-     // https://developers.google.com/maps/documentation/javascript/markers
-     var image = {
-       url: 'https://developers.google.com/maps/documentation/javascript/examples/full/images/beachflag.png',
-       size: new google.maps.Size(20, 32),
-       origin: new google.maps.Point(0, 0),
-       anchor: new google.maps.Point(0, 32)
-     };
-
-     var currentPosition = {lat: position.coords.latitude, lng: position.coords.longitude};
-     var currentLocationMarker = new google.maps.Marker({position: currentPosition, icon: image, map: map});
-   }
+     <html>
+     <head>
+       <style>
+          /* Set the size of the div element that contains the map */
+         #map {
+           height: 400px;  /* The height is 400 pixels */
+           width: 100%;  /* The width is the width of the web page */
+          }
+       </style>
+     </head>
+     <body>
+     ...
+     </body>
    ```
 
-3. **Create and restrict a Google Maps API key** (no billing account is required; a "For development purposes only" watermark is completely fine):
-   - Sign in at [Google Cloud Console](https://console.cloud.google.com), open **APIs and Services -> Credentials**, choose or create a project, and click **Create Credentials -> API key**.
+3. **Load the Google Maps script.** Inside `<body>`, load the Maps API. The `callback` parameter names the function that runs once the script has loaded (here `initMap`, which you write next). You also need an API key, covered below:
 
-   ![Google API Key](../images/lab-foodbankmap/googleapiappkey.png)
-   ![Google API Credentials](../images/lab-foodbankmap/googlemapcreatecredentials.png)
+   ```javascript
+       <body>
+       ...
+       <script defer
+       src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY_HERE&callback=initMap">
+       </script>
+       ...
+       </body>
+   ```
 
-   - Open **Library**, search for **Maps JavaScript API**, and click **Enable**.
+4. **Write `initMap`.** Add a `<script>` tag inside `<body>`. This function creates the map, centers it on Ursinus College, and puts a marker there. The `map` variable has no `var` on purpose: that makes it global, so other functions can use it later.
 
-   ![Google API Library of Services](../images/lab-foodbankmap/googleapilibrary.png)
-   ![Enabling Maps Service](../images/lab-foodbankmap/googleapienablemaps.png)
+   ```javascript
+       <body>
+       <script>
+       function initMap() {
+         // The location of Ursinus College
+         var ursinus = {lat: 40.1915, lng: -75.4559};
+         // The map, centered at Ursinus
+         map = new google.maps.Map(
+             document.getElementById('map'), {zoom: 4, center: ursinus}); // no var == global scope
+         // The marker, positioned at Ursinus College
+         var marker = new google.maps.Marker({position: ursinus, map: map});
+       }    
+       </script>
+       ...
+       </body>
+   ```
 
-   - Back in **Credentials**, edit your key and add **both** an **HTTP referrer** restriction (your app URL with `/*`) and an **API restriction** limited to **Maps JavaScript API**. Never commit an unrestricted key.
+5. **Ask for the user's location.** `navigator.geolocation.getCurrentPosition(showPosition)` asks the browser for the user's latitude and longitude, if they grant permission, and then calls `showPosition`. Put it in its own function, `getLocation`, and call that from the end of `initMap`. repl.it's mini browser does not grant location permission, so open the repl.it URL in a new browser tab and grant permission there:
 
-   ![Managing the Key](../images/lab-foodbankmap/googleapimanagekey.png)
-   ![Adding Key Restrictions](../images/lab-foodbankmap/googleapirestrictkey.png)
+   ```javascript
+       function getLocation() {
+         // https://www.w3schools.com/html/html5_geolocation.asp 
+         if (navigator.geolocation) {
+           navigator.geolocation.getCurrentPosition(showPosition); // callback
+         } else {
+           //Geolocation is not supported by this browser
+         }
+       }
+       
+       function initMap() {
+           ...
+           getLocation();
+       }
+   ```
+
+6. **Write `showPosition`.** It receives the user's location, creates a second marker with a custom icon, and places it on the map. Keep it with your other scripts on the page:
+
+   ```javascript
+       function showPosition(position) {
+         // display your position using a beach flag icon
+         // https://developers.google.com/maps/documentation/javascript/markers
+         var image = {
+           url: 'https://developers.google.com/maps/documentation/javascript/examples/full/images/beachflag.png',
+           // This marker is 20 pixels wide by 32 pixels high.
+           size: new google.maps.Size(20, 32),
+           // The origin for this image is (0, 0).
+           origin: new google.maps.Point(0, 0),
+           // The anchor for this image is the base of the flagpole at (0, 32).
+           anchor: new google.maps.Point(0, 32)
+         };
+
+         var currentPosition = {lat: position.coords.latitude, lng: position.coords.longitude};
+         var currentLocationMarker = new google.maps.Marker({position: currentPosition, icon: image, map: map});
+       }
+   ```
+
+7. **Create and restrict a Google Maps API key.** No billing account is required. Without billing, the map shows a "For development purposes only" overlay, which is fine.
+   1. Sign in at [Google Cloud Console](https://console.cloud.google.com). Under **APIs and Services**, choose **Credentials**.
+
+      ![Google API Key](../images/lab-foodbankmap/googleapiappkey.png)
+
+   2. Select your project at the top (or create one if prompted), click **Create Credentials**, and choose **API key**.
+
+      ![Google API Credentials](../images/lab-foodbankmap/googlemapcreatecredentials.png)
+
+   3. Copy the key. It replaces `YOUR_API_KEY_HERE` in your page. Do not commit it to your repository.
+   4. Open **Library**, search for **Maps JavaScript API**, open it, and click **Enable**.
+
+      ![Google API Library of Services](../images/lab-foodbankmap/googleapilibrary.png)
+      ![Enabling Maps Service](../images/lab-foodbankmap/googleapienablemaps.png)
+
+   5. Back under **Credentials**, click the **Edit** icon on your key. Add restrictions so others cannot use it. This matters most if billing is ever enabled.
+
+      ![Managing the Key](../images/lab-foodbankmap/googleapimanagekey.png)
+
+   6. Add an **HTTP referrer** restriction: your app's URL (for repl.it, the URL shown on the browser pane of your project) with `/*` at the end, so every page under that domain is allowed. Add a second entry for the URL you use in an external browser tab. Then add an **API restriction** and select **Maps JavaScript API**, so the key works only for Maps calls.
+
+      ![Adding Key Restrictions](../images/lab-foodbankmap/googleapirestrictkey.png)
+
+   7. Test it: open your app URL in a browser and allow location access. The map should load with both markers.
 
 ### Part 3: Plot Food Banks from Your Service
 
@@ -264,10 +315,11 @@ Call your backend's `GET` endpoint from the browser, store the returned JSON arr
 
 ### Part 4: Highlight the Closest Food Bank
 
-1. Call `getLocation()` inside the callback of your food bank `GET` request so the food bank array is loaded before `showPosition(position)` runs.
-2. Inside `showPosition(position)`, compute the [Haversine distance](https://en.wikipedia.org/wiki/Haversine_formula) (see [this reference implementation](https://www.movable-type.co.uk/scripts/latlong.html)) from `position.coords.latitude` and `position.coords.longitude` to each food bank, and track the closest one.
-3. Give the closest food bank a custom marker icon on the map.
-4. Add a `<div>` to your page and set its `innerHTML` to display the closest food bank's **name**, **address**, and **computed distance**.
+1. Keep the JSON array from your food bank `GET` request in a global variable (assign it without `var`).
+2. Call `getLocation()` inside the callback of that request, so the food bank array is loaded before `showPosition(position)` runs.
+3. Inside `showPosition(position)`, loop over the global array. For each food bank, compute the distance from your position (`position.coords.latitude` and `position.coords.longitude`) to its latitude and longitude with the [Haversine formula](https://en.wikipedia.org/wiki/Haversine_formula), which gives the distance between two points on a sphere. [This reference implementation](https://www.movable-type.co.uk/scripts/latlong.html) shows how. Keep track of the food bank with the smallest distance as you go.
+4. Give that closest food bank a custom marker icon on the map.
+5. Add a `<div>` to your page and set its `innerHTML` to the closest food bank's **name**, **address**, and **computed distance**.
 
 [^1]: The Google Map code example is adapted from [Google Maps Platform Documentation](https://developers.google.com/maps/documentation/javascript/adding-a-google-map), which is licensed under the [Apache 2.0 License](https://www.apache.org/licenses/LICENSE-2.0). Under the terms of this license, the code example here is also licensed under the [Apache 2.0 License](https://www.apache.org/licenses/LICENSE-2.0), with attribution to the Google Maps Platform and Google.
 
