@@ -17,87 +17,93 @@ info:
     - weight: 8
       description: "Step 1: tutorial questions answered"
       preemerging: "No answers."
-      beginning: "Answers only one of the two questions."
-      progressing: "Both answered, one incomplete or uncited."
-      proficient: "Both answered accurately in README with script line citations."
+      beginning: "Answers only one of the two questions (what makes Plot.ly draw a bar chart, and how the plot knew to render in plotly-div)."
+      progressing: "Answers both questions, with one incomplete or wrong."
+      proficient: "Answers both questions accurately in the README, citing the relevant lines of the script."
     - weight: 6
-      description: "Step 1: extra animal added"
-      preemerging: "Missing or chart fails."
-      beginning: "Edited script, no new animal appears."
-      progressing: "Extra animal renders with minor label slip."
-      proficient: "Different animal with chosen value renders cleanly."
+      description: "Step 1: extra animal added to a trace"
+      preemerging: "Missing, or the page fails to render."
+      beginning: "Edits the script, but no new animal appears on the chart."
+      progressing: "Adds an extra animal to a trace, with a minor label or display slip."
+      proficient: "Adds a different animal with a chosen value to one or both traces and renders cleanly."
     - weight: 12
-      description: "Step 2: GET COVID Tracking API"
-      preemerging: "Missing or no request sent."
-      beginning: "Requests without parsing JSON or logging."
-      progressing: "Fetches, parses with JSON.parse, and logs; mishandles errors."
-      proficient: "Fetches daily states JSON, parses, logs, and handles errors cleanly."
+      description: "Step 2: GET request to the COVID Tracking API"
+      preemerging: "Missing, or never sends the request."
+      beginning: "Sends a request, but does not parse the JSON or log the result."
+      progressing: "Fetches the daily states JSON, parses it with JSON.parse, and logs it on normal responses, but mishandles errors."
+      proficient: "Fetches the daily states JSON, parses it with JSON.parse, logs it to the console, and handles network or parse errors cleanly."
     - weight: 14
-      description: "Step 2: xarr and yarr for one state"
-      preemerging: "Missing or empty arrays."
-      beginning: "Does not filter to one state."
-      progressing: "Filters one state into xarr/yarr, minor null-count slips."
-      proficient: "Builds xarr (dates) and yarr (positives) cleanly for one state."
+      description: "Step 2: xarr and yarr built for one state"
+      preemerging: "Missing, or arrays are empty."
+      beginning: "Builds arrays without filtering to one state."
+      progressing: "Filters to one chosen state (such as PA) into xarr (dates) and yarr (positive counts), with minor missing-value issues."
+      proficient: "Builds xarr and yarr cleanly for one chosen state (such as PA), handling missing or null positive counts without crashing."
     - weight: 8
-      description: "Step 2: dates formatted yyyy-mm-dd"
-      preemerging: "Dates left as yyyymmdd."
-      beginning: "Produces invalid date strings."
-      progressing: "Converts with substring, minor edge slips."
-      proficient: "Converts every yyyymmdd date cleanly to yyyy-mm-dd."
+      description: "Step 2: dates converted to yyyy-mm-dd"
+      preemerging: "Dates are left in yyyymmdd format or missing."
+      beginning: "Attempts date formatting, but produces invalid yyyy-mm-dd strings."
+      progressing: "Converts yyyymmdd dates to yyyy-mm-dd using substring, with minor edge-case slips."
+      proficient: "Converts every yyyymmdd date cleanly to yyyy-mm-dd for Plot.ly."
     - weight: 14
-      description: "Step 3: line plot in plotly-div"
+      description: "Step 3: plot rendered in plotly-div"
       preemerging: "No plot renders."
-      beginning: "Wrong chart type or missing layout."
-      progressing: "Renders in plotly-div with outdated x-axis range."
-      proficient: "Renders line plot in plotly-div with updated x-axis range."
+      beginning: "Plot renders, but uses the wrong chart type or missing layout."
+      progressing: "Renders a line plot in plotly-div, but leaves the x-axis range outdated."
+      proficient: "Renders a line plot in plotly-div with trace and layout configured and the x-axis range updated to the desired end date."
     - weight: 6
-      description: "Step 3: accurate values and labels"
-      preemerging: "Values mismatch API data."
-      beginning: "Missing or wrong title/axes/trace name."
-      progressing: "Values match, one minor label slip."
-      proficient: "Plotted counts match API data with clear title, axes, and trace name."
+      description: "Step 3: plot values and labels are correct"
+      preemerging: "Plotted values do not match the API data."
+      beginning: "Values appear, but title, axis labels, or trace name are missing or wrong."
+      progressing: "Plotted values match the API data with one minor label slip."
+      proficient: "Plotted counts match the API data and the title, axis labels, and trace name are accurate and clear."
     - weight: 6
-      description: "Code quality and style"
-      preemerging: "Tangled block ignoring formatting."
-      beginning: "Long/repeated functions or inconsistent formatting."
-      progressing: "Sensible functions with minor style slips."
-      proficient: "Short, single-purpose functions, no duplication, consistent style."
+      description: "Code quality: structure and style"
+      preemerging: "One tangled block of code that ignores readability and formatting."
+      beginning: "Runs, but long functions, repeated code, or inconsistent formatting make it hard to read."
+      progressing: "Split into sensible functions with mostly consistent formatting and a few minor slips."
+      proficient: "Split into short, single-purpose functions with no duplicated blocks and consistent formatting throughout."
     - weight: 4
       description: "On time"
-      preemerging: "Not submitted before the 10-day lock (or last class)."
-      beginning: "Two or more days late, before lock."
-      progressing: "Up to one day late."
-      proficient: "Submitted on main by 11:59 PM Eastern on the due date."
-    - weight: 6
-      description: "Documented"
-      preemerging: "No README or comments."
-      beginning: "Template README; unhelpful comments."
-      progressing: "Has Step 1 answers and state, omits how to open page."
-      proficient: "README has name, Step 1 answers, state plotted, and how to open page; key code commented."
-    - weight: 6
-      description: "All required files included"
-      preemerging: "Repo unreachable or most files missing."
-      beginning: "Wrong repo, side branch, or missing files."
-      progressing: "On main in GitHub Classroom, one missing file."
-      proficient: "On main in GitHub Classroom repo: HTML, script, README (Step 1 answers), and plot screenshot."
+      preemerging: "Not submitted before the lab locks (10 days after the due date, or the last day of class)."
+      beginning: "Submitted two or more days late, before the lock."
+      progressing: "Submitted up to one day late."
+      proficient: "Submitted by 11:59 PM Eastern on the due date, with final commit and submission both on time."
     - weight: 4
+      description: "Submission logistics"
+      preemerging: "Nothing arrives in GitHub Classroom, or the grader cannot open the repository."
+      beginning: "Wrong repository, work left on a side branch, or broken links in the README."
+      progressing: "Submitted on main in your GitHub Classroom repository, with one minor link or setup slip."
+      proficient: "Submitted once on main in your GitHub Classroom repository (from the clone link on this page), with all links opening without a login."
+    - weight: 5
+      description: "Documented"
+      preemerging: "No README and no comments."
+      beginning: "Template or one-line README, with missing or unhelpful comments."
+      progressing: "README includes your Step 1 answers and chosen state, but omits how to open/run the page; most non-trivial code is commented."
+      proficient: "README has your name at the top, answers both Step 1 questions, names the state plotted, and explains how to open/run the page; comments explain non-trivial code."
+    - weight: 4
+      description: "All required files included"
+      preemerging: "Most required files are missing or will not open."
+      beginning: "Several required files are missing."
+      progressing: "One required file is missing."
+      proficient: "HTML page, script, README.md (with Step 1 answers), and a screenshot of your plot are all present and open cleanly."
+    - weight: 3
       description: "Nothing extraneous"
-      preemerging: "node_modules, IDE files, or secrets committed."
-      beginning: "Several unneeded files committed."
-      progressing: "One stray or duplicate file."
-      proficient: "Clean repo: no node_modules, IDE/OS files, duplicate copies, or secrets."
+      preemerging: "Repository contains node_modules, build output, IDE files, or secrets."
+      beginning: "Several unneeded files are committed."
+      progressing: "One stray or duplicate file is committed."
+      proficient: "Only needed files are committed: no node_modules, build output, IDE or OS files, duplicate copies, or secrets."
     - weight: 3
       description: "Well organized"
-      preemerging: "Unstructured dump of files."
-      beginning: "Scattered files or inconsistent formatting."
-      progressing: "Clear layout with minor inconsistencies."
-      proficient: "Logical layout and consistent formatting throughout."
+      preemerging: "Files are dumped together with no clear structure."
+      beginning: "Some structure exists, but related files are scattered or formatting varies."
+      progressing: "Clear layout with one or two inconsistencies."
+      proficient: "Logical folder layout with HTML, scripts, screenshot, and documentation in predictable places and consistent formatting."
     - weight: 3
       description: "Properly named"
-      preemerging: "Ignores specified names and uses no convention."
-      beginning: "Unclear names (x, temp, final2)."
-      progressing: "Mostly consistent, descriptive names."
-      proficient: "Follows specified names and one consistent, descriptive convention throughout."
+      preemerging: "Names ignore what this page specifies and follow no consistent convention."
+      beginning: "Several files, functions, or variables have unclear or inconsistent names (such as x, temp, final2)."
+      progressing: "Uses every name this page specifies and a mostly consistent convention elsewhere, with one or two unclear names."
+      proficient: "Uses every name this page specifies; everything else follows one consistent, descriptive convention of your choosing."
 
 tags:
   - restclient
@@ -106,45 +112,108 @@ tags:
 
 ## What to Do
 
-1. **Plot.ly tutorial:** Run [this Plot.ly example](https://chart-studio.plotly.com/~PlotBot/880.js) in an HTML page (uncomment HTML, put JS inside `<script>`). Add one extra animal to a trace, and answer in `README.md` (citing lines):
+In this lab, you fetch daily COVID positivity data in the browser and plot it with [Plot.ly](http://plot.ly).
+
+### Step 1: Run the Plot.ly Tutorial
+
+1. Deploy [this Plot.ly tutorial](https://chart-studio.plotly.com/~PlotBot/880.js) in an HTML page (for example on [repl.it](http://repl.it) or locally). Uncomment the HTML markup and place the JavaScript inside the `<script>` tag.
+2. Open the page and verify you see a bar chart with two traces.
+3. Inspect the JavaScript and answer these two questions in your `README.md` (citing the relevant lines):
    - **What makes Plot.ly generate a bar chart here?**
    - **How did the plot "know" to render in the `plotly-div` HTML `div` element?**
-2. **Fetch COVID data:** Send a browser [HTTP GET request](https://www.w3schools.com/xml/xml_http.asp) to `https://api.covidtracking.com/v1/states/daily.json` (preview with `curl --silent 'https://api.covidtracking.com/v1/states/daily.json' | jq '.[] | select(.state == "PA")'`), parse with `JSON.parse(xhttp.responseText)`, and log it to the console. Filter to one state (e.g., `PA`) into `xarr` (dates) and `yarr` (`positive`), converting `yyyymmdd` to `yyyy-mm-dd`:
+4. Add a different animal with a value of your choice to one or both traces, and confirm it renders.
+
+### Step 2: Fetch and Format COVID Data
+
+1. In your `<script>` section, [make an HTTP GET request](https://www.w3schools.com/xml/xml_http.asp) to the [COVID Tracking API](https://covidtracking.com/data/api) endpoint:
+   `https://api.covidtracking.com/v1/states/daily.json`
+   (You can preview PA records from a terminal with:
+   `curl --silent 'https://api.covidtracking.com/v1/states/daily.json' | jq '.[] | select(.state == "PA")'`)
+2. Parse the response with `var responseObj = JSON.parse(xhttp.responseText);` and log it to the browser console with `console.log()` to inspect its fields.
+3. Filter the records to a single state (such as `PA`) and build two parallel arrays: `xarr` for dates and `yarr` for `positive` counts.
+4. Plot.ly expects dates as `yyyy-mm-dd`, while the API returns `yyyymmdd`. Convert each date with `substring`:
 
    ```javascript
    var dt = row['date'].toString(10);
    dt = dt.substring(0, 4) + "-" + dt.substring(4, 6) + "-" + dt.substring(6, 8);
    ```
 
-3. **Render the chart:** Plot `xarr` and `yarr` in `plotly-div` (update the end epoch ms in `range` via [currentmillis.com](https://currentmillis.com/)):
+### Step 3: Render the Line Plot
 
-   ```javascript
-   trace = {
-     uid: 'abc123',
-     line: { color: 'rgb(255, 127, 14)', shape: 'spline', width: 3 },
-     mode: 'lines',
-     name: "PA COVID Positives",
-     type: 'scatter',
-     x: xarr,
-     y: yarr
-   };
+Plot `xarr` and `yarr` inside `plotly-div`. You may write your own layout or adapt the starter below (update the second `range` timestamp using [currentmillis.com](https://currentmillis.com/) so the x-axis covers the full date range you want):
 
-   layout = {
-     title: 'COVID Daily Positives',
-     width: 1024,
-     height: 768,
-     xaxis: { type: 'date', title: 'Date', range: [1583020800000, 1598918400000], showgrid: false, autorange: false, tickformat: '' },
-     yaxis: { type: 'linear', title: 'Count', autorange: false, range: [0, 300000], gridcolor: 'rgb(208, 208, 208)', ticksuffix: '  ' },
-     plot_bgcolor: 'rgb(242, 242, 242)',
-     paper_bgcolor: 'rgb(242, 242, 242)'
-   };
+```javascript
+trace = {
+    uid: 'abc123',
+    line: {
+      color: 'rgb(255, 127, 14)',
+      shape: 'spline',
+      width: 3
+    },
+    mode: 'lines',
+    name: "PA COVID Positives",
+    type: 'scatter',
+    x: xarr,
+    y: yarr
+};
 
-   Plotly.plot('plotly-div', { data: [trace], layout: layout });
-   ```
+layout = {
+  title: 'COVID Daily Positives',
+  width: 1024,
+  xaxis: {
+    type: 'date',
+    title: 'Date',
+    range: [1583020800000, 1598918400000], // 3/1/2020 to 9/1/2020 in epoch ms; update end date as needed
+    showgrid: false,
+    autorange: false,
+    tickformat: ''
+  },
+  yaxis: {
+    type: 'linear',
+    title: 'Count',
+    autorange: false,
+    range: [0, 300000],
+    gridcolor: 'rgb(208, 208, 208)',
+    ticksuffix: '  '
+  },
+  height: 768,
+  legend: {
+    x: -0.24796901053454015,
+    y: 0.9713068181818182,
+    bgcolor: 'rgba(242, 242, 242, 0)',
+    traceorder: 'reversed'
+  },
+  autosize: false,
+  annotations: [
+    {
+      ax: -246,
+      ay: -164,
+      font: {
+        size: 14,
+        color: 'rgb(129, 129, 126)'
+      },
+      text: 'Count',
+      arrowcolor: 'rgba(68, 68, 68, 0)'
+    }
+  ],
+  plot_bgcolor: 'rgb(242, 242, 242)',
+  paper_bgcolor: 'rgb(242, 242, 242)'
+};
 
-4. **Optional extra credit (not required):**
-   - **Choropleth (+10 pts):** Shade states by current cases using a [Plot.ly USA Choropleth Map](https://plotly.com/javascript/choropleth-maps/#usa-choropleth-map) with parallel `locations`/`z` arrays or [this CSV](https://api.covidtracking.com/v1/states/current.csv).
-   - **All states (+10 pts):** Store per-state `xarr`/`yarr` in a dictionary and push one trace per state into `data`.
+data = [trace];
+
+Plotly.plot('plotly-div', {
+  data: data,
+  layout: layout
+});
+```
+
+### Optional Extra Credit
+
+Neither extra-credit item is required for full credit on the lab.
+
+1. **Choropleth Map (+10 points):** Build a [Plot.ly USA Choropleth Map](https://plotly.com/javascript/choropleth-maps/#usa-choropleth-map) shading each state by its most recent total case count. You can pass parallel `locations` (two-letter state codes) and `z` (case counts) arrays, or adapt the CSV example to load [this CSV](https://api.covidtracking.com/v1/states/current.csv).
+2. **Plot All States (+10 points):** Store `xarr` and `yarr` per state in a JavaScript dictionary keyed by state code, build one `trace` object per state, and `push` each trace into `data` instead of using `data = [trace];`.
 
 ![Example COVID Plot with plot.ly](../images/lab-covidplotlybrowser/covid-plotly.png)
 
@@ -165,14 +234,24 @@ for(var key in dict) { // you can iterate the dict!
 
 ## What to Turn In
 
-Push to `main` in your GitHub Classroom repo (clone link above): HTML page, JS script, plot screenshot, and `README.md` (name, Step 1 answers, state plotted, how to open the page). Exclude IDE/OS files via `.gitignore`.
+Submit your work on the `main` branch of your GitHub Classroom repository (use the clone link at the top of this page):
+
+1. Your HTML page and JavaScript file(s).
+2. A screenshot of your rendered plot, linked or shown in `README.md`.
+3. `README.md` with your name at the top, your answers to the two Step 1 questions, the state you plotted, and how to open and run your page.
+
+Keep `node_modules`, build output, IDE or OS files (`.idea`, `.vscode`, `.DS_Store`), and secrets out of the repository with a `.gitignore`.
 
 ## How It Is Graded
 
-Matching Proficient in every rubric row below earns full credit; extra credit is optional.
+The rubric below checks your Step 1 answers and extra animal, fetching and parsing the COVID JSON, building `xarr` and `yarr` with `yyyy-mm-dd` dates, rendering the plot in `plotly-div` with accurate labels, and clean submission on time. Extra credit items are optional. Matching the Proficient column in every row earns full credit.
 
 ## Self-Check
 
-- [ ] Step 1 questions answered with line citations; extra animal renders
-- [ ] `daily.json` parsed, filtered to one state, dates formatted `yyyy-mm-dd`
-- [ ] Line plot renders in `plotly-div` with accurate labels; screenshot committed
+Before you push your final commit, verify:
+
+- [ ] Both Step 1 questions are answered in `README.md` with line citations, and your extra animal renders in the tutorial chart.
+- [ ] Your page fetches `daily.json`, parses it, filters to one state, and converts every date to `yyyy-mm-dd`.
+- [ ] The line chart renders cleanly inside `plotly-div` with accurate title, axis labels, and trace name.
+- [ ] A screenshot of your plot is committed and referenced in `README.md`.
+- [ ] `README.md` has your name and instructions to open the page.
