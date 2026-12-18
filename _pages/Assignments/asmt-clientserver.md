@@ -221,10 +221,17 @@ Because this is our first programming assignment, the starter snippets below wal
 
        while True:  # accept one connection after another; do new requests have to wait while we process each one?
            conn, addr = sock.accept()
-           data = conn.recv(4096).decode("utf-8", errors="replace")
+           data = ""
+           while "\r\n\r\n" not in data:  # a request can arrive in several chunks; the blank line ends the headers
+               chunk = conn.recv(4096)
+               if not chunk:
+                   break
+               data += chunk.decode("utf-8", errors="replace")
            # Process the request and send a response here
            conn.close()
    ```
+
+   A request can arrive in more than one piece (your own client sends it in three), so the loop keeps reading until it sees the blank line that ends the headers. Reading only once can make the server answer too early and close the connection.
 
 2. Parse the incoming request:
    - Split the first line by spaces. The second token is the requested path (for example `/index.html`).
