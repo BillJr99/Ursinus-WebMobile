@@ -44,6 +44,6 @@ Inspect the [Web Game Tutorial](https://web.archive.org/web/20191206201223/https
 
 <details><summary>Speaker notes</summary>
 
-Good student answers include on-screen directional buttons or a virtual joystick, touch/drag gestures (touchstart/touchmove), tap-to-move, or long-press - each with trade-offs around screen space, accidental triggers, and accessibility.
+Ask each group to name one alternative and one cost of it. Follow-up: how would a user who cannot see the screen well, or who has large fingers, use your design?
 
 </details>
