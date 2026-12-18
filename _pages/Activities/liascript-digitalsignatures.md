@@ -45,7 +45,7 @@ Materials are adapted from CS Unplugged (https://classic.csunplugged.org/public-
 
 <details><summary>Speaker notes</summary>
 
-The private map is a perfect dominating set: every node in the graph is either in the highlighted set or adjacent to exactly one node in it, so summing the highlighted nodes counts every original node value exactly once. That mirrors asymmetric encryption: easy to lock with the public key, hard to unlock without the private key.
+Make sure only the receiving partner opens the private map. Ask teams to say, in their own words, why the highlighted nodes recover the secret. Follow-up: what would an eavesdropper need to know?
 
 </details>
 
@@ -68,6 +68,6 @@ Materials shared by [CS Unplugged](https://classic.csunplugged.org/public-key-en
 
 <details><summary>Speaker notes</summary>
 
-Students often mix up which key goes first. Summarize clearly after they discuss: locking with the recipient's public key gives confidentiality (only they can unlock it); signing with the sender's private key (usually over a hash of the message) lets anyone verify with the sender's public key that only the sender could have produced it and that the content has not changed.
+Ask pairs to write the answers to all four questions on one line each, then compare across pairs. Follow-up: which question changes if you also want to detect tampering?
 
 </details>
