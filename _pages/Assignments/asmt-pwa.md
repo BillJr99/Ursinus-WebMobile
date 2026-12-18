@@ -13,111 +13,133 @@ info:
   goals:
     - To implement a Progressive Web App (PWA)
   first_draft:
-    description: "Scored 1 to 3 per row (9 points). Submit by the first-draft due date and use the feedback in your final submission."
+    description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
     rubric:
-      - description: "Topic, backend plan, and working start"
-        one: "No topic/plan or running code."
-        two: "Page loads or worker registers without fetching/caching."
-        three: "Topic and backend named; page loads, worker registers, and live data renders."
+      - description: "Topic and plan"
+        one: "No topic or plan yet."
+        two: "A topic is chosen, without a plan for the service worker, cache, or cards."
+        three: "A topic, backend service, and plan for the service worker, cache, and cards."
+      - description: "Working start"
+        one: "Little or no code runs yet."
+        two: "A page loads, or a service worker is registered, but nothing is cached."
+        three: "A page loads, a service worker is registered, and data from the service is displayed."
       - description: "Questions for feedback"
         one: "No questions or notes."
-        two: "Blocker named without what you tried."
-        three: "Specific questions plus what you already tried."
-      - description: "On time, documented, and clean repo"
-        one: "Late, no README, or node_modules/secrets committed."
-        two: "After first-draft date or minor README/layout gaps."
-        three: "On time, README explains how to run/status, clean repo."
+        two: "A question or blocker is described, but not what you tried."
+        three: "Specific questions about what is hard, along with what you already tried."
+      - description: "On time"
+        one: "Not submitted by the first-draft due date."
+        two: "Submitted after the first-draft due date but before the final due date."
+        three: "Submitted by the first-draft due date."
+      - description: "Documented"
+        one: "No README and no comments."
+        two: "A short README or some comments, without notes on how to run the draft or what remains."
+        three: "A README explaining how to run the draft and what is done or remaining, with comments at non-trivial points."
+      - description: "Files and organization"
+        one: "Files are missing or dumped together, or generated files (such as node_modules) are committed."
+        two: "Required files are present, but the layout is unclear or one extra file is committed."
+        three: "Page, service worker, and README in a clear layout, with no dependency folders, build output, or secrets."
+      - description: "Properly named"
+        one: "Names are unclear or ignore names this page specifies."
+        two: "Some names are descriptive and consistent; others are not."
+        three: "Uses every name this page specifies, follows one consistent convention of your choosing elsewhere, and uses clear commit messages."
   rubric:
     - weight: 4
-      description: "Topic and backend described"
-      preemerging: "No topic stated."
-      beginning: "Topic named without what the app lists."
-      progressing: "Lists content without naming the backend service."
-      proficient: "README states what the app lists and which backend service it calls."
+      description: "Topic chosen and described"
+      preemerging: "No topic is stated."
+      beginning: "States a topic, without saying what the app lists."
+      progressing: "States what the app lists, without naming the backend service."
+      proficient: "States what the app lists and which backend service it calls (ideally one you built earlier) in the README."
     - weight: 10
-      description: "Service worker intercepts fetches"
-      preemerging: "Missing or unregistered."
-      beginning: "Registered without intercepting fetch events."
-      progressing: "Intercepts normal fetches, mishandles failed requests."
-      proficient: "Registers cleanly, intercepts every fetch, and handles errors without crashing."
+      description: "Service worker intercepts fetch calls"
+      preemerging: "Missing, or no service worker is registered."
+      beginning: "Registers a service worker, but fetch calls are not intercepted."
+      progressing: "Service worker intercepts fetch calls on normal loads, but mishandles failed requests or errors."
+      proficient: "Service worker registers cleanly, intercepts every fetch the page makes, and handles failed requests without crashing."
     - weight: 10
-      description: "Offline cache works"
-      preemerging: "Missing or nothing cached."
-      beginning: "Caches assets, but app fails offline."
-      progressing: "Loads offline on main path, minor missing assets."
-      proficient: "Caches app files and data so the app loads cleanly offline."
+      description: "Cache is provided"
+      preemerging: "Missing, or nothing is cached."
+      beginning: "Creates a cache, but the app fails to load when offline."
+      progressing: "Caches core assets and loads offline on normal paths, with minor missing resources or error handling."
+      proficient: "Caches app files and data so the app loads cleanly with the network disabled and handles cache misses gracefully."
     - weight: 10
-      description: "Live web service data"
-      preemerging: "Hardcoded or missing data."
-      beginning: "Fetches without rendering returned data."
-      progressing: "Renders live data on normal responses, mishandles empty/errors."
-      proficient: "Fetches live data at runtime, renders dynamically, and handles empty/error responses."
+      description: "Web service supplies data dynamically"
+      preemerging: "Data is hardcoded or missing."
+      beginning: "Attempts a fetch, but fails to render returned data."
+      progressing: "Fetches live data from a web service and renders it on normal responses, but mishandles empty or error responses."
+      proficient: "Calls a web service at runtime, renders the returned data dynamically, and handles empty or error responses cleanly."
     - weight: 8
-      description: "Card-style layout"
+      description: "Data is presented as cards"
       preemerging: "No card layout."
-      beginning: "Raw text or inconsistent blocks."
-      progressing: "Cards render with minor layout slips."
-      proficient: "Each item renders in a consistent, readable card."
+      beginning: "Items display as raw text or inconsistent blocks."
+      progressing: "Each item renders as a card, with minor layout or responsiveness slips."
+      proficient: "Each item from the service renders as a consistent, readable card."
     - weight: 8
-      description: "Interactive cards"
-      preemerging: "Static cards with no links or actions."
-      beginning: "Only some cards link or interact."
-      progressing: "Every card links/interacts, minor edge-case errors."
-      proficient: "Every card links out or provides working front-end interaction cleanly."
+      description: "Each card links or interacts"
+      preemerging: "Cards are static with no links or interaction."
+      beginning: "Only some cards link or respond to user interaction."
+      progressing: "Every card links or opens a front-end action, with minor edge-case errors."
+      proficient: "Every card links out or provides working front-end interaction for that item without errors."
     - weight: 8
       description: "Screencast: demonstration"
-      preemerging: "Missing or broken link."
-      beginning: "Partial demo or no narration."
-      progressing: "Narrated demo, skips offline test or codebase."
-      proficient: "Demonstrates online + offline PWA on realistic input and tours the codebase."
+      preemerging: "No screencast link, or the link does not open."
+      beginning: "Opens, but shows only part of the program or has no narration."
+      progressing: "Shows the app running (including offline mode) with narration, but skips a feature or omits how to use it."
+      proficient: "Demonstrates the PWA online and offline on realistic input, narrates every feature, and walks through the codebase."
     - weight: 6
-      description: "Code quality and style"
-      preemerging: "Tangled block ignoring formatting."
-      beginning: "Long/repeated functions or inconsistent formatting."
-      progressing: "Sensible functions with minor style slips."
-      proficient: "Short, single-purpose functions, no duplication, consistent style."
+      description: "Code quality: structure and style"
+      preemerging: "One tangled block of code that ignores readability and formatting."
+      beginning: "Runs, but long functions, repeated code, or inconsistent formatting make it hard to read."
+      progressing: "Split into sensible functions or modules with mostly consistent formatting and a few minor slips."
+      proficient: "Split into short, single-purpose functions or modules with no duplicated blocks and consistent formatting throughout."
     - weight: 10
       description: "Revision from the first draft"
-      preemerging: "No evidence feedback was used."
-      beginning: "Mentions feedback, minimal changes."
-      progressing: "Revises from feedback with a brief change note."
-      proficient: "Applies feedback throughout with a README reflection on what changed and why."
+      preemerging: "No sign that first-draft feedback was read, and the submission does not mention it."
+      beginning: "Mentions the feedback, but the final code changes little."
+      progressing: "Revises the code based on feedback and includes a short note on what changed."
+      proficient: "Responds to first-draft feedback throughout and includes a short reflection in the README on what changed, what did not, and why."
     - weight: 4
       description: "On time"
-      preemerging: "Not submitted before the 10-day lock (or last class)."
-      beginning: "Two or more days late, before lock."
-      progressing: "Up to one day late."
-      proficient: "Submitted on main by 11:59 PM Eastern on the due date."
-    - weight: 6
-      description: "Documented"
-      preemerging: "No README or comments."
-      beginning: "Template README; unhelpful comments."
-      progressing: "Covers topic and caching, missing exact serve/test commands or reflection."
-      proficient: "README has name, topic, backend, caching strategy, exact serve/offline-test commands, and first-draft reflection; key functions commented."
-    - weight: 6
-      description: "All required files included"
-      preemerging: "Repo unreachable or most files missing."
-      beginning: "Wrong repo, side branch, or missing files."
-      progressing: "On main in GitHub Classroom, one missing file or broken link."
-      proficient: "On main in GitHub Classroom repo: page, service worker, manifest (if used), scripts, styles, README (working screencast link)."
+      preemerging: "Not submitted before the assignment locks (10 days after the due date, or the last day of class)."
+      beginning: "Submitted two or more days late, before the lock."
+      progressing: "Submitted up to one day late."
+      proficient: "Submitted by 11:59 PM Eastern on the due date, with final commit and submission both on time."
     - weight: 4
+      description: "Submission logistics"
+      preemerging: "Nothing arrives in GitHub Classroom, or the grader cannot open the repository."
+      beginning: "Wrong repository, work left on a side branch, or broken links in the README."
+      progressing: "Submitted on main in your GitHub Classroom repository, with one minor link or setup slip."
+      proficient: "Submitted once on main in your GitHub Classroom repository (from the clone link on this page), with all links opening without a login."
+    - weight: 5
+      description: "Documented"
+      preemerging: "No README and no comments."
+      beginning: "Template or one-line README, with missing or unhelpful comments."
+      progressing: "README covers the topic, backend service, caching strategy, and how to test offline, but omits exact install/run commands; most non-trivial code is commented."
+      proficient: "README has your name at the top, covers the topic, backend service, caching strategy, exact serve/test commands, and first-draft reflection; comments explain every non-trivial function."
+    - weight: 4
+      description: "All required files included"
+      preemerging: "Most required files are missing or will not open."
+      beginning: "Several required files are missing."
+      progressing: "One required file is missing."
+      proficient: "Page, service worker, manifest (if used), scripts, styles, and README.md (with screencast link) are all present and open cleanly."
+    - weight: 3
       description: "Nothing extraneous"
-      preemerging: "node_modules, saved caches, or secrets committed."
-      beginning: "Several unneeded files or large libraries committed."
-      progressing: "One stray or duplicate file."
-      proficient: "Clean repo: no node_modules, IDE/OS files, saved caches, or secrets."
+      preemerging: "Repository contains node_modules, build output, IDE files, or secrets."
+      beginning: "Several unneeded files are committed (such as node_modules, downloaded libraries, or saved caches)."
+      progressing: "One stray or duplicate file is committed."
+      proficient: "Only needed files are committed: no node_modules, build output, IDE or OS files, downloaded large libraries, saved caches, or secrets."
     - weight: 3
       description: "Well organized"
-      preemerging: "Unstructured dump of files."
-      beginning: "Scattered files or inconsistent formatting."
-      progressing: "Clear layout with minor inconsistencies."
-      proficient: "Logical layout (service worker at root, scripts/styles in folders) and consistent formatting."
+      preemerging: "Files are dumped together with no clear structure."
+      beginning: "Some structure exists, but related files are scattered or formatting varies."
+      progressing: "Clear layout with one or two inconsistencies (for example, service worker at site root, scripts and styles in their own folders)."
+      proficient: "Logical folder layout (service worker at site root, scripts and styles in predictable folders) with consistent formatting throughout."
     - weight: 3
       description: "Properly named"
-      preemerging: "Ignores specified names and uses no convention."
-      beginning: "Unclear names (x, temp, final2)."
-      progressing: "Mostly consistent, descriptive names."
-      proficient: "Follows specified names and one consistent, descriptive convention throughout."
+      preemerging: "Names ignore what this page specifies and follow no consistent convention."
+      beginning: "Several files, functions, or variables have unclear or inconsistent names (such as x, temp, final2)."
+      progressing: "Uses every name this page specifies and a mostly consistent convention elsewhere, with one or two unclear names."
+      proficient: "Uses every name this page specifies; everything else follows one consistent, descriptive convention of your choosing."
 
 tags:
   - pwa
@@ -126,22 +148,38 @@ tags:
 
 ## What to Do
 
-1. **Pick a topic and backend:** Choose any listing topic (using a backend service you built earlier this term works great). Fetch items dynamically at runtime rather than hardcoding them.
-2. **Build interactive cards:** Display each item in a consistent card layout with a working link or front-end interaction.
-3. **Add a `serviceWorker` cache:** Intercept `fetch` calls and cache your app assets and data so the page still loads when you disable the network in DevTools.
-4. **Record a screencast:** Make a [Screencast](https://screencast-o-matic.com/) (or equivalent) showing the PWA online and offline and touring your codebase. In-class demos are optional.
+In this assignment, you build a Progressive Web App (PWA) following the model we covered in class.
+
+### Part 1: Build the PWA
+
+1. Pick a topic for your app. A great option is to build a front end for a backend web service you already created earlier this term.
+2. Fetch your listing data dynamically from a web service at runtime (do not hardcode the items in HTML or JavaScript).
+3. Render each item in a consistent **card-style** layout, and give each card a working link or front-end interaction.
+4. Register a `serviceWorker` that intercepts `fetch` calls and caches your app assets and data so the app still loads when you disable the network in DevTools.
+
+### Part 2: Record Your Screencast
+
+Record a [Screencast](https://screencast-o-matic.com/) (or equivalent) demonstrating your PWA (both online and offline) and walking through your codebase for a new web-service developer. Volunteers may also demo in class (optional).
 
 ## What to Turn In
 
-Push to `main` in your GitHub Classroom repo (clone link above): HTML page, service worker, manifest (if used), scripts, styles, and `README.md` (name, topic, backend service, caching strategy, exact serve/offline-test commands, screencast link, and first-draft reflection). Exclude `node_modules`, saved caches, IDE/OS files, and secrets via `.gitignore`.
+Submit your work on the `main` branch of your GitHub Classroom repository (use the clone link at the top of this page):
+
+1. Your HTML page, service worker, web app manifest (if used), scripts, and styles.
+2. `README.md` with your name at the top, your topic and backend service, how your service worker caches assets, exact commands to serve and test online and offline, the link to your screencast, and (for the final draft) your first-draft revision note.
+
+Keep `node_modules`, build output, IDE or OS files (`.idea`, `.vscode`, `.DS_Store`), downloaded library copies, saved caches, and secrets out of the repository with a `.gitignore`.
 
 ## How It Is Graded
 
-First draft: 9-point rubric below. Final: 100-point rubric below. Matching Proficient in every row earns full credit.
+Your first draft is graded on the 1-to-3 first-draft rubric below. Your final submission is graded on the 100-point rubric below, including how you revised your work from first-draft feedback. Matching the Proficient column in every row earns full credit.
 
 ## Self-Check
 
-- [ ] App fetches live data and renders consistent, interactive cards
-- [ ] Service worker registers cleanly, intercepts fetches, and loads the app offline
-- [ ] No `node_modules`, saved caches, or secrets committed; screencast opens without login
-- [ ] `README.md` has name, serve/offline-test commands, and first-draft reflection
+Before you push your final commit, verify:
+
+- [ ] Your app fetches live data from a web service and renders it as consistent cards.
+- [ ] Every card links out or supports a working interaction.
+- [ ] Your `serviceWorker` registers without errors, intercepts `fetch` requests, and serves the app offline.
+- [ ] No `node_modules`, saved caches, or secrets are committed.
+- [ ] `README.md` includes your name, serve/test instructions, screencast link, and first-draft revision note.
