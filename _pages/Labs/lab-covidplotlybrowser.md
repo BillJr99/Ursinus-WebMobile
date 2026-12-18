@@ -163,7 +163,7 @@ layout = {
   xaxis: {
     type: 'date',
     title: 'Date',
-    range: [1583020800000, 1598918400000], // 3/1/2020 to 9/1/2020 in epoch ms; update end date as needed
+    range: [1583020800000, 1598918400000], // 3/1/2020 to 9/1/2020 in epoch milliseconds (https://www.epochconverter.com/); change these to your desired date - for example, you can change the second parameter to the current time in milliseconds from the epoch by visiting here (https://currentmillis.com/)
     showgrid: false,
     autorange: false,
     tickformat: ''
@@ -212,8 +212,8 @@ Plotly.plot('plotly-div', {
 
 Neither extra-credit item is required for full credit on the lab.
 
-1. **Choropleth Map (+10 points):** Build a [Plot.ly USA Choropleth Map](https://plotly.com/javascript/choropleth-maps/#usa-choropleth-map) shading each state by its most recent total case count. You can pass parallel `locations` (two-letter state codes) and `z` (case counts) arrays, or adapt the CSV example to load [this CSV](https://api.covidtracking.com/v1/states/current.csv).
-2. **Plot All States (+10 points):** Store `xarr` and `yarr` per state in a JavaScript dictionary keyed by state code, build one `trace` object per state, and `push` each trace into `data` instead of using `data = [trace];`.
+1. **Choropleth Map (+10 points):** Build a [Plot.ly USA Choropleth Map](https://plotly.com/javascript/choropleth-maps/#usa-choropleth-map) shading each state by its most recent total case count. The example loads a [CSV file of data](https://raw.githubusercontent.com/plotly/datasets/master/2011_us_ag_exports.csv), but you can keep building the data arrays as you did in Step 2: `locations` is an array of two-letter state codes, and `z` is a parallel array of the value you plot. Alternatively, modify that example to load [this CSV](https://api.covidtracking.com/v1/states/current.csv) and plot total cases by state.
+2. **Plot All States (+10 points):** The `data` variable in Step 3 is an array of `trace` objects, so you can plot many traces at once. Store `xarr` and `yarr` per state in a JavaScript dictionary keyed by state code, build one `trace` object per state, and `push` each trace into `data`. Comment out the `data = [trace];` line, since you now build `data` yourself. The picture below shows the result, and the code after it shows how to use a dictionary of arrays in JavaScript.
 
 ![Example COVID Plot with plot.ly](../images/lab-covidplotlybrowser/covid-plotly.png)
 
