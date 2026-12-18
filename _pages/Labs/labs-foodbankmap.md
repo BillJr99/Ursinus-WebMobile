@@ -336,7 +336,7 @@ Keep `node_modules`, build output, IDE or OS files (`.idea`, `.vscode`, `.DS_Sto
 
 ## How It Is Graded
 
-The rubric below checks your CRUD endpoints and ArcGIS geocoding, CORS, Google Map and key restrictions, plotting all food banks and your location, Haversine nearest-bank detection with custom marker and `div`, and clean submission on time. Matching the Proficient column in every row earns full credit.
+The rubric below lists every item I check. Matching the Proficient column in every row earns full credit.
 
 ## Self-Check
 
