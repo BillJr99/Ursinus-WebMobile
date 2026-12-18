@@ -42,7 +42,7 @@ An HTTP `HEAD` request asks the server for the response headers only - no respon
 
 <details><summary>Speaker notes</summary>
 
-Students quickly see that HEAD returns a few hundred bytes of headers instead of megabytes of HTML, JSON, or media. For question 4, the right refresh interval depends on how fast the underlying data changes and how much staleness the user can tolerate.
+Ask what changes if the answer to question 4 is every second versus once a month. Listen for reasoning about what a HEAD response leaves out compared with a GET, and for what a stale copy would cost the user.
 
 </details>
 
@@ -56,6 +56,6 @@ Review [Caching Like a Boss in NodeJS](https://medium.com/@danielsternlicht/cach
 
 <details><summary>Speaker notes</summary>
 
-A hash table (JavaScript object or Map) gives O(1) average lookup by key, paired with expiration timestamps or timers for TTL eviction.
+Listen for any structure that finds a value quickly from a key. Follow-up: how would you remember when each entry should expire?
 
 </details>
