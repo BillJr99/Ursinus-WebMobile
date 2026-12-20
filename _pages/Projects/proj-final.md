@@ -88,7 +88,7 @@ info:
       progressing: "Swagger documents every endpoint, without schemas or error responses."
       proficient: "Swagger documents every endpoint with parameters, schemas, and responses, and is served by the running project."
     - weight: 6
-      description: "Presentation (screencast or live)"
+      description: "Presentation (screencast or live). If you present virtually, your overall project grade cannot exceed a B. If you do not present, it cannot exceed a C."
       preemerging: "No presentation, or it will not open or is off topic."
       beginning: "Summarizes the project, without a live demo or broader impacts."
       progressing: "Summarizes the project, gives a demo, and discusses broader impacts."
