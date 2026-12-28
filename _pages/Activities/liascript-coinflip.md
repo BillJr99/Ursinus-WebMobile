@@ -11,7 +11,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 -->
 # The Peruvian Coin Flip: Trust Without a Referee
 
-How can two people who do not trust each other flip a fair coin over the phone - or over a network - with no third party watching? Inspired by [CS Unplugged](https://classic.csunplugged.org/wp-content/uploads/2014/12/unplugged-17-cryptographic_protocols_0.pdf), this activity builds a commitment protocol from scratch.
+How can two people who do not trust each other flip a fair coin over the phone - or over a network - with no third party watching? Inspired by [CS Unplugged](https://raw.githubusercontent.com/uccser/cs-unplugged-classic/90578e4130f6ee9e53e20d551dec7512ad48296b/static/documents/activities/cryptographic-protocols/unplugged-17-cryptographic_protocols_0.pdf), this activity builds a commitment protocol from scratch.
 
 **By the end of today you can:**
 

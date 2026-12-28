@@ -21,7 +21,7 @@ How can someone encrypt a message to you using information anyone can see, yet o
 
 <details><summary>Speaker notes</summary>
 
-Materials are adapted from CS Unplugged (https://classic.csunplugged.org/public-key-encryption/) under CC BY-NC-SA 4.0. Make sure only the receiving partner peeks at the Private Map links!
+Materials are adapted from CS Unplugged (https://raw.githubusercontent.com/uccser/cs-unplugged-classic/90578e4130f6ee9e53e20d551dec7512ad48296b/static/documents/activities/public-key-encryption/unplugged-18-public_key_encryption_0.pdf) under CC BY-NC-SA 4.0. Make sure only the receiving partner peeks at the Private Map links!
 
 </details>
 
@@ -64,7 +64,7 @@ Make sure only the receiving partner opens the private map. Ask teams to say, in
 
 **Do:** Trace both directions (confidentiality vs. digital signature) with your partner and state which key locks and which key unlocks in each case.
 
-Materials shared by [CS Unplugged](https://classic.csunplugged.org/public-key-encryption/) under [CC BY-NC-SA 4.0](http://creativecommons.org/licenses/by-nc-sa/4.0/).
+Materials shared by [CS Unplugged](https://raw.githubusercontent.com/uccser/cs-unplugged-classic/90578e4130f6ee9e53e20d551dec7512ad48296b/static/documents/activities/public-key-encryption/unplugged-18-public_key_encryption_0.pdf) under [CC BY-NC-SA 4.0](http://creativecommons.org/licenses/by-nc-sa/4.0/).
 
 <details><summary>Speaker notes</summary>
 
