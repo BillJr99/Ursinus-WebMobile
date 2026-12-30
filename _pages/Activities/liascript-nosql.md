@@ -27,7 +27,7 @@ This activity sets up the NoSQL assignment. Remind students to read the connecti
 
 ## Model 1: Unstructured Data Stores
 
-![MongoDB Collections from mongodb.com](https://web.archive.org/web/20210303013947/https://docs.mongodb.com/manual/_images/crud-annotated-collection.bakedsvg.svg)
+![MongoDB Collections from mongodb.com](https://www.mongodb.com/docs/docs_static_manual/_next/static/images/manual/manual/images/crud-annotated-collection.bakedsvg.svg)
 
 <iframe src="https://www.billmongan.com/Ursinus-WebMobile/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-WebMobile%2Fgh-pages%2Ffiles%2Freplit%2FMongoDBExample.zip&title=MongoDBExample"
   height="600px"
