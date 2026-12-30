@@ -27,7 +27,7 @@ Split the class so each group takes one step of the tutorial, walks through its 
 
 ## Model 1: An Interactive Client Application
 
-Inspect the [Web Game Tutorial](https://web.archive.org/web/20191206201223/https://repl.it/@rafaelcastrocouto/Web-Game-Tutorial) below:
+Inspect the Web Game Tutorial below. You can also [download the project](https://www.billmongan.com/Ursinus-WebMobile/files/replit/Web-Game-Tutorial.zip).
 
 <iframe src="https://www.billmongan.com/Ursinus-WebMobile/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-WebMobile%2Fgh-pages%2Ffiles%2Freplit%2FWeb-Game-Tutorial.zip&title=Web+Game+Tutorial"
   height="600px"

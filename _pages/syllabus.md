@@ -265,10 +265,10 @@ schedule:
   title: "RESTful Web Services, Body Parameters, and Headers"
   link: "https://www.billmongan.com/Ursinus-WebMobile-REST"  
   readings:
-    - rtitle: "A Service-Based Software Engineering Portal Website"
-      rlink: "https://web.archive.org/web/20210927023306/https://www.cs.drexel.edu/~spiros/papers/ICPC08.pdf"
+    - rtitle: "Re-engineering a Reverse Engineering Portal to a Distributed SOA"
+      rlink: "https://www.billmongan.com/publication/icpc2008"
     - rtitle: "REportal"
-      rlink: "https://web.archive.org/web/20220325231411/https://www.cs.drexel.edu/~spiros/teaching/CS675/slides/reportalTechReport.pdf"
+      rlink: "https://www.billmongan.com/software/reportal/"
     - rtitle: "A Biomedical Monitoring Web Service for the Internet-of-Things"
       rlink: "https://dl.acm.org/doi/pdf/10.1145/3054977.3055002" 
 - week: "3"

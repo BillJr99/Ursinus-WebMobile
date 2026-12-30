@@ -162,7 +162,7 @@ In this assignment, you choose two REST service endpoints and connect them in No
    - [Google Calendar](https://developers.google.com/calendar/v3/reference)
    - [Canvas](https://canvas.instructure.com/doc/api/)
    - [Yahoo! Finance](https://rapidapi.com/apidojo/api/yahoo-finance1)
-   - [Pokemon](https://web.archive.org/web/20261120102042/https://pokeapi.co/docs/v2)
+   - [PokéAPI endpoints](https://pokeapi.co/api/v2/)
    - [Nexmo SMS Text Messaging](https://developer.nexmo.com/api/sms)
    - [International Space Station Location](https://wheretheiss.at/w/developer)
    - [Spoonacular Recipes](https://spoonacular.com/food-api/docs)
