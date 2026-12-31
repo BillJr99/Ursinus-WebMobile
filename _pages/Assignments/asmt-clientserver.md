@@ -13,7 +13,7 @@ info:
   goals:
     - To observe and implement an underlying communications protocol using HTTP
   first_draft:
-    description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
+    description: "A short first draft, scored 1 to 3 in each category. Divide your rubric score by 21 and multiply by 9 to get your course points. For example, 14 out of 21 earns 6 out of 9 points. Submit it by its due date and use the feedback in your final draft."
     rubric:
       - description: "Client plan and start"
         one: "No plan and no client code."
