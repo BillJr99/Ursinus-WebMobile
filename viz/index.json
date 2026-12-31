@@ -1,7 +1,7 @@
 {
  "course": "webmobile",
  "site": "https://billjr99.github.io/Ursinus-WebMobile",
- "built": "2026-12-31 15:45",
+ "built": "2026-12-31 16:38",
  "examples": [
   {
    "id": "webmobile-lab-covidplotlybrowser-1",
@@ -9,7 +9,7 @@
    "lang": "js",
    "page": "_pages/Labs/lab-covidplotlybrowser.md",
    "line": 221,
-   "page_url": "https://billjr99.github.io/Ursinus-WebMobile/Labs/lab-covidplotlybrowser",
+   "page_url": "https://billjr99.github.io/Ursinus-WebMobile/Labs/COVIDPlotlyBrowser",
    "error": null,
    "steps": 0,
    "modes": [
