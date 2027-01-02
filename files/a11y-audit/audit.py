@@ -57,11 +57,12 @@ class Audit(HTMLParser):
         self.headings = []
         self.ids = {}
         self.labels_for = set()
+        self.unlabeled = []
         self.in_label = 0
         self.stack = []
 
-    def add(self, rule, message):
-        self.findings.append((self.getpos()[0], rule, message))
+    def add(self, rule, message, line=None):
+        self.findings.append((line or self.getpos()[0], rule, message))
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -71,6 +72,8 @@ class Audit(HTMLParser):
             self.in_title = True
         if tag == "img" and "alt" not in a:
             self.add("img-alt", "image has no alt attribute")
+        if tag == "img" and a.get("alt") and self.stack:
+            self.stack[-1][1] = True
         if tag in ("a", "button"):
             named = bool(a.get("aria-label") or a.get("title"))
             if tag == "a" and "href" not in a and "name" in a:
@@ -87,8 +90,8 @@ class Audit(HTMLParser):
         if tag in FIELDS and a.get("type", "").lower() not in NO_LABEL_TYPES:
             named = bool(a.get("aria-label") or a.get("aria-labelledby")
                          or a.get("title") or self.in_label)
-            if not named and a.get("id") not in self.labels_for:
-                self.add("label", f"{tag}#{a.get('id', '?')} has no label")
+            if not named:
+                self.unlabeled.append((tag, a.get("id"), self.getpos()[0]))
         if tag == "a" and "href" in a:
             focusable = True
         elif tag in FOCUSABLE:
@@ -140,6 +143,10 @@ def audit(text):
         page.add("lang", "<html> has no lang attribute")
     if not page.title.strip():
         page.add("title", "page has no title text")
+    # A label can come after its field, so wait until the whole page is read.
+    for tag, name, line in page.unlabeled:
+        if name not in page.labels_for:
+            page.add("label", f"{tag}#{name or '?'} has no label", line)
     h1 = [line for level, line in page.headings if level == 1]
     if not h1:
         page.add("heading", "page has no h1")
@@ -148,7 +155,7 @@ def audit(text):
     previous = 0
     for level, line in page.headings:
         if previous and level > previous + 1:
-            page.add("heading", f"heading level jumps from h{previous} to h{level}")
+            page.add("heading", f"heading level jumps from h{previous} to h{level}", line)
         previous = level
     for value, count in page.ids.items():
         if count > 1:

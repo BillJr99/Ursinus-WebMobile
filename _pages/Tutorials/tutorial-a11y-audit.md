@@ -20,7 +20,7 @@ Three files live in [`files/a11y-audit/`](https://github.com/BillJr99/Ursinus-We
 
 ## The Page We Audit
 
-Open the [before page](https://www.billmongan.com/Ursinus-WebMobile/files/a11y-audit/before.html) in a browser. It looks fine at a glance. Here is the markup:
+Open the [before page](https://www.billmongan.com/Ursinus-WebMobile/files/a11y-audit/before.html) in a browser. Apart from the trail map, which is not included, it looks fine at a glance. Here is the markup:
 
 ```html
 <!DOCTYPE html>
@@ -83,12 +83,12 @@ Run the script on the before page. The exit status is 1 because the page has fin
 
 ```bash
 $ python3 audit.py before.html
+before.html:9: [heading] heading level jumps from h1 to h3
 before.html:10: [img-alt] image has no alt attribute
 before.html:11: [contrast] #8c8c8c on #ffffff is 3.36:1, below 4.5:1
 before.html:12: [keyboard] <div> has a click handler but cannot receive focus
 before.html:16: [label] input#name has no label
 before.html:19: [contrast] #808080 on #ffffff is 3.95:1, below 4.5:1
-before.html:22: [heading] heading level jumps from h1 to h3
 before.html: 6 finding(s)
 $ echo $?
 1
@@ -98,12 +98,12 @@ $ echo $?
 
 | Line | Finding | Rule | Fix |
 |---|---|---|---|
+| 9 | heading jumps from `h1` to `h3` | WCAG 1.3.1 | make the date line an `h2` |
 | 10 | image has no alt attribute | WCAG 1.1.1 | add `alt` text that describes the map |
-| 11 | `#8c8c8c` on `#ffffff` is 3.36:1 | WCAG 1.4.3 | darken the body text to `#595959` (7.01:1) |
+| 11 | `#8c8c8c` on `#ffffff` is 3.36:1 | WCAG 1.4.3 | darken the body text to `#595959` (7.00:1) |
 | 12 | `div` with `onclick` cannot receive focus | WCAG 2.1.1 | use a `button`, which is focusable and fires on Enter and Space |
 | 16 | `input#name` has no label | WCAG 1.3.1, 3.3.2 | add `for="name"` to the label |
 | 19 | `#808080` on `#ffffff` is 3.95:1 | WCAG 1.4.3 | darken the link to `#0e70c2` (5.10:1) |
-| 22 | heading jumps from `h1` to `h3` | WCAG 1.3.1 | make the date line an `h2` |
 
 The label finding is easy to miss by eye. The label and the input are next to each other, but the label has no `for` and does not wrap the input, so a screen reader never announces it.
 
