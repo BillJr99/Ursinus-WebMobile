@@ -159,13 +159,11 @@ goals:
 
 grade_breakdown:
 - category: "Programming Assignments"
-  weight: "30%"
+  weight: "35%"
 - category: "Labs"
-  weight: "30%"
+  weight: "35%"
 - category: "Final Project"
   weight: "20%"
-- category: "Class Participation"
-  weight: "10%"
 - category: "On-Time Submissions"
   weight: "10%"
 
@@ -280,6 +278,10 @@ schedule:
       dlink: "./Labs/WeatherUSA"
       points: 100 
       rubricpath: "_pages/Labs/lab-weatherusa.md"      
+    - dtitle: "Programming Assignment: Service Clients Handed Out"
+      dlink: "./Assignments/ServiceClient"
+      points: 100
+      rubricpath: "_pages/Assignments/asmt-serviceclient.md"
   readings:
     - rtitle: "GoalKicker, Node.js Notes for Professionals"
       rlink: "https://books.goalkicker.com/NodeJSBook/NodeJSNotesForProfessionals.pdf"
@@ -299,10 +301,6 @@ schedule:
       dlink: "./Assignments/ClientServer"
       points: 100  
       rubricpath: "_pages/Assignments/asmt-clientserver.md"
-    - dtitle: "Programming Assignment: Service Clients Handed Out"
-      dlink: "./Assignments/ServiceClient"
-      points: 100
-      rubricpath: "_pages/Assignments/asmt-serviceclient.md"
     - dtitle: "Programming Assignment: Service Clients First Draft Due"
       dlink: "./Assignments/ServiceClient"
       points: 9
