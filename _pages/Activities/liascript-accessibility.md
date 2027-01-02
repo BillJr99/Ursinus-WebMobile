@@ -49,6 +49,8 @@ Now evaluate the same "before" and "after" pages from the [W3C Before and After 
 
 **Do:** Run WAVE on both pages and compare its report (errors, contrast errors, alerts) against your manual list from Model 1.
 
+A full worked audit of a small page, with every finding and its fix and a recheck, is in the [worked accessibility audit tutorial](https://www.billmongan.com/Ursinus-WebMobile/Tutorials/A11yAudit).
+
 **Discuss:**
 
 1. Which deficiencies that you found by hand did WAVE also catch?
@@ -57,6 +59,6 @@ Now evaluate the same "before" and "after" pages from the [W3C Before and After 
 
 <details><summary>Speaker notes</summary>
 
-Automated tools excel at mechanical checks (missing alt text, contrast ratios, empty links, unlabeled inputs), but only a human can tell whether alt text actually describes the image or whether heading order makes sense. Both together prepare students for the Accessibility lab.
+Automated tools excel at mechanical checks (missing alt text, contrast ratios, empty links, unlabeled inputs), but only a human can tell whether alt text actually describes the image or whether heading order makes sense. Both together prepare students for the Accessibility lab. The worked tutorial runs the same loop on a made-up sign-up page, so a team that wants the steps can follow along.
 
 </details>

@@ -106,7 +106,7 @@ tags:
 ## What to Do
 
 1. Pick one web page you built for an earlier lab or assignment and save an unchanged copy as your **before** version.
-2. Audit that page using the [WAVE Accessibility Evaluation Tool](https://wave.webaim.org/) or the [WAVE browser extension](https://wave.webaim.org/extension/). Record every deficiency WAVE reports (errors, contrast errors, and alerts), with counts and where each occurs.
+2. Audit that page using the [WAVE Accessibility Evaluation Tool](https://wave.webaim.org/) or the [WAVE browser extension](https://wave.webaim.org/extension/). Record every deficiency WAVE reports (errors, contrast errors, and alerts), with counts and where each occurs. A full worked audit of a small page, with every finding, fix, and recheck, is in the [worked accessibility audit tutorial](../Tutorials/A11yAudit).
 3. Fix the deficiencies in your **after** version, then re-run WAVE on the after version to confirm the improvements.
 4. Write a short report (in `README.md` or a separate report file) that:
    - Names the page and earlier lab or assignment it came from, and shows your before and after WAVE results.
