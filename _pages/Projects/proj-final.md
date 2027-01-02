@@ -194,7 +194,7 @@ Keep `node_modules`, build output, IDE or OS files (`.idea`, `.vscode`, `.DS_Sto
 
 ## How It Is Graded
 
-Your interface design first draft is graded on the 1-to-3 first-draft rubric below. Your final project and presentation are graded on the 100-point rubric below, including how you revised from first-draft feedback. Matching the Proficient column in every row earns full credit.
+Your interface design first draft is graded on the 1-to-3 first-draft rubric below. Your final project and presentation are graded on the 100-point rubric below, including how you revised from first-draft feedback. Matching the Proficient column in every row earns full credit. The 25 interface design points are scored from the "Project proposal and RESTful interface definition" and "Service endpoint interface design" rows, on your revised proposal and interface definition; the remaining rows make the 75 project and presentation points.
 
 ## Self-Check
 

@@ -455,9 +455,6 @@ schedule:
     - rtitle: "OAuth 2.0 Server Side Process Tutorial"
       rlink: "http://thecodebarbarian.com/oauth-with-node-js-and-express.html"
   deliverables:
-    - dtitle: "Participation: First Notebook Check"
-      points: 10    
-      submission_types: "written"
     - dtitle: "Programming Assignment: Databases First Draft Due"
       dlink: "./Assignments/Databases"
       points: 9
@@ -582,10 +579,6 @@ schedule:
       rlink: "https://teachingopensource.org/HFOSS_Education"
     - rtitle: "Optional Practice: Pull Requests"
       rlink: "./Labs/PullRequests"
-  deliverables:
-    - dtitle: "Participation: Second Notebook Check"
-      points: 10 
-      submission_types: "written"
 - week: "13"
   date: "2"
   title: "Final Project Workshopping"
