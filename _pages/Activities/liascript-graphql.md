@@ -40,7 +40,7 @@ Here is a query asking only for each user's `age` and `name`:
 }
 ```
 
-<iframe src="https://www.billmongan.com/Ursinus-WebMobile/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-WebMobile%2Fgh-pages%2Ffiles%2Freplit%2FGraphQLExample.zip&title=GraphQLExample"
+<iframe title="GraphQLExample" src="https://www.billmongan.com/Ursinus-WebMobile/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-WebMobile%2Fgh-pages%2Ffiles%2Freplit%2FGraphQLExample.zip&title=GraphQLExample"
   height="600px"
   width="100%"
   scrolling="yes"

@@ -29,7 +29,7 @@ Students coming from Python or Java expect line 2 to run only after line 1 finis
 
 Read through this callback-based MySQL example:
 
-<iframe src="https://www.billmongan.com/Ursinus-WebMobile/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-WebMobile%2Fgh-pages%2Ffiles%2Freplit%2FMySQLExample.zip&title=MySQLExample"
+<iframe title="MySQLExample" src="https://www.billmongan.com/Ursinus-WebMobile/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-WebMobile%2Fgh-pages%2Ffiles%2Freplit%2FMySQLExample.zip&title=MySQLExample"
   height="600px"
   width="100%"
   scrolling="yes"
@@ -55,7 +55,7 @@ Let teams predict the result before running anything, then run it. Ask them to d
 
 Now compare the same workflow rewritten with Promises:
 
-<iframe src="https://www.billmongan.com/Ursinus-WebMobile/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-WebMobile%2Fgh-pages%2Ffiles%2Freplit%2FMySQLPromiseExample.zip&title=MySQLPromiseExample"
+<iframe title="MySQLPromiseExample" src="https://www.billmongan.com/Ursinus-WebMobile/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-WebMobile%2Fgh-pages%2Ffiles%2Freplit%2FMySQLPromiseExample.zip&title=MySQLPromiseExample"
   height="600px"
   width="100%"
   scrolling="yes"
@@ -78,7 +78,7 @@ Ask what the next step in the chain receives from this line. Follow-up: where do
 
 Finally, compare the same task written with `async`/`await`:
 
-<iframe src="https://www.billmongan.com/Ursinus-WebMobile/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-WebMobile%2Fgh-pages%2Ffiles%2Freplit%2FMySQLAwaitExample.zip&title=MySQLAwaitExample"
+<iframe title="MySQLAwaitExample" src="https://www.billmongan.com/Ursinus-WebMobile/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-WebMobile%2Fgh-pages%2Ffiles%2Freplit%2FMySQLAwaitExample.zip&title=MySQLAwaitExample"
   height="600px"
   width="100%"
   scrolling="yes"

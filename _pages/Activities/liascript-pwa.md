@@ -29,7 +29,7 @@ Walk through the static PWA first so students see the moving parts (HTML contain
 
 Inspect the files in this static PWA example:
 
-<iframe
+<iframe title="pwa example static"
   src="https://www.billmongan.com/Ursinus-WebMobile/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-WebMobile%2Fgh-pages%2Ffiles%2Freplit%2Fpwa-example-static.zip&title=pwa+example+static"
   height="600px"
   width="100%"
@@ -58,7 +58,7 @@ Let students find the answers in the example files. If a team is stuck, ask whic
 
 Now compare the static version with a dynamic PWA client and its backend server:
 
-<iframe src="https://www.billmongan.com/Ursinus-WebMobile/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-WebMobile%2Fgh-pages%2Ffiles%2Freplit%2Fpwa-example-dynamic.zip&title=pwa+example+dynamic"
+<iframe title="pwa example dynamic" src="https://www.billmongan.com/Ursinus-WebMobile/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-WebMobile%2Fgh-pages%2Ffiles%2Freplit%2Fpwa-example-dynamic.zip&title=pwa+example+dynamic"
   height="600px"
   width="100%"
   scrolling="yes"
@@ -67,7 +67,7 @@ Now compare the static version with a dynamic PWA client and its backend server:
   sandbox="allow-scripts allow-same-origin">
 </iframe>
 
-<iframe src="https://www.billmongan.com/Ursinus-WebMobile/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-WebMobile%2Fgh-pages%2Ffiles%2Freplit%2Fpwa-example-server.zip&title=pwa+example+server"
+<iframe title="pwa example server" src="https://www.billmongan.com/Ursinus-WebMobile/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-WebMobile%2Fgh-pages%2Ffiles%2Freplit%2Fpwa-example-server.zip&title=pwa+example+server"
   height="600px"
   width="100%"
   scrolling="yes"

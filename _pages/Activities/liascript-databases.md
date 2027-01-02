@@ -35,7 +35,7 @@ Look at the `People` table below and the Node.js MySQL client that queries it:
 | 2 | Alex | 25 |
 | 3 | Lee | 19 |
 
-<iframe src="https://www.billmongan.com/Ursinus-WebMobile/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-WebMobile%2Fgh-pages%2Ffiles%2Freplit%2FMySQLExample.zip&title=MySQLExample"
+<iframe title="MySQLExample" src="https://www.billmongan.com/Ursinus-WebMobile/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-WebMobile%2Fgh-pages%2Ffiles%2Freplit%2FMySQLExample.zip&title=MySQLExample"
   height="600px"
   width="100%"
   scrolling="yes"
@@ -124,7 +124,7 @@ Ask teams to read the comic aloud, then to say which part of the text is data an
 
 Inspect this Express + MySQL web service example:
 
-<iframe src="https://www.billmongan.com/Ursinus-WebMobile/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-WebMobile%2Fgh-pages%2Ffiles%2Freplit%2FExpressMySQLExample.zip&title=ExpressMySQLExample"
+<iframe title="ExpressMySQLExample" src="https://www.billmongan.com/Ursinus-WebMobile/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-WebMobile%2Fgh-pages%2Ffiles%2Freplit%2FExpressMySQLExample.zip&title=ExpressMySQLExample"
   height="600px"
   width="100%"
   scrolling="yes"
