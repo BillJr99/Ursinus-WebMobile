@@ -159,13 +159,11 @@ goals:
 
 grade_breakdown:
 - category: "Programming Assignments"
-  weight: "30%"
+  weight: "35%"
 - category: "Labs"
-  weight: "30%"
+  weight: "35%"
 - category: "Final Project"
   weight: "20%"
-- category: "Class Participation"
-  weight: "10%"
 - category: "On-Time Submissions"
   weight: "10%"
 
@@ -243,11 +241,6 @@ schedule:
       dlink: "./Labs/WeatherUSA"
       points: 100  
       rubricpath: "_pages/Labs/lab-weatherusa.md"
-    - dtitle: "Programming Assignment: HTTP Client and Server First Draft Due"
-      dlink: "./Assignments/ClientServer"
-      points: 9
-      rubricpath: "_pages/Assignments/asmt-clientserver.md"
-      rubricsection: first_draft
   readings:
     - rtitle: "RESTful Web Services Chapter 1"
     - rtitle: "Setting up MongoDB"
@@ -257,6 +250,12 @@ schedule:
 - week: "2"
   date: "0"
   title: "Web Services"
+  deliverables:
+    - dtitle: "Programming Assignment: HTTP Client and Server First Draft Due"
+      dlink: "./Assignments/ClientServer"
+      points: 9
+      rubricpath: "_pages/Assignments/asmt-clientserver.md"
+      rubricsection: first_draft
 - week: "2"
   date: "1"
   title: "Web Services"
@@ -280,6 +279,10 @@ schedule:
       dlink: "./Labs/WeatherUSA"
       points: 100 
       rubricpath: "_pages/Labs/lab-weatherusa.md"      
+    - dtitle: "Programming Assignment: Service Clients Handed Out"
+      dlink: "./Assignments/ServiceClient"
+      points: 100
+      rubricpath: "_pages/Assignments/asmt-serviceclient.md"
   readings:
     - rtitle: "GoalKicker, Node.js Notes for Professionals"
       rlink: "https://books.goalkicker.com/NodeJSBook/NodeJSNotesForProfessionals.pdf"
@@ -299,15 +302,6 @@ schedule:
       dlink: "./Assignments/ClientServer"
       points: 100  
       rubricpath: "_pages/Assignments/asmt-clientserver.md"
-    - dtitle: "Programming Assignment: Service Clients Handed Out"
-      dlink: "./Assignments/ServiceClient"
-      points: 100
-      rubricpath: "_pages/Assignments/asmt-serviceclient.md"
-    - dtitle: "Programming Assignment: Service Clients First Draft Due"
-      dlink: "./Assignments/ServiceClient"
-      points: 9
-      rubricpath: "_pages/Assignments/asmt-serviceclient.md"
-      rubricsection: first_draft
   readings:
     - rtitle: "Building a RESTful API with Node.js (video)"
       rlink: "https://www.youtube.com/watch?v=vjf774RKrLc"
@@ -318,6 +312,12 @@ schedule:
 - week: "4"
   date: "0"
   title: "HTTP Client and Server Workshop"
+  deliverables:
+    - dtitle: "Programming Assignment: Service Clients First Draft Due"
+      dlink: "./Assignments/ServiceClient"
+      points: 9
+      rubricpath: "_pages/Assignments/asmt-serviceclient.md"
+      rubricsection: first_draft
 - week: "4"
   date: "1"
   title: "SAML and OAuth"
@@ -333,6 +333,11 @@ schedule:
     - rtitle: "Richardson & Ruby, RESTful Web Services, Ch. 2-4" 
     - rtitle: "GitHub OAuth Login with Node.js"
       rlink: "http://thecodebarbarian.com/github-oauth-login-with-node-js.html" 
+  deliverables:
+    - dtitle: "Lab: COVID plot.ly Generator Due"
+      dlink: "./Labs/COVIDPlotlyBrowser"
+      points: 100 
+      rubricpath: "_pages/Labs/lab-covidplotlybrowser.md"      
 - week: "5"
   date: "0"
   title: "Progressive Web Apps (PWA)"  
@@ -346,18 +351,13 @@ schedule:
       dlink: "./Labs/OAuth"  
       points: 100   
       rubricpath: "_pages/Labs/lab-oauth.md"
-- week: "5"
-  date: "2"
-  title: "Web Service Client and Frontend Workshop"    
-  deliverables:
     - dtitle: "Programming Assignment: Service Clients Due"
       dlink: "./Assignments/ServiceClient"
       points: 100
       rubricpath: "_pages/Assignments/asmt-serviceclient.md"      
-    - dtitle: "Lab: COVID plot.ly Generator Due"
-      dlink: "./Labs/COVIDPlotlyBrowser"
-      points: 100 
-      rubricpath: "_pages/Labs/lab-covidplotlybrowser.md"      
+- week: "5"
+  date: "2"
+  title: "Web Service Client and Frontend Workshop"    
 - week: "6"
   date: "0"
   title: "Creating Your Own Web Services with node.js"
@@ -380,11 +380,6 @@ schedule:
       dlink: "./Labs/FoodBankMap"
       points: 100    
       rubricpath: "_pages/Labs/labs-foodbankmap.md"
-    - dtitle: "Programming Assignment: RESTful Services First Draft Due"
-      dlink: "./Assignments/Service"
-      points: 9
-      rubricpath: "_pages/Assignments/asmt-service.md"
-      rubricsection: first_draft
 - week: "6"
   date: "2"
   title: "CORS"  
@@ -396,6 +391,12 @@ schedule:
   readings:
     - rtitle: "SQL Reference Guide"
       rlink: "https://books.goalkicker.com/SQLBook/SQLNotesForProfessionals.pdf"    
+  deliverables:
+    - dtitle: "Programming Assignment: RESTful Services First Draft Due"
+      dlink: "./Assignments/Service"
+      points: 9
+      rubricpath: "_pages/Assignments/asmt-service.md"
+      rubricsection: first_draft
 - week: "7"
   date: "1"
   title: "Databases"
@@ -414,10 +415,19 @@ schedule:
       dlink: "./Labs/GraphQL"
       points: 100         
       rubricpath: "_pages/Labs/lab-graphql.md"
+    - dtitle: "Programming Assignment: Databases Handed Out"
+      dlink: "./Assignments/Databases"
+      points: 100
+      rubricpath: "_pages/Assignments/asmt-database.md"
 - week: "8"
   date: "0"
   title: "NoSQL"  
   link: "./Activities/NoSQL"
+  deliverables:
+    - dtitle: "Programming Assignment: RESTful Services Due"
+      dlink: "./Assignments/Service"
+      points: 100    
+      rubricpath: "_pages/Assignments/asmt-service.md"
 - week: "8"
   date: "1"
   title: "NoSQL"   
@@ -427,10 +437,6 @@ schedule:
   readings:
     - rtitle: "RESTful Web Services Chapter 7"
   deliverables:
-    - dtitle: "Programming Assignment: RESTful Services Due"
-      dlink: "./Assignments/Service"
-      points: 100    
-      rubricpath: "_pages/Assignments/asmt-service.md"
     - dtitle: "Lab: GraphQL Due"
       dlink: "./Labs/GraphQL"
       points: 100 
@@ -439,10 +445,15 @@ schedule:
       dlink: "./Labs/Swagger"
       points: 100  
       rubricpath: "_pages/Labs/lab-swagger.md"
-    - dtitle: "Programming Assignment: Databases Handed Out"
+    - dtitle: "Programming Assignment: Databases First Draft Due"
       dlink: "./Assignments/Databases"
-      points: 100
+      points: 9
       rubricpath: "_pages/Assignments/asmt-database.md"
+      rubricsection: first_draft
+    - dtitle: "Programming Assignment: NoSQL Handed Out"
+      dlink: "./Assignments/NoSQL"
+      points: 100     
+      rubricpath: "_pages/Assignments/asmt-nosql.md"
 - week: "9"
   date: "0"
   title: "Server-Side Authentication Models"  
@@ -454,15 +465,6 @@ schedule:
       rlink: "https://jasonwatmore.com/post/2018/08/06/nodejs-jwt-authentication-tutorial-with-example-api"
     - rtitle: "OAuth 2.0 Server Side Process Tutorial"
       rlink: "http://thecodebarbarian.com/oauth-with-node-js-and-express.html"
-  deliverables:
-    - dtitle: "Participation: First Notebook Check"
-      points: 10    
-      submission_types: "written"
-    - dtitle: "Programming Assignment: Databases First Draft Due"
-      dlink: "./Assignments/Databases"
-      points: 9
-      rubricpath: "_pages/Assignments/asmt-database.md"
-      rubricsection: first_draft
 - week: "9"
   date: "1"
   title: "Digital Certificates and Public Key Crypto" 
@@ -471,6 +473,16 @@ schedule:
   date: "2"
   title: "Secure Sockets Layer (SSL)"    
   link: "./Activities/SSL"     
+  deliverables:
+    - dtitle: "Programming Assignment: Databases Due"
+      dlink: "./Assignments/Databases"
+      points: 100 
+      rubricpath: "_pages/Assignments/asmt-database.md"
+    - dtitle: "Programming Assignment: NoSQL First Draft Due"
+      dlink: "./Assignments/NoSQL"
+      points: 9
+      rubricpath: "_pages/Assignments/asmt-nosql.md"
+      rubricsection: first_draft
 - week: "10"
   date: "0"
   title: "HTML5 and Front End and Mobile Development"  
@@ -484,14 +496,6 @@ schedule:
       dlink: "./Labs/Swagger"
       points: 100    
       rubricpath: "_pages/Labs/lab-swagger.md"
-    - dtitle: "Programming Assignment: Databases Due"
-      dlink: "./Assignments/Databases"
-      points: 100 
-      rubricpath: "_pages/Assignments/asmt-database.md"
-    - dtitle: "Programming Assignment: NoSQL Handed Out"
-      dlink: "./Assignments/NoSQL"
-      points: 100     
-      rubricpath: "_pages/Assignments/asmt-nosql.md"
     - dtitle: "Final Project: Interface Design Handed Out"
       dlink: "./Projects/Final"
       points: 25    
@@ -519,32 +523,33 @@ schedule:
       dlink: "./Labs/Accessibility"
       points: 100
       rubricpath: "_pages/Labs/lab-accessibility.md"
-    - dtitle: "Programming Assignment: NoSQL First Draft Due"
-      dlink: "./Assignments/NoSQL"
-      points: 9
-      rubricpath: "_pages/Assignments/asmt-nosql.md"
-      rubricsection: first_draft
-    - dtitle: "Final Project: Interface Design First Draft Due"
-      dlink: "./Projects/Final"
-      points: 9
-      rubricpath: "_pages/Projects/proj-final.md"
-      rubricsection: first_draft
 - week: "11"
   date: "0"
   title: "Final Project Brainstorm"
-- week: "12"
-  date: "0"
-  title: "Mobile Application Development"         
-  link: "./Activities/MobileDev"
   deliverables:
     - dtitle: "Programming Assignment: NoSQL Due"
       dlink: "./Assignments/NoSQL"
       points: 100   
       rubricpath: "_pages/Assignments/asmt-nosql.md"
+    - dtitle: "Final Project: Interface Design First Draft Due"
+      dlink: "./Projects/Final"
+      points: 9
+      rubricpath: "_pages/Projects/proj-final.md"
+      rubricsection: first_draft
     - dtitle: "Programming Assignment: PWA Handed Out"
       dlink: "./Assignments/PWA"
       points: 100
       rubricpath: "_pages/Assignments/asmt-pwa.md"
+- week: "12"
+  date: "0"
+  title: "Mobile Application Development"         
+  link: "./Activities/MobileDev"
+  deliverables:
+    - dtitle: "Programming Assignment: PWA First Draft Due"
+      dlink: "./Assignments/PWA"
+      points: 9
+      rubricpath: "_pages/Assignments/asmt-pwa.md"
+      rubricsection: first_draft
 - week: "12"
   date: "1"
   title: "Progressive Web Apps (PWA)"  
@@ -565,14 +570,14 @@ schedule:
       dlink: "./Projects/Final"
       points: 75    
       rubricpath: "_pages/Projects/proj-final.md"
-    - dtitle: "Programming Assignment: PWA First Draft Due"
-      dlink: "./Assignments/PWA"
-      points: 9
-      rubricpath: "_pages/Assignments/asmt-pwa.md"
-      rubricsection: first_draft
 - week: "13"
   date: "0"
   title: "Data Services at Scale"  
+  deliverables:
+    - dtitle: "Programming Assignment: PWA Due"
+      dlink: "./Assignments/PWA"
+      points: 100 
+      rubricpath: "_pages/Assignments/asmt-pwa.md"
 - week: "13"
   date: "1"
   title: "Open-Source Software Development" 
@@ -582,18 +587,9 @@ schedule:
       rlink: "https://teachingopensource.org/HFOSS_Education"
     - rtitle: "Optional Practice: Pull Requests"
       rlink: "./Labs/PullRequests"
-  deliverables:
-    - dtitle: "Participation: Second Notebook Check"
-      points: 10 
-      submission_types: "written"
 - week: "13"
   date: "2"
   title: "Final Project Workshopping"
-  deliverables:
-    - dtitle: "Programming Assignment: PWA Due"
-      dlink: "./Assignments/PWA"
-      points: 100 
-      rubricpath: "_pages/Assignments/asmt-pwa.md"
 - week: "14"
   date: "0"
   cdate: "2020/12/15"
