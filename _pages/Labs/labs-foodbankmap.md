@@ -174,7 +174,7 @@ In this lab, you build a RESTful Node.js backend for food bank locations and a b
 
 Start from this minimal working example, which plots Ursinus College and your browser's current location (you can change a marker's icon later with `Marker.setIcon(image)`):
 
-<iframe src="{{ site.baseurl }}/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-WebMobile%2Fgh-pages%2Ffiles%2Freplit%2FGoogleMapExample.zip&title=GoogleMapExample"
+<iframe title="GoogleMapExample" src="{{ site.baseurl }}/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-WebMobile%2Fgh-pages%2Ffiles%2Freplit%2FGoogleMapExample.zip&title=GoogleMapExample"
   height="600px"
   width="100%"
   scrolling="yes"

@@ -65,7 +65,7 @@ httpsServer.listen(8443, () => {
 
 (Omit a parallel cleartext `http.createServer` listener in production so traffic cannot bypass HTTPS.)
 
-<iframe src="https://www.billmongan.com/Ursinus-WebMobile/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-WebMobile%2Fgh-pages%2Ffiles%2Freplit%2FRESTfulServiceExample.zip&title=RESTfulServiceExample"
+<iframe title="RESTfulServiceExample" src="https://www.billmongan.com/Ursinus-WebMobile/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-WebMobile%2Fgh-pages%2Ffiles%2Freplit%2FRESTfulServiceExample.zip&title=RESTfulServiceExample"
   height="600px"
   width="100%"
   scrolling="yes"

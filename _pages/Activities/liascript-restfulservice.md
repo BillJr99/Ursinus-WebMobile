@@ -38,7 +38,7 @@ jsonobj.forEach(function(obj) {
 });
 ```
 
-<iframe src="https://www.billmongan.com/Ursinus-WebMobile/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-WebMobile%2Fgh-pages%2Ffiles%2Freplit%2FWeatherClientExample.zip&title=WeatherClientExample"
+<iframe title="WeatherClientExample" src="https://www.billmongan.com/Ursinus-WebMobile/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-WebMobile%2Fgh-pages%2Ffiles%2Freplit%2FWeatherClientExample.zip&title=WeatherClientExample"
   height="600px"
   width="100%"
   scrolling="yes"
@@ -159,7 +159,7 @@ Look at how Postman, MongoDB, and `curl` interact with an Express + Mongoose RES
 ![Posting with cURL from the console](https://raw.githubusercontent.com/BillJr99/Ursinus-WebMobile/gh-pages/images/examples/restfulserviceexample/curl-restserviceexample.png)
 ![Performing an update with cURL](https://raw.githubusercontent.com/BillJr99/Ursinus-WebMobile/gh-pages/images/examples/restfulserviceexample/curl-restserviceexample-postputget.png)
 
-<iframe src="https://www.billmongan.com/Ursinus-WebMobile/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-WebMobile%2Fgh-pages%2Ffiles%2Freplit%2FRESTfulServiceExample.zip&title=RESTfulServiceExample"
+<iframe title="RESTfulServiceExample" src="https://www.billmongan.com/Ursinus-WebMobile/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-WebMobile%2Fgh-pages%2Ffiles%2Freplit%2FRESTfulServiceExample.zip&title=RESTfulServiceExample"
   height="600px"
   width="100%"
   scrolling="yes"

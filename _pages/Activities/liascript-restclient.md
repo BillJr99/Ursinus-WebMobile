@@ -29,7 +29,7 @@ This activity bridges our unauthenticated weather client and the OAuth Receiver 
 
 Read the walkthrough in [GitHub OAuth Login with Node.js](http://thecodebarbarian.com/github-oauth-login-with-node-js.html) and compare it with our Node.js client structure below:
 
-<iframe src="https://www.billmongan.com/Ursinus-WebMobile/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-WebMobile%2Fgh-pages%2Ffiles%2Freplit%2FWeatherClientExample.zip&title=WeatherClientExample"
+<iframe title="WeatherClientExample" src="https://www.billmongan.com/Ursinus-WebMobile/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-WebMobile%2Fgh-pages%2Ffiles%2Freplit%2FWeatherClientExample.zip&title=WeatherClientExample"
   height="600px"
   width="100%"
   scrolling="yes"
