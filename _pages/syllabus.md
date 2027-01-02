@@ -580,6 +580,8 @@ schedule:
     - rtitle: "Open Source Software Development (link no longer available)"  
     - rtitle: "HFOSS - Humanitarian Free Open Source Software"
       rlink: "https://teachingopensource.org/HFOSS_Education"
+    - rtitle: "Optional Practice: Pull Requests"
+      rlink: "./Labs/PullRequests"
   deliverables:
     - dtitle: "Participation: Second Notebook Check"
       points: 10 
